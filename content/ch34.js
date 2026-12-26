@@ -159,7 +159,7 @@ String.raw`<p><b>Magnification.</b> \(m=-\dfrac{(1.00)(12.0)}{(1.50)(8.00)}=-1.0
 String.raw`<p><b>Describe.</b> Real image 12.0 cm inside the rod, inverted, same size.</p>`],String.raw`\(s'=12.0\,\text{cm}\) (real, in the glass), \(m=-1.00\)`),
 E("Example 2","Same rod under water",String.raw`<p>The rod from Example 1 is now in water (\(n=1.33\)), with the object still 8.00 cm from the end. Find the new image.</p>`,
 [String.raw`<p><b>Only \(n_a\) changes.</b> \(n_a=1.33\), \(n_b=1.50\), \(R=+2.00\,\text{cm}\).</p>`,
-String.raw`<p><b>Formula.</b> \(\dfrac{1.33}{8.00}+\dfrac{1.50}{s'}=\dfrac{0.17}{2.00}=0.0850\), so \(\dfrac{1.50}{s'}=0.0850-0.166=-0.0813\), \(s'=-18.5\,\text{cm}\).</p>`,
+String.raw`<p><b>Formula.</b> \(\dfrac{1.33}{8.00}+\dfrac{1.50}{s'}=\dfrac{0.17}{2.00}=0.0850\), so \(\dfrac{1.50}{s'}=0.0850-0.1663=-0.0813\), \(s'=-18.5\,\text{cm}\).</p>`,
 String.raw`<p><b>Magnification.</b> \(m=-\dfrac{(1.33)(-18.46)}{(1.50)(8.00)}=+2.05\).</p>`,
 String.raw`<p><b>Describe.</b> Virtual image 18.5 cm in front of the end (in the water), upright, about twice as large. The small index jump makes the surface much weaker.</p>`],String.raw`\(s'=-18.5\,\text{cm}\) (virtual), \(m=+2.05\)`),
 E("Example 3","Goldfish bowl",String.raw`<p>A spherical bowl of radius 15.0 cm is full of water (\(n=1.33\)); ignore the thin glass. You look in from outside, along a diameter. Where does a fish appear, and how magnified, when it is (a) 10.0 cm from the front wall, (b) at the centre?</p>`,

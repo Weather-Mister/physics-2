@@ -189,7 +189,7 @@ body:String.raw`
 <line class="m" x1="120" y1="40" x2="120" y2="150"/>
 <text x="114" y="166">R</text><text x="330" y="166">r</text><text x="56" y="20">V</text><text x="70" y="58">kQ/R</text><text x="200" y="96">kQ/r</text>
 </svg><figcaption>Flat inside (zero field), then \(kQ/r\) outside. The slope of this graph is \(-E\), which jumps at \(r=R\) because the charge sits on the surface.</figcaption></figure>
-<p><b>Breakdown sets a ceiling.</b> At the surface \(E=kQ/R^2=V/R\). Air starts to conduct (sparks) once the field reaches about \(3\times10^6\,\text{V/m}\), its <b>dielectric strength</b>, so a sphere in air can only be raised to \(V_{\max}=E_{\max}R\). A 1 cm ball manages about 30 kV; a 1 m dome about 3 MV. That is why high-voltage generators have big, smooth, round domes (worked out in 23.4).</p>
+<p><b>Breakdown sets a ceiling.</b> At the surface \(E=kQ/R^2=V/R\). Air starts to conduct (sparks) once the field reaches about \(3\times10^6\,\text{V/m}\), its <b>dielectric strength</b>, so a sphere in air can only be raised to \(V_{\max}=E_{\max}R\). A ball of radius 1 cm manages about 30 kV; a dome of radius 1 m about 3 MV. That is why high-voltage generators have big, smooth, round domes (worked out in 23.4).</p>
 <p><b>Parallel plates</b> with uniform field \(E\) between them, a distance \(d\) apart: integrating the constant field across the gap gives \(V_{ab}=Ed\), the positive plate higher. Taking \(V=0\) on the negative plate and measuring \(y\) from it, \(V=Ey\). You'll use this constantly in chapter 24.</p>
 <p><b>Infinite line charge</b> \(\lambda\): \(E=\dfrac{\lambda}{2\pi\epsilon_0r}\). Integrating from \(r_a\) to \(r_b\):</p>
 <div class="thm"><span class="lab">Line charge</span>
@@ -263,7 +263,7 @@ Q(String.raw`Why can't you take \(V=0\) at infinity for an infinite line of char
 Q(String.raw`Far from a uniformly charged disk of total charge \(Q\), its potential on the axis approaches`,["kQ/x","kQ/x²","σ/2ε₀","0 faster than 1/x"],0,String.raw`Any finite charge looks like a point from far away.`,[null,"That's the form of a field, not a potential.","That's the field near an infinite sheet.","It falls as 1/x, like a point charge."]),
 Q(String.raw`A ring and a point charge have the same charge \(Q\). At the centre of the ring (radius \(a\)), compared with a point \(a\) away from the point charge, the ring's potential is`,["the same","zero","twice as big","half as big"],0,String.raw`Every piece of the ring is a distance \(a\) from the centre, so \(V=kQ/a\), exactly as for the point charge at distance \(a\).`,[null,"The field at the centre is zero; the potential is not.","There is nothing to double.","All of the charge is at distance a."])]},
 "23.4":{
-more:String.raw`<div class="note"><span class="lab">Young &amp; Freedman 15e, chapter 23</span><ul><li><b>Exercises 23.41–23.45</b>: Section 23.4, Equipotential Surfaces and Potential Gradient.</li></ul></div><p>Do these after this section's problems here. In the book, one dot (•) is a quick exercise and three dots (•••) are the hard ones. Start with the one and two dot ones, then add a few three dot ones.</p>`,
+more:String.raw`<div class="note"><span class="lab">Young &amp; Freedman 15e, chapter 23</span><ul><li><b>Exercises 23.41–23.45</b>: Sections 23.4–23.5, Equipotential Surfaces and Potential Gradient.</li></ul></div><p>Do these after this section's problems here. In the book, one dot (•) is a quick exercise and three dots (•••) are the hard ones. Start with the one and two dot ones, then add a few three dot ones.</p>`,
 idea:String.raw`<p>An equipotential surface is a surface on which \(V\) has the same value everywhere. Moving a charge along it takes no work, so the field must be perpendicular to it everywhere. The surface of any conductor in equilibrium is an equipotential, and where equipotentials crowd together the field is strong.</p>`,
 body:String.raw`
 <p>A contour map shows height with lines of constant elevation. An equipotential map does the same for \(V\). Water runs downhill perpendicular to the contours, steepest where they are closest; field lines do the same thing on an equipotential map.</p>
@@ -275,13 +275,13 @@ body:String.raw`
 <p>Field lines cross equipotential surfaces at right angles, and point from higher \(V\) to lower \(V\). If neighbouring surfaces differ by \(\Delta V\) and are a distance \(\Delta s\) apart, \(E\approx\dfrac{\Delta V}{\Delta s}\).</p></div>
 <p>Two equipotentials with different values can never cross or touch: a point can't have two potentials.</p>
 <figure class="figure"><svg viewBox="0 0 360 200" role="img" aria-label="Point charge with circular equipotentials and radial field lines">
-<circle class="m" cx="180" cy="100" r="30"/><circle class="m" cx="180" cy="100" r="55"/><circle class="m" cx="180" cy="100" r="90"/>
+<circle class="m" cx="180" cy="100" r="30"/><circle class="m" cx="180" cy="100" r="45"/><circle class="m" cx="180" cy="100" r="90"/>
 <line class="a" x1="194" y1="100" x2="300" y2="100"/><path class="af" d="M300,100 l-9,-4 v8 z"/>
 <line class="a" x1="166" y1="100" x2="60" y2="100"/><path class="af" d="M60,100 l9,-4 v8 z"/>
 <line class="a" x1="180" y1="86" x2="180" y2="8"/><path class="af" d="M180,8 l-4,9 h8 z"/>
 <line class="a" x1="180" y1="114" x2="180" y2="192"/><path class="af" d="M180,192 l-4,-9 h8 z"/>
 <circle class="wrf" cx="180" cy="100" r="11"/><text x="175" y="105">+</text>
-<text x="212" y="80">90 V</text><text x="236" y="56">60 V</text><text x="262" y="32">30 V</text>
+<line class="s" x1="205" y1="117" x2="296" y2="141" stroke-width="0.8"/><line class="s" x1="217" y1="126" x2="296" y2="161" stroke-width="0.8"/><line class="s" x1="254" y1="152" x2="296" y2="181" stroke-width="0.8"/><text x="300" y="145">90 V</text><text x="300" y="165">60 V</text><text x="300" y="185">30 V</text>
 </svg><figcaption>A point charge: spherical equipotentials, radial field. Surfaces 30 V apart get further apart as you move out, because the field weakens.</figcaption></figure>
 <div class="w" data-w="efield" data-o='{"q":[[-1,0,1],[1,0,-1]],"mode":"equip"}'></div>
 <p>Try a dipole. The plane halfway between the charges is the \(V=0\) surface, yet the field there is strong: equipotential value and field strength are separate things.</p>
