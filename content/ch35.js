@@ -6,7 +6,7 @@ intro:String.raw`<p>Chapter 35 is about what happens when two or more light wave
 sections:{
 "35.1":{
 more:String.raw`<div class="note"><span class="lab">Young &amp; Freedman 15e, chapter 35</span><ul><li><b>Exercises 35.1–35.5</b>: Section 35.1, Interference and Coherent Sources.</li></ul></div><p>Do these after this section's problems here. In the book, one dot (•) is a quick exercise and three dots (•••) are the hard ones. Start with the one and two dot ones, then add a few three dot ones.</p>`,
-idea:String.raw`<p>When two waves overlap, their fields add (superposition). If the sources keep a fixed phase relation (they are coherent), the result at each point depends only on the difference in distance travelled: a whole number of wavelengths gives a strong wave, a whole number plus a half gives cancellation.</p>`,
+idea:String.raw`<p>When two waves overlap, their fields add (superposition). If the sources keep a fixed phase relation (they are coherent) and oscillate in phase, the result at each point depends only on the difference in distance travelled: a whole number of wavelengths gives a strong wave, a whole number plus a half gives cancellation.</p>`,
 body:String.raw`
 <p>Light is an electromagnetic wave, and Maxwell's equations are linear. So if two waves arrive at the same point, the total field is just the sum: \(\vec E=\vec E_1+\vec E_2\). That is the <b>principle of superposition</b>. Interference is nothing more than superposition of waves that keep in step with each other.</p>
 <figure class="figure"><svg viewBox="0 0 360 200" role="img" aria-label="Two point sources S1 and S2 sending circular waves to a point P at distances r1 and r2">
@@ -16,7 +16,7 @@ body:String.raw`
 <circle class="af" cx="60" cy="70" r="5"/><circle class="af" cx="60" cy="130" r="5"/><circle class="wrf" cx="300" cy="55" r="5"/>
 <text x="64" y="60">S₁</text><text x="64" y="150">S₂</text><text x="308" y="52">P</text>
 <text x="170" y="52">r₁</text><text x="170" y="110">r₂</text>
-</svg><figcaption>Two coherent sources send out circular wavefronts (dashed, one wavelength apart). What happens at P depends only on \(r_2-r_1\).</figcaption></figure>
+</svg><figcaption>Two coherent, in-phase sources send out circular wavefronts (dashed, one wavelength apart). What happens at P depends only on \(r_2-r_1\).</figcaption></figure>
 <h3>Coherence: why two light bulbs don't interfere</h3>
 <p>An ordinary lamp emits light in short random bursts from many atoms. Its phase jumps around about every \(10^{-8}\) s or faster. Two lamps therefore have a phase difference that changes randomly far faster than any eye or detector can follow, and the pattern averages out to plain uniform brightness.</p>
 <div class="def"><span class="lab">Coherent sources</span><p>Two sources are <b>coherent</b> if they have the same frequency and a constant phase relation. In practice you make them from one source: split one laser beam, or let one wavefront pass through two slits. Monochromatic means a single frequency (a single \(\lambda\)).</p></div>
