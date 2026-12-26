@@ -259,7 +259,7 @@ R.lcr = (el, o) => {
     const N = 400, band = (lo, hi, col) => { g.fillStyle = col; g.globalAlpha = .35; g.beginPath(); for (let k = 0; k <= N; k++){ const tm = span * k / N; g.lineTo(P2.X(tm), P2.Y(hi(tm))); } for (let k = N; k >= 0; k--){ const tm = span * k / N; g.lineTo(P2.X(tm), P2.Y(lo(tm))); } g.closePath(); g.fill(); g.globalAlpha = 1; };
     band(() => 0, UE, C.co); band(UE, tm => UE(tm) + UB(tm), C.acc);
     curve(g, P2, UE, 0, span, C.co, 1.6, null, 600); curve(g, P2, tm => UE(tm) + UB(tm), 0, span, C.ink, 1.4, d ? null : [4, 3], 600);
-    text(g, el, 'U_E', P2.R - 40, P2.B - 6, C.co, { b: 1, s: 11 }); text(g, el, 'U_B', P2.R - 40, P2.T + 24, C.acc, { b: 1, s: 11 });
+    text(g, el, 'U_E', P2.R - 40, P2.B - 24, C.co, { b: 1, s: 11 }); text(g, el, 'U_B', P2.R - 40, P2.T + 24, C.acc, { b: 1, s: 11 });
     const tm = tc * span, x = P1.X(tm); g.strokeStyle = C.ink; g.globalAlpha = .45; g.lineWidth = 1; line(g, x, P1.T, x, P2.B); g.globalAlpha = 1;
     dot(g, x, P1.Y(q(tm)), 5, C.co);
     const Rc = 2 * Math.sqrt(Lv / Cv), crit = d && Math.abs(Rv - Rc) / Rc < .02, reg = !d ? 'No resistance, so it oscillates forever' : crit ? '<b>critically damped</b> (R ≈ R<sub>crit</sub>): back to zero as fast as possible, with no overshoot' : M.reg === 'under' ? '<b>underdamped</b> (R &lt; R<sub>crit</sub>): it oscillates while the amplitude dies away' : '<b>overdamped</b> (R &gt; R<sub>crit</sub>): it creeps back to zero without oscillating';
@@ -400,7 +400,7 @@ R.ewave = (el, o) => {
     g.strokeStyle = C.ink; g.lineWidth = 1.5; line(g, x0 - 20, cy, x1 + 4, cy); g.fillStyle = C.ink; head(g, x1 + 12, cy, 0, 9);
     wave(C.warn, (x, s) => [x, cy - s * E(x) * Ay]);
     arrow(g, x0, cy, x0, cy - Ay - 18, C.ink, 1.5); const zt = Pz(x0, 1.25); arrow(g, x0, cy, zt[0], zt[1], C.ink, 1.5);
-    text(g, el, 'y (E)', x0 + 6, cy - Ay - 10, C.warn, { b: 1 }); text(g, el, 'z (B)', zt[0], zt[1] + 16, C.co, { b: 1, a: 'center' }); text(g, el, 'x', x1 + 2, cy - 10, C.ink, { b: 1 });
+    text(g, el, 'y (E)', x0 + 6, cy - Ay - 10, C.warn, { b: 1 }); text(g, el, 'z (B)', Math.max(zt[0], 24), zt[1] + 16, C.co, { b: 1, a: 'center' }); text(g, el, 'x', x1 + 2, cy - 10, C.ink, { b: 1 });
     const ly = h - 22; g.strokeStyle = C.mute; g.lineWidth = 1.2; line(g, x1 - lp, ly, x1, ly); line(g, x1 - lp, ly - 4, x1 - lp, ly + 4); line(g, x1, ly - 4, x1, ly + 4); text(g, el, 'λ = ' + lam + ' nm', x1, h - 6, C.mute, { a: 'right', s: 11 });
     const cl = 2.998e8, L = lam * 1e-9, f = cl / L;
     res.innerHTML = `λ = <b>${lam} nm</b> (${band(lam)}), f = c/λ = <b>${sig(f / 1e12)} THz</b>, period T = ${sig(1 / f * 1e15)} fs, k = 2π/λ = ${sci(TAU / L)} rad/m, ω = 2πf = ${sci(TAU * f)} rad/s. For E<sub>max</sub> = 100 V/m, B<sub>max</sub> = E<sub>max</sub>/c = ${sci(100 / cl)} T.`;
@@ -528,7 +528,7 @@ R.lens = (el, o) => {
 R.slits = (el, o) => {
   title(el, o.title || 'Interference and diffraction from N slits');
   const { c, ctx, fit } = canvas(el, 300); c.style.touchAction = 'pan-y';
-  const cc = ctl(el, `<select aria-label="Setup"><option value="single">Single slit</option><option value="double">Double slit</option><option value="grating">Grating (N slits)</option></select>` + rg('N', 'N', 2, 10, 1, clamp(o.N || 5, 2, 10)) + rg('d', 'd/λ', 1, 10, .1, o.d || 4) + rg('a', 'a/λ', .2, 10, .1, o.a || 1));
+  const cc = ctl(el, `<select aria-label="Setup"><option value="single">Single slit</option><option value="double">Double slit</option><option value="grating">Grating (N slits)</option></select>` + rg('N', 'N', 2, 10, 1, clamp(o.N || 5, 2, 10)) + rg('d', 'd/λ', 1, 10, .1, o.d || 4) + rg('a', 'a/λ', .2, 10, .1, o.a || (o.mode === 'single' || o.N === 1 ? 4 : 1)));
   const ms = cc.querySelector('select'); ms.value = ['single', 'double', 'grating'].includes(o.mode) ? o.mode : (o.N === 1 ? 'single' : o.N === 2 || !o.N ? 'double' : 'grating');
   const S = wire(cc, { d: v => v.toFixed(1), a: v => v.toFixed(1) }, () => { if (ms.value !== 'single' && S.v('a') > S.v('d')) S.set('a', S.v('d')); draw(); });
   note(el, 'I(θ) = I₀ (sin β/β)² (sin(Nφ/2) / N sin(φ/2))², with β = πa sin θ/λ and φ = 2πd sin θ/λ. The dashed curve is the single-slit envelope set by the slit width a; the slit spacing d places the bright orders m. The strip on top is what the screen looks like. Hover or drag to read the intensity.');

@@ -148,10 +148,11 @@ html[data-theme="dark"] .toolrow .examTool{background:#3a1d26;color:#f3a7b8;bord
 html[data-theme="dark"] .w{--u:#8099f0;--wa:#f0a052;--wg:#4cc48f}
 .w .wc label{display:inline-flex;align-items:center;gap:6px;flex:1 1 210px;min-width:0;white-space:nowrap}
 .w .wc label input[type=range]{min-width:90px;height:28px}
-.w .wc output{min-width:3.6em}
+.w .wc output{min-width:3.6em;white-space:nowrap;margin-right:.6em}
 .w .wc select{min-height:40px}
 .w .wbtn.on{background:var(--u);border-color:var(--u);color:#fff}
 .w .wout b{color:var(--ink)}
 .w .wout sub{font-size:.75em}
 html[data-theme="dark"] .w .wbtn.on{color:#0b1018}
 @media (max-width:520px){.w .wc label{flex-basis:100%}}
+.lessonBanner:after{content:"∮"}
