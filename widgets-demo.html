@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 2 Lab: widget test page</title>
+<script>try{if(localStorage.getItem('engMathTheme')==='dark')document.documentElement.dataset.theme='dark';}catch(_){}</script>
+<link rel="stylesheet" href="assets/old/base.css">
+<link rel="stylesheet" href="assets/old/dark-mode.css">
+<link rel="stylesheet" href="assets/lab.css">
+<style>
+  .demoWrap{max-width:880px;margin:0 auto;padding:18px 14px 60px}
+  .demoWrap h1{font-size:22px;margin:6px 0 4px}
+  .demoWrap h2{font-size:15px;margin:26px 0 0;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:600}
+  .demoBar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+  .demoBar button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer}
+  .demoBar span{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main class="demoWrap">
+  <h1>Physics 2 Lab: widget test page</h1>
+  <div class="demoBar"><button type="button" id="themeBtn">Toggle dark mode</button><span>Every widget in assets/widgets.js, mounted with EMW.mount(document.body). The heading above each one shows its data-w and data-o.</span></div>
+
+  <h2>efield {"mode":"lines"}</h2>
+  <div class="w" data-w="efield" data-o='{"mode":"lines"}'></div>
+  <h2>efield {"q":[[-1.5,0,1],[1.5,0,1],[0,1.5,-2]],"mode":"equip"}</h2>
+  <div class="w" data-w="efield" data-o='{"q":[[-1.5,0,1],[1.5,0,1],[0,1.5,-2]],"mode":"equip"}'></div>
+
+  <h2>rc {"kind":"rc","mode":"charge"}</h2>
+  <div class="w" data-w="rc" data-o='{"kind":"rc","mode":"charge"}'></div>
+  <h2>rc {"kind":"rl","mode":"decay"}</h2>
+  <div class="w" data-w="rc" data-o='{"kind":"rl","mode":"decay"}'></div>
+
+  <h2>lcr {"kind":"lc"}</h2>
+  <div class="w" data-w="lcr" data-o='{"kind":"lc"}'></div>
+  <h2>lcr {"kind":"damped"}</h2>
+  <div class="w" data-w="lcr" data-o='{"kind":"damped"}'></div>
+
+  <h2>resonance {}</h2>
+  <div class="w" data-w="resonance" data-o='{}'></div>
+
+  <h2>phasor {}</h2>
+  <div class="w" data-w="phasor" data-o='{}'></div>
+
+  <h2>bpath {}</h2>
+  <div class="w" data-w="bpath" data-o='{}'></div>
+
+  <h2>ewave {}</h2>
+  <div class="w" data-w="ewave" data-o='{}'></div>
+
+  <h2>snell {"n1":1.5,"n2":1}</h2>
+  <div class="w" data-w="snell" data-o='{"n1":1.5,"n2":1}'></div>
+
+  <h2>malus {}</h2>
+  <div class="w" data-w="malus" data-o='{}'></div>
+
+  <h2>lens {"kind":"lens"}</h2>
+  <div class="w" data-w="lens" data-o='{"kind":"lens"}'></div>
+  <h2>lens {"kind":"mirror","f":15,"s":10}</h2>
+  <div class="w" data-w="lens" data-o='{"kind":"mirror","f":15,"s":10}'></div>
+
+  <h2>slits {"N":2,"mode":"double"}</h2>
+  <div class="w" data-w="slits" data-o='{"N":2,"mode":"double"}'></div>
+  <h2>slits {"mode":"single"}</h2>
+  <div class="w" data-w="slits" data-o='{"mode":"single"}'></div>
+  <h2>slits {"N":6,"mode":"grating"}</h2>
+  <div class="w" data-w="slits" data-o='{"N":6,"mode":"grating"}'></div>
+
+  <h2>gamma {}</h2>
+  <div class="w" data-w="gamma" data-o='{}'></div>
+
+  <h2>qubit {}</h2>
+  <div class="w" data-w="qubit" data-o='{}'></div>
+
+  <h2>timer {"k":"demo","min":90}</h2>
+  <div class="w" data-w="timer" data-o='{"k":"demo","min":90}'></div>
+</main>
+<script src="assets/widgets.js"></script>
+<script>
+  document.getElementById('themeBtn').onclick = () => {
+    const d = document.documentElement, dark = d.dataset.theme !== 'dark';
+    if (dark) d.dataset.theme = 'dark'; else delete d.dataset.theme;
+    try { localStorage.setItem('engMathTheme', dark ? 'dark' : 'light'); } catch(_){}
+  };
+  addEventListener('load', () => EMW.mount(document.body));
+</script>
+</body>
+</html>
