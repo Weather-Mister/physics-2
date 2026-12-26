@@ -643,6 +643,319 @@ R.qubit = (el, o) => {
   live(el, draw);
 };
 
+/* ---------- helpers for widgets 14 to 19 ---------- */
+/* press and drag only (no hover), for widgets where the pointer moves a setting rather than a read-out cursor */
+function drag(c, f){ let on = false; c.addEventListener('pointerdown', e => { on = true; try { c.setPointerCapture(e.pointerId); } catch(_){} f(pos(c, e)); }); c.addEventListener('pointermove', e => { if (on) f(pos(c, e)); }); ['pointerup', 'pointercancel'].forEach(t => c.addEventListener(t, () => on = false)); }
+/* a value with an SI prefix: eng(0.0042, 'A') → "4.2 mA" */
+const eng = (v, u) => { const a = Math.abs(v); if (!isFinite(v)) return '∞ ' + u; if (a < 1e-15) return '0 ' + u; const P = [[1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'μ'], [1e-9, 'n'], [1e-12, 'p']]; const p = P.find(([f]) => a >= f * .9995) || P[P.length - 1]; return sig(v / p[0]) + ' ' + p[1] + u; };
+/* contour line at level Lv through a grid of values V (nx × ny points, cs px apart), by marching squares */
+const SEG2 = { 1: [[3, 2]], 2: [[2, 1]], 3: [[3, 1]], 4: [[0, 1]], 6: [[0, 2]], 7: [[0, 3]], 8: [[0, 3]], 9: [[0, 2]], 11: [[0, 1]], 12: [[3, 1]], 13: [[2, 1]], 14: [[3, 2]] };
+function march(g, V, nx, ny, cs, Lv){
+  for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++){
+    const a = V[j * nx + i], b = V[j * nx + i + 1], d = V[(j + 1) * nx + i], cR = V[(j + 1) * nx + i + 1];
+    const id = (a > Lv ? 8 : 0) | (b > Lv ? 4 : 0) | (cR > Lv ? 2 : 0) | (d > Lv ? 1 : 0); if (!id || id === 15) continue;
+    const ep = e => { const X0 = i * cs, Y0 = j * cs; if (e === 0) return [X0 + cs * (Lv - a) / (b - a), Y0]; if (e === 1) return [X0 + cs, Y0 + cs * (Lv - b) / (cR - b)]; if (e === 2) return [X0 + cs * (Lv - d) / (cR - d), Y0 + cs]; return [X0, Y0 + cs * (Lv - a) / (d - a)]; };
+    let segs = SEG2[id]; if (id === 5 || id === 10){ const ctr = (a + b + cR + d) / 4 > Lv; segs = (id === 5) === ctr ? [[0, 3], [2, 1]] : [[0, 1], [3, 2]]; }
+    segs.forEach(([e1, e2]) => { const p = ep(e1), q = ep(e2); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); });
+  }
+}
+const ratio = r => '×' + (r >= 9.995 ? r.toFixed(1) : r >= .0995 ? r.toFixed(2) : r.toPrecision(2));
+
+/* ---------- 14. Gauss's law for spheres and a line ---------- */
+const GK = [{ n: 'Point charge Q', k: 'point' }, { n: 'Uniform solid sphere', k: 'solid' }, { n: 'Conducting sphere or thin shell', k: 'cond' }, { n: 'Infinite line of charge', k: 'line' }];
+/* dimensionless units: R = 1, k = 1/4πε₀ = 1, and Q = 1 (spheres) or λ = 1 (line) */
+const gaussE = (k, r) => k === 'line' ? 2 / r : k === 'point' ? 1 / (r * r) : r >= 1 ? 1 / (r * r) : k === 'solid' ? r : 0;
+const gaussQ = (k, r) => k === 'solid' ? Math.min(1, r ** 3) : k === 'cond' ? (r >= 1 ? 1 : 0) : 1;
+R.gauss = (el, o) => {
+  title(el, o.title || "Gauss's law: pick a charge, size the Gaussian surface");
+  const { c, ctx, fit } = canvas(el, w => w >= 560 ? 300 : 560); c.style.touchAction = 'pan-y';
+  const cc = ctl(el, sel(GK, Math.max(0, GK.findIndex(x => x.k === o.kind))) + rg('r', 'Gaussian radius r', .05, 3, .01, clamp(+o.r || .6, .05, 3)));
+  const ks = cc.querySelector('select');
+  const S = wire(cc, { r: v => v.toFixed(2) + ' R' }, () => draw());
+  note(el, 'Drag on the picture or along the graph to change r. The dashed green circle is the Gaussian surface: a sphere, or for the line a coaxial cylinder seen end-on. The orange arrows on it show E there. Units: R = 1 and k = 1/4πε₀ = 1, with total charge Q = 1 for the spheres and charge per length λ = 1 for the line.');
+  const res = out(el); let G = null;
+  const plus = (g, x, y, s, col) => { g.strokeStyle = col; g.lineWidth = 1.6; line(g, x - s, y, x + s, y); line(g, x, y - s, x, y + s); };
+  const draw = () => {
+    const [w, h] = fit(), C = colors(el), g = ctx, wide = w >= 560, kd = GK[+ks.value].k, r = S.v('r'), E = gaussE(kd, r), qe = gaussQ(kd, r), isL = kd === 'line', ym = kd === 'point' || isL ? 4 : 1.25;
+    const SZ = wide ? Math.min(h, w * .44) : Math.min(w, 290), cx = wide ? SZ / 2 : w / 2, cy = wide ? h / 2 : SZ / 2, sc = (SZ / 2 - 12) / 3;
+    /* the charge distribution */
+    if (kd === 'solid'){ g.fillStyle = C.warn; g.globalAlpha = .14; g.beginPath(); g.arc(cx, cy, sc, 0, TAU); g.fill(); g.globalAlpha = .3; g.beginPath(); g.arc(cx, cy, Math.min(r, 1) * sc, 0, TAU); g.fill(); g.globalAlpha = 1;
+      g.strokeStyle = C.warn; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, sc, 0, TAU); g.stroke();
+      for (let i = 0; i < 26; i++){ const rr = Math.sqrt((i + .5) / 26) * .9, a = i * 2.39996; g.globalAlpha = rr < r ? 1 : .4; plus(g, cx + rr * sc * Math.cos(a), cy - rr * sc * Math.sin(a), 3, C.warn); } g.globalAlpha = 1; }
+    else if (kd === 'cond'){ g.fillStyle = C.mute; g.globalAlpha = .14; g.beginPath(); g.arc(cx, cy, sc, 0, TAU); g.fill(); g.globalAlpha = 1; g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, sc, 0, TAU); g.stroke();
+      for (let i = 0; i < 16; i++){ const a = i * TAU / 16; plus(g, cx + (sc + 7) * Math.cos(a), cy - (sc + 7) * Math.sin(a), 3, C.warn); }
+      text(g, el, 'E = 0 inside', cx, cy + 4, C.mute, { a: 'center', s: 11 }); }
+    else { dot(g, cx, cy, 8, C.warn); text(g, el, '+', cx, cy + 1, '#fff', { a: 'center', bl: 'middle', b: 1, s: 13 }); if (isL) text(g, el, 'line, end-on', cx, cy + 22, C.mute, { a: 'center', s: 11 }); }
+    /* the Gaussian surface, a radius label and E on the surface */
+    const rp = r * sc; g.strokeStyle = C.grn; g.lineWidth = 2.2; g.setLineDash([6, 4]); g.beginPath(); g.arc(cx, cy, rp, 0, TAU); g.stroke(); g.setLineDash([]);
+    const la = -Math.PI / 5; g.strokeStyle = C.grn; g.lineWidth = 1.2; line(g, cx, cy, cx + rp * Math.cos(la), cy + rp * Math.sin(la)); text(g, el, 'r', cx + rp * .55 * Math.cos(la) + 4, cy + rp * .55 * Math.sin(la) + 14, C.grn, { b: 1 });
+    if (E > 1e-9){ const al = clamp(E / ym * 34, 7, 34); for (let i = 0; i < 8; i++){ const a = (i + .5) * TAU / 8, ux = Math.cos(a), uy = -Math.sin(a); arrow(g, cx + rp * ux, cy + rp * uy, cx + (rp + al) * ux, cy + (rp + al) * uy, C.acc, 2); } }
+    /* E(r) */
+    const yl = isL ? 'E (kλ/R)' : 'E (kQ/R²)';
+    const P = wide ? frame(g, el, C, w, h, [0, 3], [0, ym], { l: SZ + 40, xs: .5, xt: 'r/R', yl }) : frame(g, el, C, w, h, [0, 3], [0, ym], { y: SZ, h: h - SZ, xs: .5, xt: 'r/R', yl });
+    G = { wide, SZ, cx, cy, sc, P };
+    clip(g, P, () => {
+      if (kd === 'solid' || kd === 'cond'){ curve(g, P, x => 1 / (x * x), .05, 3, C.mute, 1.2, [5, 4]); g.strokeStyle = C.mute; g.setLineDash([3, 3]); g.lineWidth = 1; line(g, P.X(1), P.T, P.X(1), P.B); g.setLineDash([]); }
+      if (kd === 'cond'){ curve(g, P, () => 0, 0, 1, C.co, 2.6, null, 4); g.strokeStyle = C.co; g.setLineDash([3, 3]); g.lineWidth = 1.5; line(g, P.X(1), P.Y(0), P.X(1), P.Y(1)); g.setLineDash([]); curve(g, P, x => 1 / (x * x), 1, 3, C.co, 2.6, null, 400); }
+      else curve(g, P, x => gaussE(kd, x), kd === 'solid' ? 0 : .02, 3, C.co, 2.6, null, 600);
+      const x = P.X(r); g.strokeStyle = C.grn; g.globalAlpha = .7; g.lineWidth = 1.2; line(g, x, P.T, x, P.B); g.globalAlpha = 1; dot(g, x, P.Y(Math.min(E, ym * 1.02)), 5, C.grn);
+    });
+    if (kd === 'solid' || kd === 'cond') text(g, el, 'R', P.X(1) + 4, P.B - 6, C.mute, { b: 1, s: 11 });
+    let s;
+    if (isL) s = `Gaussian surface: a coaxial cylinder of radius r = ${r.toFixed(2)}R and any length l. It encloses charge λl. E is radial, so it is parallel to the end caps (no flux there) and has the same size all over the curved side. Gauss: E·2πrl = λl/ε₀, so E = λ/(2πε₀r) = 2kλ/r = <b>${sig(E)} kλ/R</b>. Halve r and E doubles.`;
+    else {
+      const enc = kd === 'point' ? 'all the charge: Q<sub>encl</sub> = <b>Q</b>' : kd === 'solid' ? (r < 1 ? `only the part of the ball inside r: Q<sub>encl</sub> = Q r³/R³ = <b>${sig(qe)} Q</b>` : 'the whole ball: Q<sub>encl</sub> = <b>Q</b>') : (r < 1 ? 'no charge, because the conductor\u2019s charge all sits on its outer surface: Q<sub>encl</sub> = <b>0</b>' : 'all the charge on the surface: Q<sub>encl</sub> = <b>Q</b>');
+      const form = kd === 'solid' && r < 1 ? 'E = kQ<sub>encl</sub>/r² = kQr/R³' : qe ? 'E = kQ<sub>encl</sub>/r² = kQ/r²' : 'E = 0';
+      s = `A Gaussian sphere of radius r = ${r.toFixed(2)}R encloses ${enc}. By symmetry E is radial and the same all over the sphere, so Gauss gives E·4πr² = Q<sub>encl</sub>/ε₀, that is ${form} = <b>${sig(E)} kQ/R²</b>. Flux through the surface: Φ<sub>E</sub> = Q<sub>encl</sub>/ε₀ = ${sig(qe)} Q/ε₀${kd === 'point' ? ', whatever r is' : ''}.`;
+      if (kd === 'cond' && Math.abs(r - 1) < .005) s += ' At r = R you are on the charged surface itself: E jumps from 0 just inside to kQ/R² just outside (shown).';
+      if (kd === 'solid' && Math.abs(r - 1) < .005) s += ' At r = R the inside and outside formulas agree: E is continuous for a solid ball.';
+      if (kd !== 'point' && r > 1.005) s += ' Outside, this is exactly the field of a point charge Q at the centre (dashed curve).';
+    }
+    res.innerHTML = s;
+  };
+  drag(c, ([px, py]) => { if (!G) return; const inPic = G.wide ? px < G.SZ + 20 : py < G.SZ; const r = inPic ? Math.hypot(px - G.cx, py - G.cy) / G.sc : G.P.ix(px); S.set('r', clamp(Math.round(r * 100) / 100, .05, 3)); draw(); });
+  ks.addEventListener('input', draw);
+  live(el, draw);
+};
+
+/* ---------- 15. parallel-plate capacitor: spacing, dielectric, battery on or off ---------- */
+R.capacitor = (el, o) => {
+  title(el, o.title || 'Parallel-plate capacitor: spacing, dielectric, battery');
+  const { c, ctx, fit } = canvas(el, w => w >= 560 ? 280 : 500); c.style.touchAction = 'pan-y';
+  const d0 = clamp(+o.d || 2, .5, 5), V0 = +o.V || 12, Acm = +o.A || 100, A = Acm * 1e-4, e0 = 8.85e-12;
+  const cc = ctl(el, '<select aria-label="What is held fixed"><option value="v">Connected to the battery (V fixed)</option><option value="q">Isolated (Q fixed)</option></select>' + rg('d', 'spacing d', .5, 5, .1, d0) + rg('K', 'dielectric K', 1, 10, .1, clamp(+o.K || 1, 1, 10)) + '<button type="button" class="wbtn" data-a="r">Back to the start</button>');
+  const ms = cc.querySelector('select'); ms.value = o.mode === 'isolated' || o.mode === 'q' ? 'q' : 'v';
+  const S = wire(cc, { d: v => v.toFixed(1) + ' mm', K: v => v.toFixed(1) }, () => draw());
+  note(el, `Start: an air gap (K = 1) of d = ${d0} mm, plates of area ${Acm} cm², charged by a ${V0} V battery. Then either leave the battery connected, so V stays ${V0} V, or disconnect it first, so Q keeps its starting value. The bars compare each quantity with its starting value on a log scale (up = bigger).`);
+  const res = out(el);
+  /* the largest ratio either way on the sliders' range sets a fixed log scale */
+  const span = Math.ceil(Math.max(Math.log10(10 * d0 / .5), Math.log10(5 * 10 / d0), 1) * 10) / 10;
+  const draw = () => {
+    const [w, h] = fit(), C = colors(el), g = ctx, wide = w >= 560, conn = ms.value === 'v', dm = S.v('d'), d = dm * 1e-3, K = S.v('K');
+    const C0 = e0 * A / (d0 * 1e-3), Q0 = C0 * V0, E0 = V0 / (d0 * 1e-3), U0 = .5 * C0 * V0 * V0;
+    const Cn = K * e0 * A / d, Q = conn ? Cn * V0 : Q0, V = Q / Cn, E = V / d, U = .5 * Q * V;
+    const rat = [['C', Cn / C0], ['Q', Q / Q0], ['V', V / V0], ['E', E / E0], ['U', U / U0]];
+    /* left or top: the capacitor */
+    const pw = wide ? w * .46 : w, ph = wide ? h : 230, half = Math.min(pw - 130, 230) / 2, mx = Math.max(pw / 2 + 14, 96 + half), my = ph / 2, gap = Math.max(10, dm / 5 * (ph - 76)), yT = my - gap / 2, yB = my + gap / 2;
+    if (K > 1.001){ g.fillStyle = C.co; g.globalAlpha = .08 + .3 * (K - 1) / 9; g.fillRect(mx - half, yT, 2 * half, gap); g.globalAlpha = 1; if (gap >= 18) text(g, el, 'K = ' + K.toFixed(1), mx + half - 6, my + 4, C.co, { a: 'right', b: 1, s: 11 }); }
+    const nE = clamp(Math.round(5 * E / E0), 1, 18); g.globalAlpha = .75;
+    for (let i = 0; i < nE; i++){ const x = mx - half + (i + .5) * 2 * half / nE; if (gap >= 16) arrow(g, x, yT + 3, x, yB - 3, C.acc, 1.4); else { g.strokeStyle = C.acc; g.lineWidth = 1.4; line(g, x, yT, x, yB); } }
+    g.globalAlpha = 1;
+    if (K > 1.001 && gap >= 22){ const nb = Math.round(clamp(Math.round(6 * Q / Q0), 1, 24) * (1 - 1 / K)); for (let i = 0; i < nb; i++){ const x = mx - half + (i + .5) * 2 * half / Math.max(nb, 1); text(g, el, '−', x, yT + 11, C.co, { a: 'center', s: 11, b: 1 }); text(g, el, '+', x, yB - 4, C.warn, { a: 'center', s: 11, b: 1 }); } }
+    g.fillStyle = C.ink; g.fillRect(mx - half, yT - 6, 2 * half, 6); g.fillRect(mx - half, yB, 2 * half, 6);
+    const nQ = clamp(Math.round(6 * Q / Q0), 1, 24); for (let i = 0; i < nQ; i++){ const x = mx - half + (i + .5) * 2 * half / nQ; text(g, el, '+', x, yT - 9, C.warn, { a: 'center', b: 1, s: 13 }); text(g, el, '−', x, yB + 19, C.co, { a: 'center', b: 1, s: 13 }); }
+    /* the battery on the left, or the cut leads */
+    const bx = mx - half - 34; g.strokeStyle = C.ink; g.lineWidth = 1.6;
+    if (conn){ line(g, mx - half, yT - 3, bx, yT - 3); line(g, bx, yT - 3, bx, my - 6); line(g, mx - half, yB + 3, bx, yB + 3); line(g, bx, yB + 3, bx, my + 6); g.lineWidth = 2.5; line(g, bx - 11, my - 6, bx + 11, my - 6); g.lineWidth = 4; line(g, bx - 6, my + 6, bx + 6, my + 6); text(g, el, V0 + ' V', bx - 14, my + 4, C.ink, { a: 'right', b: 1, s: 11 }); }
+    else { line(g, mx - half, yT - 3, bx + 10, yT - 3); line(g, mx - half, yB + 3, bx + 10, yB + 3); text(g, el, 'no battery', bx + 8, my + 4, C.mute, { a: 'right', s: 11 }); }
+    g.strokeStyle = C.mute; g.lineWidth = 1; const dx = mx + half + 12; line(g, dx, yT, dx, yB); line(g, dx - 4, yT, dx + 4, yT); line(g, dx - 4, yB, dx + 4, yB); text(g, el, 'd', dx + 5, my + 4, C.mute, { b: 1, s: 11 });
+    /* right or bottom: ratio bars on a log scale */
+    const x0 = wide ? pw + 30 : 44, x1 = w - 8, y0 = wide ? 22 : ph + 22, y1 = h - 26, Y = lg => y0 + (span - lg) / (2 * span) * (y1 - y0), cw = (x1 - x0) / 5;
+    g.font = '11px ' + font(el); g.textAlign = 'right';
+    for (let e = -2; e <= 2; e++){ if (Math.abs(e) > span + 1e-9) continue; g.strokeStyle = e ? C.line : C.mute; g.lineWidth = e ? 1 : 1.5; line(g, x0, Y(e), x1, Y(e)); g.fillStyle = C.mute; g.fillText('×' + [0.01, 0.1, 1, 10, 100][e + 2], x0 - 4, Y(e) + 4); }
+    g.textAlign = 'left';
+    rat.forEach(([n, r], i) => { const lg = Math.log10(r), xm = x0 + cw * (i + .5), bw = Math.min(34, cw * .55), up = lg > .001, dn = lg < -.001;
+      g.fillStyle = up ? C.acc : dn ? C.co : C.mute; if (up || dn) g.fillRect(xm - bw / 2, Math.min(Y(0), Y(lg)), bw, Math.abs(Y(lg) - Y(0))); else g.fillRect(xm - bw / 2, Y(0) - 1.5, bw, 3);
+      text(g, el, ratio(r), xm, dn ? Y(lg) + 13 : Y(lg) - 5, C.ink, { a: 'center', b: 1, s: 11 }); text(g, el, n, xm, y1 + 17, C.ink, { a: 'center', b: 1, s: 13 }); });
+    const dU = U - U0, Wb = conn ? V0 * (Q - Q0) : 0, Wx = dU - Wb, nJ = v => sig(v * 1e9) + ' nJ';
+    res.innerHTML = `C = Kε₀A/d = <b>${sig(Cn * 1e12)} pF</b>, Q = <b>${sig(Q * 1e9)} nC</b>, V = <b>${sig(V)} V</b>, E = V/d = <b>${sig(E / 1e3)} kV/m</b>, U = ½QV = <b>${nJ(U)}</b>. ` +
+      (conn ? `The battery holds V at ${V0} V, so Q = CV follows C, E = V/d depends only on d, and U = ½CV² follows C.` : `With no battery, Q cannot change, so V = Q/C goes the opposite way to C, E = Q/(Kε₀A) drops only with K, and U = Q²/2C goes the opposite way to C.`) +
+      (K > 1.001 ? ` Induced charge on each face of the dielectric: Q(1 − 1/K) = ${sig(Q * (1 - 1 / K) * 1e9)} nC.` : '') +
+      (Math.abs(dU) > 1e-3 * U0 ? ` Energy since the start: ΔU = ${nJ(dU)}${conn ? `, the battery supplied VΔQ = ${nJ(Wb)}` : ''}, so whoever moved the plates or the slab did work ${conn ? 'ΔU − VΔQ' : 'ΔU'} = <b>${nJ(Wx)}</b> (${Wx > 0 ? 'positive: work against the electric forces' : 'negative: the electric forces did the work, pulling the plates together or the slab in'}).` : '');
+  };
+  cc.querySelector('[data-a=r]').onclick = () => { S.set('d', d0); S.set('K', 1); draw(); };
+  ms.addEventListener('input', draw);
+  live(el, draw);
+};
+
+/* ---------- 16. resistance of a wire and its temperature dependence ---------- */
+const MAT = [{ n: 'Copper', rho: 1.72e-8, a: .00393, col: '#c47a3e' }, { n: 'Aluminium', rho: 2.75e-8, a: .0039, col: '#a7aeb6' }, { n: 'Nichrome', rho: 1.00e-6, a: .0004, col: '#86828f' }];
+R.resistor = (el, o) => {
+  title(el, o.title || 'Resistance of a wire: R = ρL/A');
+  const { c, ctx, fit } = canvas(el, 300); c.style.touchAction = 'pan-y';
+  const m0 = Math.max(0, MAT.findIndex(m => m.n.toLowerCase().startsWith(String(o.mat || 'copper').toLowerCase().slice(0, 4))));
+  const cc = ctl(el, sel(MAT, m0) + rg('L', 'length L', .1, 10, .1, o.L || 5) + rg('A', 'area A', .05, 5, .05, o.A || .5) + rg('T', 'temperature T', -50, 250, 1, o.T ?? 20) + rg('V', 'voltage V', 0, 12, .1, o.V ?? 1.5));
+  const ms = cc.querySelector('select');
+  const S = wire(cc, { L: v => v.toFixed(1) + ' m', A: v => v.toFixed(2) + ' mm²', T: v => neg(v) + ' °C', V: v => v.toFixed(1) + ' V' }, () => draw());
+  note(el, 'ρ₀ and α are the 20 °C values from the table above. The wire is drawn with its length and thickness to scale against the slider ranges, and its colour warms as T rises. The graph is R against T for this wire: a straight line, R = R₀[1 + α(T − 20 °C)], whose slope is set by α.');
+  const res = out(el);
+  const draw = () => {
+    const [w, h] = fit(), C = colors(el), g = ctx, m = MAT[+ms.value], L = S.v('L'), Amm = S.v('A'), A = Amm * 1e-6, T = S.v('T'), V = S.v('V');
+    const rhoT = m.rho * (1 + m.a * (T - 20)), R0 = m.rho * L / A, Rv = rhoT * L / A, I = V / Rv, P = V * I, J = I / A, Ef = V / L, D = Math.sqrt(4 * A / Math.PI) * 1e3;
+    /* the circuit: battery on the left, the wire along the top, a return lead */
+    const yw = 40, yr = 100, xb = 26, xl = 62, len = 24 + (w - xl - 40) * L / 10, tk = 4 + 16 * Math.sqrt(Amm / 5);
+    g.strokeStyle = C.mute; g.lineWidth = 1.5; line(g, xb, yw, xl, yw); line(g, xl + len, yw, xl + len + 14, yw); line(g, xl + len + 14, yw, xl + len + 14, yr); line(g, xl + len + 14, yr, xb, yr); line(g, xb, yw, xb, (yw + yr) / 2 - 6); line(g, xb, yr, xb, (yw + yr) / 2 + 6);
+    g.strokeStyle = C.ink; g.lineWidth = 2.5; line(g, xb - 11, (yw + yr) / 2 - 6, xb + 11, (yw + yr) / 2 - 6); g.lineWidth = 4; line(g, xb - 6, (yw + yr) / 2 + 6, xb + 6, (yw + yr) / 2 + 6);
+    text(g, el, '+', xb + 14, (yw + yr) / 2 - 6, C.ink, { b: 1, s: 11 });
+    g.fillStyle = m.col; g.fillRect(xl, yw - tk / 2, len, tk);
+    const hot = T > 20 ? clamp((T - 20) / 230, 0, 1) * .6 : 0, cold = T < 20 ? clamp((20 - T) / 70, 0, 1) * .35 : 0;
+    if (hot){ g.fillStyle = '#ff3b1f'; g.globalAlpha = hot; g.fillRect(xl, yw - tk / 2, len, tk); } if (cold){ g.fillStyle = '#4fa3ff'; g.globalAlpha = cold; g.fillRect(xl, yw - tk / 2, len, tk); } g.globalAlpha = 1;
+    g.strokeStyle = C.ink; g.lineWidth = 1; g.strokeRect(xl, yw - tk / 2, len, tk);
+    if (I > 0 && len > 40) arrow(g, xl + len / 2 - 16, yw - tk / 2 - 9, xl + len / 2 + 16, yw - tk / 2 - 9, C.warn, 2);
+    text(g, el, `L = ${L.toFixed(1)} m`, xl, yw + tk / 2 + 15, C.ink, { s: 11, b: 1 }); text(g, el, `A = ${Amm.toFixed(2)} mm² (diameter ${D.toFixed(2)} mm)`, xl, yw + tk / 2 + 29, C.mute, { s: 11 });
+    /* R(T) for this wire */
+    const Rm = R0 * (1 + m.a * 230), [f, u] = Rm < 1e-3 ? [1e6, 'μΩ'] : Rm < 1 ? [1e3, 'mΩ'] : [1, 'Ω'];
+    const P2 = frame(g, el, C, w, h, [-50, 250], [0, Rm * f * 1.15], { y: 118, h: h - 118, xs: 50, xt: 'T (°C)', yl: `R (${u})` });
+    clip(g, P2, () => { curve(g, P2, t => R0 * (1 + m.a * (t - 20)) * f, -50, 250, C.co, 2.4, null, 50);
+      g.strokeStyle = C.mute; g.setLineDash([3, 3]); g.lineWidth = 1; line(g, P2.X(20), P2.T, P2.X(20), P2.B); g.strokeStyle = C.warn; g.setLineDash([4, 3]); line(g, P2.X(T), P2.B, P2.X(T), P2.Y(Rv * f)); line(g, P2.L, P2.Y(Rv * f), P2.X(T), P2.Y(Rv * f)); g.setLineDash([]); dot(g, P2.X(T), P2.Y(Rv * f), 5, C.warn); });
+    text(g, el, '20 °C', P2.X(20) + 4, P2.B - 6, C.mute, { s: 10 });
+    res.innerHTML = `ρ = ρ₀[1 + α(T − 20 °C)] = ${sci(m.rho)} × [1 + ${m.a} × (${neg(T)} − 20)] = <b>${sci(rhoT)} Ω·m</b>. R = ρL/A = <b>${eng(Rv, 'Ω')}</b> (${eng(R0, 'Ω')} at 20 °C, ${neg(((Rv / R0 - 1) * 100).toFixed(1))}% different). ` +
+      (V > 0 ? `I = V/R = <b>${eng(I, 'A')}</b>, P = VI = I²R = <b>${eng(P, 'W')}</b>. Inside the wire E = V/L = ${eng(Ef, 'V/m')} and J = I/A = ${sci(J)} A/m², and E/J = ρ, as it must be.` : 'With V = 0 there is no current.') +
+      (I > 100 ? ' A real source could not push this much current: its internal resistance (25.4) would limit it, and the wire would overheat.' : '');
+  };
+  ms.addEventListener('input', draw);
+  live(el, draw);
+};
+
+/* ---------- 17. two long parallel wires: field and force ---------- */
+R.wires = (el, o) => {
+  title(el, o.title || 'Two long parallel wires, seen end-on');
+  const { c, ctx, fit } = canvas(el, w => clamp(Math.round(w * .62), 280, 380)); c.style.touchAction = 'pan-y';
+  const cc = ctl(el, rg('I1', 'I₁', -20, 20, 1, o.I1 ?? 10) + rg('I2', 'I₂', -20, 20, 1, o.I2 ?? 10) + rg('d', 'separation d', 2, 14, .5, o.d || 6));
+  const S = wire(cc, { I1: v => neg(v) + ' A', I2: v => neg(v) + ' A', d: v => v.toFixed(1) + ' cm' }, () => draw());
+  note(el, 'A positive current comes out of the page (dot), a negative one goes into it (cross). Right-hand rule: with your thumb along the current, your fingers curl the way B goes round the wire, so B circles counterclockwise round a current coming out of the page. Black curves are field lines, closer together where B is stronger; the blue arrows give the direction. Tap or click anywhere to read B there.');
+  const res = out(el); const mu = 4e-7 * Math.PI; let probe = null, TW = null;
+  const draw = () => {
+    const [w, h] = fit(), C = colors(el), g = ctx, I1 = S.v('I1'), I2 = S.v('I2'), d = S.v('d'), bx = boxFor(w, h, 8), sx = w / (bx.x1 - bx.x0);
+    const toP = (x, y) => [(x - bx.x0) * sx, (bx.y1 - y) * sx], toW = (px, py) => [bx.x0 + px / sx, bx.y1 - py / sx]; TW = toW;
+    const Wr = [[-d / 2, 0, I1], [d / 2, 0, I2]];
+    /* B in tesla at (x, y) in cm: each wire gives μ₀I/(2πr) along ẑ × r̂ */
+    const Bf = (x, y) => { let a = 0, b = 0; for (const [xi, yi, I] of Wr){ const dx = (x - xi) / 100, dy = (y - yi) / 100, r2 = dx * dx + dy * dy || 1e-12; a += mu * I / TAU * -dy / r2; b += mu * I / TAU * dx / r2; } return [a, b]; };
+    const Imax = Math.max(Math.abs(I1), Math.abs(I2));
+    /* field lines are the level curves of ψ = Σ Iᵢ ln rᵢ (the vector potential, up to a constant), so equal steps in ψ give line density ∝ |B| */
+    if (Imax > 0){ const cs = 6, nx = Math.ceil(w / cs) + 1, ny = Math.ceil(h / cs) + 1, V = new Float64Array(nx * ny), rmin = 7 / sx; let lo = Infinity, hi = -Infinity;
+      for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++){ const [x, y] = toW(i * cs, j * cs); let p = 0; for (const [xi, yi, I] of Wr) p += I * Math.log(Math.max(Math.hypot(x - xi, y - yi), rmin)); V[j * nx + i] = p; lo = Math.min(lo, p); hi = Math.max(hi, p); }
+      const dp = Imax * .45; g.strokeStyle = C.ink; g.globalAlpha = .55; g.lineWidth = 1.3; g.beginPath(); let n = 0;
+      for (let k = Math.ceil(lo / dp); k * dp <= hi && n < 90; k++, n++) march(g, V, nx, ny, cs, k * dp + dp * .37);
+      g.stroke(); g.globalAlpha = 1;
+      g.strokeStyle = C.co; g.fillStyle = C.co; g.globalAlpha = .5; g.lineWidth = 1.2;
+      for (let px = 17; px < w; px += 34) for (let py = 17; py < h; py += 34){ const [x, y] = toW(px, py); if (Wr.some(([xi, yi]) => Math.hypot(x - xi, y - yi) * sx < 20)) continue; const [a, b] = Bf(x, y), m = Math.hypot(a, b); if (m < 1e-12) continue; const ux = a / m, uy = -b / m; line(g, px - ux * 7, py - uy * 7, px + ux * 7, py + uy * 7); head(g, px + ux * 7, py + uy * 7, Math.atan2(uy, ux), 4); }
+      g.globalAlpha = 1; }
+    /* the place where the two fields cancel, on the line through the wires */
+    let nul = null; if (I1 && I2 && I1 + I2 !== 0){ const xn = (I1 * d / 2 - I2 * d / 2) / (I1 + I2); if (xn > bx.x0 && xn < bx.x1){ nul = xn; const [px, py] = toP(xn, 0); g.strokeStyle = C.grn; g.lineWidth = 2; g.beginPath(); g.arc(px, py, 5, 0, TAU); g.stroke(); text(g, el, 'B = 0', px, py - 10, C.grn, { a: 'center', b: 1, s: 11 }); } }
+    /* the wires and the forces on them */
+    const F = mu * I1 * I2 / (TAU * d / 100), sep = d * sx;
+    Wr.forEach(([xi, yi, I], k) => { const [px, py] = toP(xi, yi); g.fillStyle = C.zone; g.beginPath(); g.arc(px, py, 12, 0, TAU); g.fill(); g.strokeStyle = C.ink; g.lineWidth = 2; g.stroke();
+      if (I > 0) dot(g, px, py, 3.5, C.ink); else if (I < 0){ g.lineWidth = 2; line(g, px - 6, py - 6, px + 6, py + 6); line(g, px - 6, py + 6, px + 6, py - 6); }
+      text(g, el, `I${k ? '₂' : '₁'} = ${neg(I)} A`, px, py + 30, C.ink, { a: 'center', b: 1, s: 11 });
+      if (F){ const toward = k ? -1 : 1, dir = F > 0 ? toward : -toward, L = Math.max(14, Math.min(30, F > 0 ? sep / 2 - 4 : 30)); arrow(g, px, py - 22, px + dir * L, py - 22, C.warn, 2.6); text(g, el, 'F', px + dir * (L + 8), py - 18, C.warn, { a: 'center', b: 1, s: 12 }); } });
+    let pr = '';
+    if (probe){ const [x, y] = probe, [a, b] = Bf(x, y), m = Math.hypot(a, b), [px, py] = toP(x, y); g.strokeStyle = C.ink; g.lineWidth = 1.5; line(g, px - 6, py, px + 6, py); line(g, px, py - 6, px, py + 6);
+      if (m > 1e-12) arrow(g, px, py, px + a / m * 38, py - b / m * 38, C.acc, 3);
+      const each = Wr.map(([xi, yi, I]) => mu * Math.abs(I) / (TAU * Math.max(Math.hypot(x - xi, y - yi), 1e-9) / 100) * 1e6);
+      pr = ` At (${neg(x.toFixed(1))}, ${neg(y.toFixed(1))}) cm: |B| = <b>${sig(m * 1e6)} μT</b> (orange arrow). On their own, wire 1 would give ${sig(each[0])} μT there and wire 2 ${sig(each[1])} μT; the fields add as vectors.`; }
+    const B12 = mu * Math.abs(I1) / (TAU * d / 100);
+    res.innerHTML = (F ? `F/L = μ₀I₁I₂/(2πd) = <b>${sig(Math.abs(F) * 1e3)} mN/m</b> on each wire. The currents are ${F > 0 ? 'in the same direction, so the wires <b>attract</b>' : 'in opposite directions, so the wires <b>repel</b>'} (equal and opposite forces, even when the currents differ). Check on wire 2: wire 1's field there is μ₀|I₁|/(2πd) = ${sig(B12 * 1e6)} μT, and F/L = |I₂|B₁.`
+      : 'One current is zero, so there is no force between the wires.') + (nul !== null ? ` The fields cancel at x = ${neg(nul.toFixed(2))} cm (green ring)${Math.abs(nul) < d / 2 ? ', between the wires' : ', outside, on the side of the weaker current'}.` : '') + pr;
+  };
+  c.addEventListener('pointerdown', e => { if (!TW) return; probe = TW(...pos(c, e)); draw(); });
+  live(el, draw);
+};
+
+/* ---------- 18. motional emf: a rod sliding on rails ---------- */
+R.induction = (el, o) => {
+  title(el, o.title || 'Motional emf: a rod sliding on rails');
+  const { c, ctx, fit } = canvas(el, w => w >= 560 ? 340 : 380); c.style.touchAction = 'pan-y';
+  const cc = ctl(el, rg('B', 'B', .1, 2, .05, o.B || .5) + rg('L', 'rod length L', .1, 1, .05, o.L || .5) + rg('v', 'speed v', -5, 5, .1, o.v ?? 2) + rg('R', 'R', .5, 20, .5, o.R || 2) + '<button type="button" class="wbtn" data-a="p">Pause</button>');
+  const X0 = .2, X1 = 2, SLOW = .25; let x = X0, sv = 1;
+  const restart = () => { x = S.v('v') >= 0 ? X0 : X1; };
+  const S = wire(cc, { B: v => v.toFixed(2) + ' T', L: v => v.toFixed(2) + ' m', v: v => neg(v.toFixed(1)) + ' m/s', R: v => v.toFixed(1) + ' Ω' }, k => { if (k === 'v' && Math.sign(S.v('v')) !== sv){ sv = Math.sign(S.v('v')); restart(); } draw(); });
+  note(el, 'B points into the page (×). The resistor joins the rails on the left; the rod and rails close the loop. Positive v moves the rod right, negative v left. The motion is shown 4 times slower than real, and the rod starts again when it reaches the end. The graph is the flux through the loop against time: its slope is the emf.');
+  const res = out(el); sv = Math.sign(S.v('v')); restart();
+  const A = anim(el, dt => { const v = S.v('v'); x += v * dt * SLOW; if (x > X1 || x < X0) restart(); draw(); });
+  const draw = () => {
+    const [w, h] = fit(), C = colors(el), g = ctx, B = S.v('B'), L = S.v('L'), v = S.v('v'), Rv = S.v('R');
+    const emf = B * L * v, I = emf / Rv, F = Math.abs(I) * L * B, Pm = F * Math.abs(v), Pe = I * I * Rv, Phi = B * L * x;
+    const th = Math.round(h * .56), sc = Math.min((w - 60) / 2.1, th - 70), ox = Math.max(34, (w - 2.1 * sc) / 2 + 12), cy = th / 2 + 4, X = xm => ox + xm * sc, yt = cy - L * sc / 2, yb = cy + L * sc / 2;
+    g.strokeStyle = C.mute; g.globalAlpha = .18 + .3 * B / 2; g.lineWidth = 1.1;
+    for (let px = 14; px < w; px += 28) for (let py = 14; py < th - 6; py += 28){ line(g, px - 3, py - 3, px + 3, py + 3); line(g, px - 3, py + 3, px + 3, py - 3); }
+    g.globalAlpha = 1; text(g, el, 'B into the page', 6, 12, C.mute, { s: 11, b: 1 });
+    g.fillStyle = C.co; g.globalAlpha = .13; g.fillRect(X(0), yt, X(x) - X(0), yb - yt); g.globalAlpha = 1;
+    g.strokeStyle = C.ink; g.lineWidth = 2.5; line(g, X(0), yt, X(2.1), yt); line(g, X(0), yb, X(2.1), yb);
+    /* the resistor: a zigzag joining the rails */
+    g.lineWidth = 1.8; g.beginPath(); g.moveTo(X(0), yt); const zz = 8; for (let k = 1; k < zz; k++) g.lineTo(X(0) + (k % 2 ? -7 : 7), yt + (yb - yt) * k / zz); g.lineTo(X(0), yb); g.stroke();
+    text(g, el, 'R', X(0) - 12, cy + 4, C.ink, { a: 'right', b: 1 });
+    /* induced current round the loop (counterclockwise on the page when v > 0) and its own field inside the loop */
+    if (Math.abs(I) > 1e-9){ const s = v > 0 ? 1 : -1, xm = (X(0) + X(x)) / 2; g.fillStyle = C.warn; g.strokeStyle = C.warn; g.globalAlpha = .8; g.lineWidth = 1.5 + 2.5 * clamp(Math.log10(1 + Math.abs(I)) / 1.3, 0, 1);
+      g.beginPath(); g.moveTo(X(0) + 4, yt + 4); g.lineTo(X(x) - 4, yt + 4); g.lineTo(X(x) - 4, yb - 4); g.lineTo(X(0) + 4, yb - 4); g.stroke(); g.globalAlpha = 1;
+      head(g, xm - s * 6, yt + 4, s > 0 ? Math.PI : 0, 9); head(g, xm + s * 6, yb - 4, s > 0 ? 0 : Math.PI, 9); head(g, X(x) - 4, cy - s * 6, s > 0 ? -Math.PI / 2 : Math.PI / 2, 9);
+      text(g, el, 'I', X(x) - 12, cy + 4, C.warn, { a: 'right', b: 1 });
+      if (X(x) - X(0) > 70 && yb - yt > 40){ const bx = xm, by = cy; g.fillStyle = C.zone; g.beginPath(); g.arc(bx, by, 9, 0, TAU); g.fill(); g.strokeStyle = C.warn; g.lineWidth = 1.8; g.stroke(); if (s > 0) dot(g, bx, by, 3, C.warn); else { line(g, bx - 5, by - 5, bx + 5, by + 5); line(g, bx - 5, by + 5, bx + 5, by - 5); } text(g, el, 'induced B', bx, by + 22, C.warn, { a: 'center', s: 10, b: 1 }); } }
+    /* the rod, its velocity, the magnetic drag and the push that keeps v constant */
+    g.strokeStyle = C.acc; g.lineWidth = 5; line(g, X(x), yt - 8, X(x), yb + 8);
+    const lab = (str, x0, y0, col, right) => { g.font = '700 11px ' + font(el); const tw = g.measureText(str).width, x1 = right ? x0 - tw : x0, xl = clamp(x1, 3, w - 3 - tw); text(g, el, str, xl, Math.abs(xl - x1) > 1 ? y0 + 15 : y0, col, { b: 1, s: 11 }); };
+    if (Math.abs(v) > 1e-9){ const s = Math.sign(v); arrow(g, X(x), yt - 18, X(x) + s * 34, yt - 18, C.acc, 2.4); text(g, el, 'v', X(x) + s * 42, yt - 14, C.acc, { a: 'center', b: 1 });
+      arrow(g, X(x), yb + 18, X(x) - s * 34, yb + 18, C.warn, 2.4); lab('F = ILB', X(x) - s * 40, yb + 22, C.warn, s > 0);
+      g.setLineDash([4, 3]); arrow(g, X(x), yb + 18, X(x) + s * 34, yb + 18, C.grn, 2); g.setLineDash([]); lab('push', X(x) + s * 40, yb + 22, C.grn, s < 0); }
+    text(g, el, 'L', X(x) + 9, cy + 4, C.acc, { b: 1 });
+    /* flux against time over one sweep */
+    const Ts = Math.abs(v) > 1e-9 ? (X1 - X0) / Math.abs(v) : 1, xs = v >= 0 ? X0 : X1, tNow = Math.abs(v) > 1e-9 ? (x - xs) / v : 0, ph = t => B * L * (xs + v * t);
+    const P = frame(g, el, C, w, h, [0, Ts], [0, B * L * X1 * 1.12], { y: th + 4, h: h - th - 4, xt: 't (s)', yl: 'Φ (Wb)' });
+    clip(g, P, () => { curve(g, P, ph, 0, Ts, C.co, 1.2, [5, 4], 20); curve(g, P, ph, 0, tNow, C.co, 2.6, null, 40); dot(g, P.X(tNow), P.Y(ph(tNow)), 5, C.co); });
+    if (v >= 0) text(g, el, `slope = dΦ/dt = ${neg(sig(emf))} V`, P.L + 8, P.T + 28, C.co, { b: 1, s: 11 }); else text(g, el, `slope = dΦ/dt = ${neg(sig(emf))} V`, P.R - 4, P.T + 12, C.co, { a: 'right', b: 1, s: 11 });
+    res.innerHTML = Math.abs(v) < 1e-9 ? `The rod is not moving: Φ = BLx = ${sig(Phi)} Wb stays constant, so there is no emf, no current and no force.` :
+      `Flux through the loop Φ = BLx = <b>${sig(Phi)} Wb</b> (x = ${x.toFixed(2)} m), ${v > 0 ? 'growing' : 'shrinking'} at dΦ/dt = BLv. So |ℰ| = BLv = <b>${sig(Math.abs(emf))} V</b> and I = ℰ/R = <b>${sig(Math.abs(I))} A</b>, ` +
+      (v > 0 ? '<b>counterclockwise</b> (up through the rod): its own field inside the loop points out of the page, against the growing inward flux (Lenz).' : '<b>clockwise</b> (down through the rod): its own field inside the loop points into the page, making up for the inward flux that is being lost (Lenz).') +
+      ` The field pushes on the current in the rod with F = ILB = B²L²v/R = <b>${sig(F)} N</b>, pointing ${v > 0 ? 'left' : 'right'}, against the motion. To keep v constant you push with the same force, supplying Fv = <b>${sig(Pm)} W</b>; the resistor dissipates I²R = <b>${sig(Pe)} W</b>. The same, as energy conservation demands.`;
+  };
+  playBtn(cc.querySelector('[data-a=p]'), A, draw);
+  live(el, draw); A.kick();
+};
+
+/* ---------- 19. thin-film interference: reflected spectrum and colour ---------- */
+/* CIE 1931 2° colour matching functions, multi-lobe Gaussian fit (Wyman, Sloan and Shirley 2013) */
+const cmf = l => { const G2 = (m, s1, s2) => { const t = (l - m) / (l < m ? s1 : s2); return Math.exp(-.5 * t * t); };
+  return [1.056 * G2(599.8, 37.9, 31) + .362 * G2(442, 16, 26.7) - .065 * G2(501.1, 20.4, 26.2), .821 * G2(568.8, 46.9, 40.5) + .286 * G2(530.9, 16.3, 31.1), 1.217 * G2(437, 11.8, 36) + .681 * G2(459, 26, 13.8)]; };
+const xyz2rgb = ([X, Y, Z]) => [3.2406 * X - 1.5372 * Y - .4986 * Z, -.9689 * X + 1.8758 * Y + .0415 * Z, .0557 * X - .204 * Y + 1.057 * Z];
+const gam = v => { v = clamp(v, 0, 1); return Math.round(255 * (v <= .0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - .055)); };
+const LAMS = []; for (let l = 380; l <= 750; l += 5) LAMS.push(l);
+/* white = a perfect reflector under equal-energy light; dividing by it white-balances each channel */
+const WHITE = xyz2rgb(LAMS.reduce((s, l) => { const q = cmf(l); return [s[0] + q[0], s[1] + q[1], s[2] + q[2]]; }, [0, 0, 0]));
+const YW = LAMS.reduce((s, l) => s + cmf(l)[1], 0);
+const rgbStr = rgb => { const m = Math.min(...rgb), a = m < 0 ? rgb.map(v => v - m) : rgb; return `rgb(${a.map(gam).join(',')})`; };
+const SPEC = {}; for (let l = 380; l <= 750; l++){ const q = xyz2rgb(cmf(l)).map((v, i) => v / WHITE[i]), m = Math.min(...q), a = q.map(v => v - Math.min(m, 0)), mx = Math.max(...a), fade = clamp((l - 380) / 40, .25, 1) * clamp((750 - l) / 50, .25, 1); SPEC[l] = rgbStr(a.map(v => v / mx * fade)); }
+const filmR = (n1, n2, n3, t, l) => { const r1 = (n1 - n2) / (n1 + n2), a2 = (1 - r1 * r1) * (n2 - n3) / (n2 + n3); return r1 * r1 + a2 * a2 + 2 * r1 * a2 * Math.cos(4 * Math.PI * n2 * t / l); };
+const SUB = [{ n: 'Air below (n = 1.00)', v: 1, k: 'air' }, { n: 'Water below (n = 1.33)', v: 1.33, k: 'water' }, { n: 'Glass below (n = 1.50)', v: 1.5, k: 'glass' }];
+R.thinfilm = (el, o) => {
+  title(el, o.title || 'Thin-film interference: which colours reflect');
+  const { c, ctx, fit } = canvas(el, w => w >= 560 ? 290 : 330); c.style.touchAction = 'pan-y';
+  const cc = ctl(el, sel(SUB, Math.max(0, SUB.findIndex(s => s.k === o.below))) + rg('t', 'thickness t', 0, 1500, 5, clamp(o.t ?? 300, 0, 1500)) + rg('n', 'film index n', 1.2, 2.4, .01, clamp(o.n || 1.33, 1.2, 2.4)));
+  const bs = cc.querySelector('select');
+  const S = wire(cc, { t: v => v + ' nm', n: v => v.toFixed(2) }, () => draw());
+  note(el, 'White light comes from air at normal incidence. The curve is the fraction reflected at each vacuum wavelength, from the two waves reflected at the top and bottom surfaces (multiple reflections ignored, which is fine when each surface reflects only a few percent), with the colour of each wavelength filled in under it. Dashed lines mark the constructive wavelengths. The swatch is roughly the colour you would see, brightened so that the strongest reflection these indices can give is full brightness.');
+  const res = out(el);
+  const draw = () => {
+    const [w, h] = fit(), C = colors(el), g = ctx, n1 = 1, n2 = S.v('n'), n3 = SUB[+bs.value].v, t = S.v('t'), Rf = l => filmR(n1, n2, n3, t, l);
+    const r1 = (n1 - n2) / (n1 + n2), a2 = (1 - r1 * r1) * (n2 - n3) / (n2 + n3), Rpk = (Math.abs(r1) + Math.abs(a2)) ** 2;
+    const sTop = n2 > n1, noBot = Math.abs(n3 - n2) < 1e-9, sBot = !noBot && n3 > n2, nsh = (sTop ? 1 : 0) + (sBot ? 1 : 0), half = nsh === 1, p = 2 * n2 * t;
+    /* constructive and destructive wavelengths in the visible: 2nt = (m + f)λ with f = ½ for one shift, 0 otherwise */
+    const list = f => { const a = []; if (noBot || p <= 0) return a; for (let m = 0; m < 200; m++){ if (m + f === 0) continue; const l = p / (m + f); if (l < 380) break; if (l <= 750) a.push([l, m]); } return a; };
+    const con = list(half ? .5 : 0), des = list(half ? 0 : .5);
+    /* the swatch */
+    const XYZ = LAMS.reduce((s, l) => { const q = cmf(l), r = Rf(l); return [s[0] + r * q[0], s[1] + r * q[1], s[2] + r * q[2]]; }, [0, 0, 0]);
+    const rgb = xyz2rgb(XYZ).map((v, i) => v / WHITE[i] / Rpk), Yp = XYZ[1] / YW * 100;
+    g.fillStyle = rgbStr(rgb); g.fillRect(46, 6, 70, 28); g.strokeStyle = C.mute; g.lineWidth = 1; g.strokeRect(46, 6, 70, 28);
+    text(g, el, 'reflected colour (approx.)', 124, 17, C.ink, { s: 11, b: 1 });
+    text(g, el, noBot ? 'no reflection from the bottom: no interference' : `${nsh} shift${nsh === 1 ? '' : 's'}: bright at 2nt = ${half ? '(m + ½)λ' : 'mλ'}`, 124, 31, C.mute, { s: 11 });
+    const ym = Math.max(Rpk * 100 * 1.15, .5);
+    const P = frame(g, el, C, w, h, [380, 750], [0, ym], { y: 40, h: h - 40, xs: 50, xt: 'λ (nm)', yl: 'R (%)' });
+    for (let px = Math.floor(P.L); px < P.R; px += 2){ const l = Math.round(clamp(P.ix(px + 1), 380, 750)), y = P.Y(Rf(l) * 100); g.fillStyle = SPEC[l]; g.globalAlpha = .8; g.fillRect(px, y, 2, P.B - y); }
+    g.globalAlpha = 1;
+    clip(g, P, () => { curve(g, P, l => Rf(l) * 100, 380, 750, C.ink, 2, null, 500);
+      g.strokeStyle = C.ink; g.setLineDash([4, 3]); g.lineWidth = 1.2; g.globalAlpha = .7; con.forEach(([l]) => line(g, P.X(l), P.T, P.X(l), P.B)); g.setLineDash([]); g.globalAlpha = 1; });
+    if (con.length <= 5) con.forEach(([l, m]) => text(g, el, `${Math.round(l)}`, P.X(l), P.T + 2, C.ink, { a: 'center', s: 10, b: 1 }));
+    const fmt = a => a.length ? a.map(([l, m]) => `${Math.round(l)} nm (m = ${m})`).join(', ') : 'none';
+    const sh = (a, b, on) => `${a.toFixed(2)} → ${b.toFixed(2)}: ${on ? 'half-cycle shift' : 'no shift'}`;
+    res.innerHTML = `Indices from the top: air 1.00, film ${n2.toFixed(2)}, ${SUB[+bs.value].k} ${n3.toFixed(2)}. Top surface ${sh(n1, n2, sTop)}. Bottom surface ${noBot ? `${n2.toFixed(2)} → ${n3.toFixed(2)}: same index, so no reflection there and nothing to interfere with` : sh(n2, n3, sBot)}. ` +
+      (noBot ? '' : `${half ? 'One shift in total' : nsh ? 'Two shifts, which cancel' : 'No shifts'}, so reflection is strong when 2nt = ${half ? '(m + ½)λ' : 'mλ'} and weak when 2nt = ${half ? 'mλ' : '(m + ½)λ'}. Here 2nt = <b>${sig(p)} nm</b>. Constructive in the visible: <b>${fmt(con)}</b>. Destructive: ${fmt(des)}. `) +
+      (!noBot && half && p < 60 ? 'The film is much thinner than any wavelength, so with one shift the two reflections cancel everywhere: the film looks black. ' : '') +
+      (con.length > 4 ? 'With this many maxima the colours overlap and wash out towards white, which is why thick films show no colour. ' : '') +
+      `Reflectance ranges up to ${sig(Rpk * 100)}% with these indices; weighted by the eye's sensitivity the film reflects about ${sig(Yp)}% of white light.`;
+  };
+  bs.addEventListener('input', draw);
+  live(el, draw);
+};
+
 /* ---------- exam timer (Exam practice) ---------- */
 R.timer = (el, o) => {
   const key = 'phys2.timer.' + (o.k || 'x'), mins = o.min || 150;

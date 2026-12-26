@@ -274,6 +274,9 @@ body:String.raw`
 <div class="key"><span class="lab">Where the energy goes</span>
 <p>Isolated: \(U\) drops, so the field does positive work on the slab: a dielectric is <b>pulled into</b> a charged capacitor. Connected: \(U\) rises, and the battery supplies \(\Delta Q\,V=2\Delta U\). Half of that is stored, half does work pulling the slab in. The slab is pulled in either way.</p></div>
 <div class="note"><span class="lab">How to do a dielectric problem</span><ol><li>Ask first: is the battery still connected (\(V\) fixed) or was it disconnected first (\(Q\) fixed)?</li><li>Find the new capacitance: \(C=KC_0\) for a full fill, or the partial-fill rules below.</li><li>Get the other quantity: \(Q=CV\) if \(V\) is fixed, \(V=Q/C\) if \(Q\) is fixed. Then \(E=V/d\) in a filled parallel-plate gap.</li><li>Energy: \(\tfrac12CV^2\) when \(V\) is fixed, \(Q^2/2C\) when \(Q\) is fixed. With a battery attached, include its work \(V\,\Delta Q\).</li></ol></div>
+<h3>Try it: battery on or off</h3>
+<p>With the battery connected, raise \(K\): \(Q\) and \(U\) go up by \(K\) while \(E\) stays put. Switch to isolated and do it again: now \(V\), \(E\) and \(U\) drop by \(K\). Then change \(d\) in both modes, and predict each bar before you move the slider.</p>
+<div class="w" data-w="capacitor" data-o='{"d":2,"V":12}'></div>
 <h3>Partly filled capacitors</h3>
 <figure class="figure"><svg viewBox="0 0 360 150" role="img" aria-label="Two capacitors: left has dielectric filling half the area side by side, right has dielectric filling half the thickness in a layer">
 <line class="s" x1="20" y1="30" x2="160" y2="30" style="stroke-width:4"/><line class="s" x1="20" y1="120" x2="160" y2="120" style="stroke-width:4"/>

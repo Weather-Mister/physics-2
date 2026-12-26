@@ -10,10 +10,10 @@
 <script>try{if(localStorage.getItem('engMathTheme')==='dark')document.documentElement.dataset.theme='dark';}catch(_){}</script>
 <style>[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="assets/katex/katex.min.css">
-<link rel="stylesheet" href="assets/old/base.css?v=1798340000">
-<link rel="stylesheet" href="assets/old/mobile.css?v=1798340000">
-<link rel="stylesheet" href="assets/old/dark-mode.css?v=1798340000">
-<link rel="stylesheet" href="assets/lab.css?v=1798340000">
+<link rel="stylesheet" href="assets/old/base.css?v=1798350000">
+<link rel="stylesheet" href="assets/old/mobile.css?v=1798350000">
+<link rel="stylesheet" href="assets/old/dark-mode.css?v=1798350000">
+<link rel="stylesheet" href="assets/lab.css?v=1798350000">
 </head>
 <body>
 <div class="shell">
@@ -71,16 +71,19 @@
   <div class="modalBox">
     <button class="close" onclick="closeFormulas()">Close</button>
     <h2 id="formulaTitle">Formula sheet</h2>
+    <div class="fsTabs" role="group" aria-label="Which formulas">
+      <button id="fsThis" onclick="openFormulas('ch')">This chapter</button><button id="fsMid" onclick="openFormulas('mid')">Midterm (21 to 28)</button><button id="fsFin" onclick="openFormulas('fin')">Final (29 to 37, quantum)</button>
+    </div>
     <div id="formulaBody"></div>
   </div>
 </div>
 
 <script defer src="assets/katex/katex.min.js"></script>
 <script defer src="assets/katex/contrib/auto-render.min.js"></script>
-<script defer src="assets/old/theme.js?v=1798340000"></script>
-<script defer src="assets/old/mobile.js?v=1798340000"></script>
-<script defer src="assets/old/whiteboard.js?v=1798340000"></script>
-<script defer src="content/catalog.js?v=1798340000"></script>
-<script defer src="assets/widgets.js?v=1798340000"></script>
-<script defer src="assets/lab.js?v=1798340000"></script>
+<script defer src="assets/old/theme.js?v=1798350000"></script>
+<script defer src="assets/old/mobile.js?v=1798350000"></script>
+<script defer src="assets/old/whiteboard.js?v=1798350000"></script>
+<script defer src="content/catalog.js?v=1798350000"></script>
+<script defer src="assets/widgets.js?v=1798350000"></script>
+<script defer src="assets/lab.js?v=1798350000"></script>
 </body></html>

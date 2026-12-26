@@ -156,3 +156,8 @@ html[data-theme="dark"] .w{--u:#8099f0;--wa:#f0a052;--wg:#4cc48f}
 html[data-theme="dark"] .w .wbtn.on{color:#0b1018}
 @media (max-width:520px){.w .wc label{flex-basis:100%}}
 .lessonBanner:after{content:"∮"}
+
+.fsTabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.fsTabs button{font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:inherit;cursor:pointer}
+.fsTabs button[aria-pressed="true"]{background:var(--u);border-color:var(--u);color:#fff}
+#formulaBody h2.fsCh{margin:26px 0 4px;font-size:19px;border-bottom:1px solid var(--rule);padding-bottom:4px}

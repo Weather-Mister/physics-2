@@ -1,13 +1,13 @@
 (function(){
 const Q=(q,o,a,why,w)=>({q,o,a,why,w});
 EM.chapter(90,{
-intro:String.raw`<p>Four timed mock papers, two for the midterm and two for the final, each worth 100 points and meant to take about 120 minutes. They were written for this site in the style of a typical first-year calculus-based E&amp;M and optics exam. Work through the chapters first, then use these for timed runs.</p>`,
+intro:String.raw`<p>Six timed mock papers, three for the midterm and three for the final, each worth 100 points and meant to take about 120 minutes. They were written for this site in the style of a typical first-year calculus-based E&amp;M and optics exam. Work through the chapters first, then use these for timed runs.</p>`,
 sections:{
 "90.1":{
 idea:String.raw`<p>The two written exams are half of your grade, and they test the same few skills again and again: set up an integral or a Gaussian surface, write Kirchhoff or Faraday correctly, and keep track of directions. The mocks here train exactly that under time pressure.</p>`,
 body:String.raw`<p>General Physics A part 2 has two written exams. The midterm (week 8) covers chapters 21 to 28: electrostatics, capacitors, DC circuits and magnetic fields. The final (week 16) covers chapters 29 to 37 plus the quantum computing intro: induction, inductance, AC circuits, electromagnetic waves, optics, interference and diffraction, relativity, and qubits. Last year the grade was pre-class 10%, post-class 30%, group discussion 10%, midterm 25% and final 25%.</p>
 <h3>What the papers look like</h3>
-<p>No past papers from this professor are public, so the four mocks here are written in the style of typical first-year calculus-based E&amp;M and optics exams, with the conceptual flavour of a flipped course that uses concept questions and peer discussion.</p>
+<p>No past papers from this professor are public, so the six mocks here are written in the style of typical first-year calculus-based E&amp;M and optics exams, with the conceptual flavour of a flipped course that uses concept questions and peer discussion.</p>
 <ul><li>About 100 points in about 120 minutes.</li><li>One or two short conceptual questions: explain, rank, or give a direction. These look like the concept questions from class, but you have to justify your answer in a sentence.</li><li>Eight or nine multi-part calculations, 8 to 14 points each. The parts build on each other, so a wrong part (a) can cost you later parts unless you show your method.</li><li>Partial credit goes to a correct setup: the right Gaussian surface, the right loop equation, the right integral with limits.</li></ul>
 <h3>A time plan for 120 minutes</h3>
 <div class="tablewrap"><table class="t"><tr><th>Minutes</th><th>What to do</th></tr>
@@ -16,10 +16,10 @@ body:String.raw`<p>General Physics A part 2 has two written exams. The midterm (
 <tr><td>20 to 105</td><td>Do the calculations, easiest first. That leaves about 85 minutes for about 85 points, so budget one minute per point: a 12 point question gets about 12 minutes. If you pass the budget, write the setup and move on.</td></tr>
 <tr><td>105 to 120</td><td>Go back to what you skipped, then check units, signs and directions.</td></tr></table></div>
 <h3>How to practise</h3>
-<div class="note"><span class="lab">A routine that works</span><ol><li>Finish the chapters first: Learn, the worked examples, and at least the Applied and Challenge problems.</li><li>About ten days before the exam, sit mock A in one go with the timer. No notes beyond the formula sheet you are allowed.</li><li>Mark it with the step by step solutions. For every lost point, write one line saying why: setup, algebra, sign, or not knowing the idea.</li><li>Redo the questions you lost points on two days later, then sit mock B.</li><li>In the last days, redo the conceptual questions out loud, as if explaining to your discussion group.</li></ol></div>
+<div class="note"><span class="lab">A routine that works</span><ol><li>Finish the chapters first: Learn, the worked examples, and at least the Applied and Challenge problems.</li><li>About ten days before the exam, sit mock A in one go with the timer. No notes beyond the formula sheet you are allowed.</li><li>Mark it with the step by step solutions. For every lost point, write one line saying why: setup, algebra, sign, or not knowing the idea.</li><li>Redo the questions you lost points on two days later, then sit mock B.</li><li>Mark and redo B the same way, then sit mock C as a last full rehearsal.</li><li>In the last days, redo the conceptual questions out loud, as if explaining to your discussion group.</li></ol></div>
 <h3>Where the points are</h3>
-<p>For the midterm, the heavy topics are field calculations (integrating over an arc or rod, Gauss's law with nonuniform charge), capacitors with dielectrics, and circuits (Kirchhoff with two loops, RC with a time constant). Each mock midterm puts about 40 points on fields and potential (chapters 21 to 23; 42 in A and in B), 30 to 40 on capacitors and circuits (24 to 26; 40 in A, 32 in B), and about 20 on magnetism (27 and 28: forces on charges and currents, Biot-Savart, Ampere; 18 in A, 26 in B).</p>
-<p>For the final, induction, inductance and AC (chapters 29 to 31) take about half of each mock (54 points in A, 44 in B), waves and optics (32 to 36) about a third (28 in A, 36 in B), and relativity and quantum computing the rest (18 and 20). Chapter 34 (mirrors and lenses) was not on last year's schedule, so it gets only one short part here; check this year's syllabus. The quantum part is short but worth easy points if you can multiply a gate by a state.</p>
+<p>For the midterm, the heavy topics are field calculations (integrating over an arc or rod, Gauss's law with nonuniform charge), capacitors with dielectrics, and circuits (Kirchhoff with two loops, RC with a time constant). Each mock midterm puts about 40 points on fields and potential (chapters 21 to 23; 42 in each of A, B and C), 30 to 40 on capacitors and circuits (24 to 26; 40 in A, 32 in B and in C), and about 20 on magnetism (27 and 28: forces on charges and currents, Biot-Savart, Ampere; 18 in A, 26 in B and in C).</p>
+<p>For the final, induction, inductance and AC (chapters 29 to 31) take about half of each mock (54 points in A, 44 in B and in C), waves and optics (32 to 36) about a third (28 in A, 36 in B and in C), and relativity and quantum computing the rest (18 in A, 20 in B and in C). Chapter 34 (mirrors and lenses) was not on last year's schedule, so it gets only one short part, in final B and in final C; check this year's syllabus. The quantum part is short but worth easy points if you can multiply a gate by a state.</p>
 <h3>Mock midterm A: what each question tests</h3>
 <div class="tablewrap"><table class="t examMapTable"><tr><th>Q</th><th>Pts</th><th>Topic</th><th>Section</th></tr>
 <tr><td>Q1</td><td>8</td><td>charge inside a conducting shell (conceptual)</td><td>22.5</td></tr>
@@ -44,6 +44,18 @@ body:String.raw`<p>General Physics A part 2 has two written exams. The midterm (
 <tr><td>Q8</td><td>14</td><td>RC circuit with two resistors</td><td>26.2, 26.4</td></tr>
 <tr><td>Q9</td><td>8</td><td>torque on a coil</td><td>27.7</td></tr>
 <tr><td>Q10</td><td>10</td><td>Ampere's law in a coaxial cable</td><td>28.6, 28.7</td></tr></table></div>
+<h3>Mock midterm C: what each question tests</h3>
+<div class="tablewrap"><table class="t examMapTable"><tr><th>Q</th><th>Pts</th><th>Topic</th><th>Section</th></tr>
+<tr><td>Q1</td><td>8</td><td>two capacitors share a dielectric slab (conceptual)</td><td>24.2, 24.3, 24.4</td></tr>
+<tr><td>Q2</td><td>8</td><td>a charge at the centre of a square (conceptual)</td><td>21.3, 22.3, 23.2</td></tr>
+<tr><td>Q3</td><td>12</td><td>field and potential at the centre of a charged dome</td><td>21.5, 23.3</td></tr>
+<tr><td>Q4</td><td>12</td><td>Gauss's law, slab with charge growing toward its faces</td><td>22.4, 23.3</td></tr>
+<tr><td>Q5</td><td>10</td><td>two coaxial rings, plus and minus</td><td>21.5, 23.1, 23.3</td></tr>
+<tr><td>Q6</td><td>10</td><td>a capacitive fuel gauge</td><td>24.1, 24.4, 24.5</td></tr>
+<tr><td>Q7</td><td>14</td><td>resistor bridge with a capacitor, then discharge</td><td>26.2, 26.4</td></tr>
+<tr><td>Q8</td><td>8</td><td>proton in parallel electric and magnetic fields</td><td>21.4, 27.4</td></tr>
+<tr><td>Q9</td><td>8</td><td>wire bent at a right angle, force on an electron</td><td>27.1, 28.1, 28.3</td></tr>
+<tr><td>Q10</td><td>10</td><td>Ampere's law, wire inside a tube with \(J\propto r\)</td><td>28.6, 28.7</td></tr></table></div>
 <h3>Mock final A: what each question tests</h3>
 <div class="tablewrap"><table class="t examMapTable"><tr><th>Q</th><th>Pts</th><th>Topic</th><th>Section</th></tr>
 <tr><td>Q1</td><td>8</td><td>magnet falling through a loop (conceptual)</td><td>29.3</td></tr>
@@ -68,8 +80,21 @@ body:String.raw`<p>General Physics A part 2 has two written exams. The midterm (
 <tr><td>Q8</td><td>10</td><td>thin oil film and a coating</td><td>35.4</td></tr>
 <tr><td>Q9</td><td>10</td><td>grating and the sodium doublet</td><td>36.5</td></tr>
 <tr><td>Q10</td><td>12</td><td>Lorentz transformation, relativistic energy</td><td>37.5, 37.7, 37.8</td></tr></table></div>
+<h3>Mock final C: what each question tests</h3>
+<div class="tablewrap"><table class="t examMapTable"><tr><th>Q</th><th>Pts</th><th>Topic</th><th>Section</th></tr>
+<tr><td>Q1</td><td>8</td><td>light into water, a black film, a narrower slit, a lens under water (conceptual)</td><td>33.2, 35.4, 36.2, 34.4</td></tr>
+<tr><td>Q2</td><td>8</td><td>two bulbs and an inductor (conceptual)</td><td>30.2, 30.4</td></tr>
+<tr><td>Q3</td><td>12</td><td>rod on V-shaped rails</td><td>29.3, 29.4</td></tr>
+<tr><td>Q4</td><td>12</td><td>inductance of a toroid, then switching it on</td><td>30.2, 30.3, 30.4</td></tr>
+<tr><td>Q5</td><td>12</td><td>measuring a coil with an AC voltmeter: phase, power, resonance</td><td>31.3, 31.4, 31.5</td></tr>
+<tr><td>Q6</td><td>10</td><td>a laser beam: fields, intensity, force on a tilted mirror</td><td>32.3, 32.4</td></tr>
+<tr><td>Q7</td><td>10</td><td>slit, pinhole, and resolving two LEDs</td><td>36.2, 36.7</td></tr>
+<tr><td>Q8</td><td>8</td><td>double slit with two colours</td><td>35.2</td></tr>
+<tr><td>Q9</td><td>12</td><td>probe fired from a fast ship: speed, length, energy, Doppler</td><td>37.4, 37.5, 37.6, 37.8</td></tr>
+<tr><td>Q10</td><td>8</td><td>a qubit on the Bloch sphere: gates, phase, entanglement</td><td>38.1, 38.2, 38.3, 38.4</td></tr></table></div>
 <h3>Book problems week by week</h3>
 <p>Every section's Problems tab ends with a Book practice slide that lists the exact exercise numbers for that section. Here is the whole term in one table (Young &amp; Freedman 15e).</p>
+<p>Worked solutions to about nine of these per chapter are on <a href="https://claude.ai/artifact/PBEwsjK5UbCrUABuyTpiDa" target="_blank" rel="noopener">your private solutions page</a>. It opens only when you're signed in to Claude.</p>
 <div class="tablewrap"><table class="t"><tr><th>Week</th><th>Ch</th><th>Exercises</th><th>Problems</th><th>Challenge</th></tr><tr><td>1</td><td>21</td><td>21.1–21.56</td><td>21.57–21.92</td><td>21.93–21.97</td></tr><tr><td>2</td><td>22</td><td>22.1–22.28</td><td>22.29–22.60</td><td>22.61–22.62</td></tr><tr><td>3</td><td>23</td><td>23.1–23.45</td><td>23.46–23.79</td><td>23.80–23.83</td></tr><tr><td>4</td><td>24</td><td>24.1–24.44</td><td>24.45–24.69</td><td>24.70–24.72</td></tr><tr><td>5</td><td>25</td><td>25.1–25.49</td><td>25.50–25.76</td><td>25.77–25.78</td></tr><tr><td>6</td><td>26</td><td>26.1–26.52</td><td>26.53–26.80</td><td>26.81–26.85</td></tr><tr><td>7</td><td>27</td><td>27.1–27.46</td><td>27.47–27.78</td><td>27.79–27.82</td></tr><tr><td>8</td><td>28</td><td>28.1–28.48</td><td>28.49–28.75</td><td>28.76–28.80</td></tr><tr><td>9</td><td>29</td><td>29.1–29.42</td><td>29.43–29.66</td><td>29.67–29.70</td></tr><tr><td>10</td><td>30</td><td>30.1–30.40</td><td>30.41–30.68</td><td>30.69–30.71</td></tr><tr><td>11</td><td>31</td><td>31.1–31.36</td><td>31.37–31.65</td><td>31.66–31.68</td></tr><tr><td>12</td><td>32</td><td>32.1–32.29</td><td>32.30–32.49</td><td>32.50–32.53</td></tr><tr><td>13</td><td>33</td><td>33.1–33.35</td><td>33.36–33.58</td><td>33.59–33.61</td></tr><tr><td>not on last year's schedule</td><td>34</td><td>34.1–34.65</td><td>34.66–34.103</td><td>34.104–34.107</td></tr><tr><td>14</td><td>35</td><td>35.1–35.31</td><td>35.32–35.53</td><td>35.54–35.56</td></tr><tr><td>14</td><td>36</td><td>36.1–36.44</td><td>36.45–36.64</td><td>36.65–36.68</td></tr><tr><td>15</td><td>37</td><td>37.1–37.39</td><td>37.40–37.66</td><td>37.67–37.70</td></tr></table></div>
 <p>Week 16 (quantum computing) isn't in the book, so its practice is all on this site.</p>`,
 check:[
@@ -688,6 +713,384 @@ String.raw`<p><b>(a) Order and cause.</b> In S′ event 2 happens first (\(t'\lt
 String.raw`<p><b>(b) Speed from \(\gamma\).</b> \(E=\gamma mc^2=3mc^2\), so \(\gamma=3\) and \(\beta=\sqrt{1-1/9}=\dfrac{\sqrt8}{3}=0.943\): \(v=2.83\times10^8\,\text{m/s}\). Rest energy \(mc^2=(1.67\times10^{-27})(3.00\times10^8)^2=1.503\times10^{-10}\,\text{J}\), so \(K=(\gamma-1)mc^2=3.01\times10^{-10}\,\text{J}\).</p>`,
 String.raw`<p><b>(c) Momentum.</b> \(p=\gamma mv=3(1.67\times10^{-27})(2.83\times10^8)=1.42\times10^{-18}\,\text{kg}\cdot\text{m/s}\). Check: \(pc=4.25\times10^{-10}\,\text{J}\), and \(\sqrt{(4.25\times10^{-10})^2+(1.50\times10^{-10})^2}=4.51\times10^{-10}\,\text{J}=3mc^2\). It matches.</p>`],
 ans:String.raw`(a) \(x'=525\,\text{m}\), \(t'=-0.250\,\mu\text{s}\); event 2 first in S′; no causal link (spacelike); (b) \(2.83\times10^8\,\text{m/s}\), \(3.01\times10^{-10}\,\text{J}\); (c) \(1.42\times10^{-18}\,\text{kg}\cdot\text{m/s}\), \(\sqrt{(pc)^2+(mc^2)^2}=4.51\times10^{-10}\,\text{J}=3mc^2\)`}
+]},
+
+"90.6":{
+idea:String.raw`<p>A third full mock midterm on chapters 21 to 28, with setups not used in A or B. Ten questions, 100 points, 120 minutes. Save it for last, after you have marked and redone A and B.</p>`,
+body:String.raw`<p>Mock midterm C: two conceptual questions, then eight calculations from a charged dome to a wire inside a tube. 100 points.</p>
+<div class="w" data-w="timer" data-o='{"k":"mid-c","min":120,"title":"Timer for mock midterm C"}'></div>
+<p>Start the timer, then press Continue to go to the questions. The timer keeps running while you work.</p>
+<h3>The questions</h3>
+<div class="tablewrap"><table class="t qtab"><tr><th>Q</th><th>Pts</th><th>Topic</th><th>Section</th></tr>
+<tr><td>Q1</td><td>8</td><td>two capacitors share a dielectric slab (conceptual)</td><td>24.2, 24.3, 24.4</td></tr>
+<tr><td>Q2</td><td>8</td><td>a charge at the centre of a square (conceptual)</td><td>21.3, 22.3, 23.2</td></tr>
+<tr><td>Q3</td><td>12</td><td>field and potential at the centre of a charged dome</td><td>21.5, 23.3</td></tr>
+<tr><td>Q4</td><td>12</td><td>Gauss's law, slab with charge growing toward its faces</td><td>22.4, 23.3</td></tr>
+<tr><td>Q5</td><td>10</td><td>two coaxial rings, plus and minus</td><td>21.5, 23.1, 23.3</td></tr>
+<tr><td>Q6</td><td>10</td><td>a capacitive fuel gauge</td><td>24.1, 24.4, 24.5</td></tr>
+<tr><td>Q7</td><td>14</td><td>resistor bridge with a capacitor, then discharge</td><td>26.2, 26.4</td></tr>
+<tr><td>Q8</td><td>8</td><td>proton in parallel electric and magnetic fields</td><td>21.4, 27.4</td></tr>
+<tr><td>Q9</td><td>8</td><td>wire bent at a right angle, force on an electron</td><td>27.1, 28.1, 28.3</td></tr>
+<tr><td>Q10</td><td>10</td><td>Ampere's law, wire inside a tube with \(J\propto r\)</td><td>28.6, 28.7</td></tr></table></div>
+<h3>After the timer stops</h3>
+<p>Mark each question with the step by step solutions. Give yourself the points for a part only if your method and your number both match; give half if the setup is right but the arithmetic slips. For every lost point, write one line saying why (setup, sign or direction, algebra, or not knowing the idea), then redo that question two days later without looking.</p>`,
+ptitle:"Paper",
+problems:[
+{ref:"Mock midterm C · Q1",title:"Two capacitors share a slab",size:"Exam question",pts:"8 points",mock:true,
+q:String.raw`<p>Two identical air-filled parallel-plate capacitors, each of capacitance \(C\) and plate gap \(d\), are connected in parallel and charged by a battery to voltage \(V_0\). The battery is then disconnected. A slab with dielectric constant \(K=3.00\) is slid into capacitor 2 until it fills the gap completely. Capacitor 1 stays empty. Give each answer in terms of \(C\), \(V_0\) and \(d\), with a one-line reason.</p>
+<figure class="figure"><svg viewBox="0 0 300 170" role="img" aria-label="Two parallel-plate capacitors connected in parallel by a top and a bottom wire; the second one is filled by a slab">
+<line class="s" x1="50" y1="30" x2="250" y2="30"/><line class="s" x1="50" y1="140" x2="250" y2="140"/>
+<line class="s" x1="100" y1="30" x2="100" y2="75"/><line class="s" x1="80" y1="75" x2="120" y2="75"/><line class="s" x1="80" y1="95" x2="120" y2="95"/><line class="s" x1="100" y1="95" x2="100" y2="140"/><text x="128" y="90">1</text>
+<line class="s" x1="200" y1="30" x2="200" y2="75"/><rect class="zl" x="181" y="77" width="38" height="16"/><line class="s" x1="180" y1="75" x2="220" y2="75"/><line class="s" x1="180" y1="95" x2="220" y2="95"/><line class="s" x1="200" y1="95" x2="200" y2="140"/><text x="228" y="90">2 (slab, K)</text>
+<text x="40" y="24">+</text><text x="40" y="156">&#8722;</text></svg><figcaption>The pair is isolated once the battery is removed; the slab goes into capacitor 2 only.</figcaption></figure>
+<ol class="parts"><li>(a, 2 points) Find the final voltage across the pair.</li><li>(b, 2 points) Find the final charge on each capacitor. Which way did charge flow along the connecting wires?</li><li>(c, 2 points) Compare the electric field in the gap of capacitor 1 with the field inside the slab. Did each go up or down?</li><li>(d, 2 points) Find the total stored energy before and after. Is the slab pulled in or pushed out?</li></ol>`,
+steps:[String.raw`<p><b>(a) Charge is conserved; the voltage is shared.</b> With the battery gone, the total charge stays \(Q_{\text{tot}}=2CV_0\). The capacitors are in parallel, so they end at one common voltage, with total capacitance \(C+KC=4C\):
+\[V=\frac{2CV_0}{4C}=\frac{V_0}{2}\]</p>`,
+String.raw`<p><b>(b) Split the charge.</b> \(Q_1=CV=\tfrac12CV_0\) (it had \(CV_0\)) and \(Q_2=KCV=\tfrac32CV_0\). The total is still \(2CV_0\). So \(\tfrac12CV_0\) moved from capacitor 1 to capacitor 2: along the top wire from the positive plate of 1 to the positive plate of 2. The slab's bound charge weakens the field in 2, its voltage drops, and charge flows in until the two voltages are equal again.</p>`,
+String.raw`<p><b>(c) Same gap, same voltage, same field.</b> Both gaps have width \(d\) and voltage \(V_0/2\), so \(E=V/d=\dfrac{V_0}{2d}\) in both: equal, and each half of the starting value \(V_0/d\). Capacitor 2 holds three times the free charge, but the bound charge on the slab's faces cancels two thirds of its field.</p>`,
+String.raw`<p><b>(d) Energy.</b> Before: \(U_0=2\cdot\tfrac12CV_0^2=CV_0^2\). After: \(U=\tfrac12(4C)\left(\dfrac{V_0}{2}\right)^2=\tfrac12CV_0^2\). The energy halves. An isolated system moves the way that lowers its energy, so the slab is pulled in (by the fringe field at the plate edges). The missing \(\tfrac12CV_0^2\) goes into work on the slab: kinetic energy, or work done on the hand that holds it back.</p>`],
+ans:String.raw`(a) \(V_0/2\); (b) \(Q_1=\tfrac12CV_0\), \(Q_2=\tfrac32CV_0\); \(\tfrac12CV_0\) flows from 1 to 2; (c) equal, both \(V_0/(2d)\), half the original; (d) \(CV_0^2\) before, \(\tfrac12CV_0^2\) after; the slab is pulled in`,
+hint:String.raw`Isolated means fixed total charge. In parallel the voltages are equal. Then \(E=V/d\) in each gap.`},
+
+{ref:"Mock midterm C · Q2",title:"A charge at the centre of a square",size:"Exam question",pts:"8 points",mock:true,
+q:String.raw`<p>Four equal point charges \(+q\) are fixed at the corners of a square of side \(s\) in the \(xy\)-plane, centred on the origin. A small positive test charge \(q_0\) is placed near the centre. Answer each part with a short reason.</p>
+<figure class="figure"><svg viewBox="0 0 240 220" role="img" aria-label="Four positive charges at the corners of a square, a test charge at the centre, x and y axes through the centre">
+<line class="m" x1="20" y1="100" x2="220" y2="100"/><line class="m" x1="120" y1="20" x2="120" y2="200"/><text x="224" y="104">x</text><text x="124" y="18">y</text>
+<polyline class="m" points="60,40 180,40 180,160 60,160 60,40"/>
+<circle class="wrf" cx="60" cy="40" r="9"/><text x="56" y="44">+</text><circle class="wrf" cx="180" cy="40" r="9"/><text x="176" y="44">+</text>
+<circle class="wrf" cx="180" cy="160" r="9"/><text x="176" y="164">+</text><circle class="wrf" cx="60" cy="160" r="9"/><text x="56" y="164">+</text>
+<circle class="af" cx="120" cy="100" r="4"/><text x="126" y="94">q0</text><text x="114" y="182">s</text></svg><figcaption>The \(z\)-axis points out of the page through the centre.</figcaption></figure>
+<ol class="parts"><li>(a, 2 points) What is the net force on \(q_0\) at the centre? Is the potential there zero? Find it (zero at infinity).</li><li>(b, 2 points) \(q_0\) is nudged a small distance \(\delta\) in the plane, toward one corner. Is it pushed back to the centre or farther away?</li><li>(c, 2 points) Instead, \(q_0\) is nudged a small distance along the \(z\)-axis, out of the plane. What happens?</li><li>(d, 2 points) Use Gauss's law to explain why no arrangement of fixed charges can hold \(q_0\) in stable equilibrium in every direction at a point where there is no other charge.</li></ol>`,
+steps:[String.raw`<p><b>(a) Symmetry for the force, a sum for the potential.</b> Opposite corners push equally in opposite directions, so \(\vec F=0\). The potential is a scalar sum with no cancelling: each corner is \(r_0=s/\sqrt2\) away, so
+\[V=\frac{4kq}{s/\sqrt2}=\frac{4\sqrt2\,kq}{s}=5.66\,\frac{kq}{s}\]
+Zero field does not mean zero potential.</p>`,
+String.raw`<p><b>(b) Toward a corner, along the diagonal.</b> The near corner now pushes back harder than the far corner pushes forward; for small \(\delta\) this pair gives about \(\dfrac{4kqq_0\delta}{r_0^3}\) back toward the centre. The two side corners each push a little along the displacement, together \(\dfrac{2kqq_0\delta}{r_0^3}\) outward. The net force, \(\dfrac{2kqq_0\delta}{r_0^3}\), points back to the centre: stable in the plane. (Any in-plane direction gives the same.)</p>`,
+String.raw`<p><b>(c) Out of the plane.</b> Each corner is now at \(\sqrt{r_0^2+z^2}\) and pushes with a \(z\)-component \(\dfrac{kqq_0z}{(r_0^2+z^2)^{3/2}}\approx\dfrac{kqq_0z}{r_0^3}\). All four point away from the plane, so the force is about \(\dfrac{4kqq_0z}{r_0^3}\) outward: \(q_0\) is pushed farther out along the axis. Unstable.</p>`,
+String.raw`<p><b>(d) Gauss's law forbids a trap in empty space.</b> Stable in every direction would need the field around the point to point inward on every side. Then the flux through a small sphere around the point would be negative, which needs negative charge inside. There is no charge there, so the net flux is zero: wherever the field points inward, it must point outward somewhere else. Here the inward in-plane parts (\(2+2\)) exactly balance the outward \(z\) part (\(4\)). This result is called Earnshaw's theorem.</p>`],
+ans:String.raw`(a) \(\vec F=0\); \(V=4\sqrt2\,kq/s\approx5.66\,kq/s\), not zero; (b) pushed back: stable in the plane; (c) pushed farther out: unstable along \(z\); (d) an all-round inward field would need net inward flux, hence negative charge at the point, but empty space has zero net flux`,
+hint:String.raw`For small displacements, compare how much the near and far charges change their push. For (d), think about the flux through a tiny sphere around the centre.`},
+
+{ref:"Mock midterm C · Q3",title:"A charged dome",size:"Exam question",pts:"12 points",mock:true,
+q:String.raw`<p>A thin plastic hemispherical shell (a dome) of radius \(R=0.150\,\text{m}\) carries charge \(Q=+4.00\,\text{nC}\) spread uniformly over its curved surface. Its open rim lies in the \(xy\)-plane and the dome bulges toward \(+z\). Point O is the centre of the rim circle.</p>
+<figure class="figure"><svg viewBox="0 0 300 190" role="img" aria-label="Side view of a charged hemispherical dome over its open rim, with the z-axis through its centre O and one thin ring of the dome marked">
+<line class="s" x1="150" y1="178" x2="150" y2="32"/><path class="af" d="M150,25 l-4,8 h8 z"/><text x="156" y="34">z</text>
+<path class="a" d="M60,150 A90,90 0 0,1 240,150"/><line class="m" x1="60" y1="150" x2="240" y2="150"/>
+<line class="m" x1="92" y1="81" x2="208" y2="81"/><line class="m" x1="150" y1="150" x2="208" y2="81"/><text x="184" y="124">R</text><text x="156" y="128">&#952;</text>
+<text x="176" y="62">+</text><text x="118" y="62">+</text><text x="224" y="102">+</text><text x="70" y="102">+</text><text x="236" y="134">+</text><text x="56" y="134">+</text>
+<circle class="af" cx="150" cy="150" r="3"/><text x="136" y="166">O</text></svg><figcaption>Side view: the arc is the dome, the dashed line its open rim. The short dashed chord is a thin ring of the dome at angle \(\theta\) from the \(z\)-axis.</figcaption></figure>
+<ol class="parts"><li>(a, 5 points) By adding up thin rings, find the electric field at O: magnitude and direction.</li><li>(b, 3 points) Find the potential at O (zero at infinity).</li><li>(c, 4 points) A proton is released from rest at O. Find its initial acceleration and its speed when it is far away.</li></ol>`,
+steps:[String.raw`<p><b>(a) Slice the dome into rings.</b> The surface density is \(\sigma=\dfrac{Q}{2\pi R^2}=2.83\times10^{-8}\,\text{C/m}^2\). The ring at polar angle \(\theta\) has radius \(R\sin\theta\) and width \(R\,d\theta\), so \(dq=\sigma\,2\pi R^2\sin\theta\,d\theta\). Its centre is on the \(z\)-axis a height \(R\cos\theta\) above O, and every point of it is a distance \(R\) from O.</p>`,
+String.raw`<p><b>(a) Use the on-axis field of a ring.</b> A ring's field on its axis is \(\dfrac{k\,dq\,(\text{axial distance})}{(\text{distance})^3}\), along the axis and away from a positive ring:
+\[dE=\frac{k\,dq\,R\cos\theta}{R^3}\quad\text{toward }-z\]
+The sideways parts cancel by symmetry. Add the rings:
+\[E=\frac{2\pi k\sigma R^2}{R^2}\int_0^{\pi/2}\sin\theta\cos\theta\,d\theta=\pi k\sigma=\frac{kQ}{2R^2}\]</p>`,
+String.raw`<p><b>(a) Numbers.</b> \(E=\dfrac{(8.99\times10^9)(4.00\times10^{-9})}{2(0.150)^2}=799\,\text{N/C}\), along \(-z\): away from the dome, out through its open side. Check: a full sphere gives zero at its centre, and the missing half would supply exactly \(799\,\text{N/C}\) along \(+z\).</p>`,
+String.raw`<p><b>(b) Potential needs no integral.</b> Every bit of charge is at distance \(R\): \(V=\dfrac{kQ}{R}=\dfrac{(8.99\times10^9)(4.00\times10^{-9})}{0.150}=240\,\text{V}\).</p>`,
+String.raw`<p><b>(c) Acceleration from the field.</b> \(a=\dfrac{eE}{m_p}=\dfrac{(1.60\times10^{-19})(799)}{1.67\times10^{-27}}=7.66\times10^{10}\,\text{m/s}^2\), along \(-z\). The proton leaves along the axis through the open rim and does not come back.</p>`,
+String.raw`<p><b>(c) Speed from energy.</b> It falls from \(240\,\text{V}\) to \(0\): \(\tfrac12m_pv^2=eV\), so
+\[v=\sqrt{\frac{2(1.60\times10^{-19})(239.7)}{1.67\times10^{-27}}}=2.14\times10^5\,\text{m/s}\]</p>`],
+ans:String.raw`(a) \(E=kQ/(2R^2)=799\,\text{N/C}\), along \(-z\) (away from the dome); (b) \(240\,\text{V}\); (c) \(7.66\times10^{10}\,\text{m/s}^2\) along \(-z\), then \(2.14\times10^5\,\text{m/s}\) far away`,
+hint:String.raw`Every point of the dome is exactly \(R\) from O, which makes both the ring field and the potential simple.`},
+
+{ref:"Mock midterm C · Q4",title:"A slab with charge piled toward its faces",size:"Exam question",pts:"12 points",mock:true,
+q:String.raw`<p>A very large insulating slab fills the region \(-d\le x\le d\), with \(d=2.00\,\text{cm}\). Its charge density depends only on the distance from the central plane: \(\rho(x)=\rho_0\,(x/d)^2\), with \(\rho_0=3.00\,\mu\text{C/m}^3\). Use \(\epsilon_0=8.85\times10^{-12}\,\text{C}^2/(\text{N}\cdot\text{m}^2)\).</p>
+<ol class="parts"><li>(a, 4 points) Use Gauss's law to find \(E(x)\) inside the slab, for \(0\le x\le d\).</li><li>(b, 2 points) Find \(E\) outside the slab, and the total charge per unit area of the slab.</li><li>(c, 2 points) Evaluate \(E\) at \(x=1.00\,\text{cm}\) and outside.</li><li>(d, 2 points) Find the potential difference \(V(0)-V(d)\).</li><li>(e, 2 points) A narrow channel is drilled along the \(x\)-axis. An electron is released from rest at the face \(x=d\). How fast is it moving when it passes the central plane?</li></ol>`,
+steps:[String.raw`<p><b>(a) Symmetry.</b> The slab is the same on both sides of \(x=0\), so \(\vec E\) is along \(\pm x\), zero on the central plane, pointing away from it (the charge is positive), with the same size at \(+x\) and \(-x\). Take a box with faces of area \(A\) at \(-x\) and \(+x\): the flux is \(2EA\), with none through the sides.</p>`,
+String.raw`<p><b>(a) Enclosed charge needs an integral.</b>
+\[q_{\text{enc}}=\int_{-x}^{x}\rho_0\frac{x'^2}{d^2}A\,dx'=\frac{2\rho_0Ax^3}{3d^2}\]
+Gauss: \(2EA=\dfrac{q_{\text{enc}}}{\epsilon_0}\), so \(E=\dfrac{\rho_0x^3}{3\epsilon_0d^2}\), pointing away from the central plane.</p>`,
+String.raw`<p><b>(b) Outside.</b> The box now holds all the charge between \(-d\) and \(d\): \(\sigma=\dfrac{2\rho_0d}{3}=\dfrac{2(3.00\times10^{-6})(0.0200)}{3}=4.00\times10^{-8}\,\text{C/m}^2\), and \(E=\dfrac{\sigma}{2\epsilon_0}=\dfrac{\rho_0d}{3\epsilon_0}\), uniform, like a sheet. The inside formula gives the same value at \(x=d\).</p>`,
+String.raw`<p><b>(c) Numbers.</b>
+\[\begin{aligned}E(1.00\,\text{cm})&=\frac{(3.00\times10^{-6})(0.0100)^3}{3(8.85\times10^{-12})(0.0200)^2}=282\,\text{N/C}\\ E_{\text{out}}&=\frac{(3.00\times10^{-6})(0.0200)}{3(8.85\times10^{-12})}=2.26\times10^3\,\text{N/C}\end{aligned}\]
+Halfway in, the field is \((1/2)^3=1/8\) of its surface value.</p>`,
+String.raw`<p><b>(d) Integrate the field.</b>
+\[V(0)-V(d)=\int_0^d\frac{\rho_0x^3}{3\epsilon_0d^2}\,dx=\frac{\rho_0d^2}{12\epsilon_0}=\frac{(3.00\times10^{-6})(0.0200)^2}{12(8.85\times10^{-12})}=11.3\,\text{V}\]
+The central plane is at the higher potential.</p>`,
+String.raw`<p><b>(e) Energy.</b> A negative charge gains kinetic energy moving to higher potential: \(\tfrac12m_ev^2=e\,\Delta V=(1.60\times10^{-19})(11.30)=1.81\times10^{-18}\,\text{J}\), so \(v=\sqrt{\dfrac{2(1.81\times10^{-18})}{9.11\times10^{-31}}}=1.99\times10^6\,\text{m/s}\). It then slows on the other side and stops at \(x=-d\): it oscillates through the slab.</p>`],
+ans:String.raw`(a) \(E=\rho_0x^3/(3\epsilon_0d^2)\), away from the central plane; (b) \(E=\rho_0d/(3\epsilon_0)\), \(\sigma=4.00\times10^{-8}\,\text{C/m}^2\); (c) \(282\,\text{N/C}\) and \(2.26\times10^3\,\text{N/C}\); (d) \(11.3\,\text{V}\); (e) \(1.99\times10^6\,\text{m/s}\)`,
+hint:String.raw`Use a box that straddles the central plane symmetrically, so both faces have the same \(E\).`},
+
+{ref:"Mock midterm C · Q5",title:"Two rings, plus and minus",size:"Exam question",pts:"10 points",mock:true,
+q:String.raw`<p>Two thin rings of radius \(R=0.100\,\text{m}\) share the \(z\)-axis. Ring 1 lies in the plane \(z=0\) and carries \(+Q\); ring 2 lies in the plane \(z=d=0.240\,\text{m}\) and carries \(-Q\), with \(Q=5.00\,\text{nC}\) spread uniformly on each. O1 and O2 are the centres of the rings, and M is the midpoint between them.</p>
+<figure class="figure"><svg viewBox="0 0 340 170" role="img" aria-label="Two rings seen edge-on on a common horizontal axis, positive on the left and negative on the right, with the centres and the midpoint marked">
+<line class="s" x1="20" y1="90" x2="318" y2="90"/><path class="af" d="M325,90 l-8,-4 v8 z"/><text x="318" y="80">z</text>
+<ellipse class="a" cx="90" cy="90" rx="12" ry="55"/><ellipse class="a" cx="250" cy="90" rx="12" ry="55"/>
+<text x="78" y="26">+Q</text><text x="238" y="26">&#8722;Q</text>
+<line class="m" x1="90" y1="90" x2="90" y2="35"/><text x="74" y="66">R</text>
+<circle class="af" cx="90" cy="90" r="3"/><text x="80" y="108">O1</text><circle class="af" cx="170" cy="90" r="3"/><text x="165" y="108">M</text><circle class="af" cx="250" cy="90" r="3"/><text x="240" y="108">O2</text>
+<line class="m" x1="90" y1="155" x2="250" y2="155"/><text x="166" y="168">d</text></svg><figcaption>The rings are seen edge-on; the axis through their centres is the \(z\)-axis.</figcaption></figure>
+<ol class="parts"><li>(a, 3 points) Find the potential at O1, at M and at O2.</li><li>(b, 2 points) Find the electric field at O1: magnitude and direction.</li><li>(c, 2 points) Find the electric field at M.</li><li>(d, 3 points) An electron is released from rest at O2. Which way does it start to move, and how fast is it moving when it reaches O1?</li></ol>`,
+steps:[String.raw`<p><b>(a) On-axis ring potential.</b> A ring gives \(\dfrac{kq}{\sqrt{R^2+z^2}}\) at axial distance \(z\). Here \(kQ=(8.99\times10^9)(5.00\times10^{-9})=44.95\,\text{V}\cdot\text{m}\) and \(\sqrt{R^2+d^2}=\sqrt{0.0100+0.0576}=0.260\,\text{m}\).
+\[V(\text{O1})=kQ\left(\frac1{0.100}-\frac1{0.260}\right)=44.95(10.00-3.846)=277\,\text{V}\]
+By symmetry \(V(\text{O2})=-277\,\text{V}\), and \(V(\text{M})=0\), since M is equally far from equal and opposite charges.</p>`,
+String.raw`<p><b>(b) Only ring 2 contributes at O1.</b> A ring's field at its own centre is zero. Ring 2 gives
+\[E=\frac{kQd}{(R^2+d^2)^{3/2}}=\frac{(44.95)(0.240)}{(0.260)^3}=614\,\text{N/C}\]
+Ring 2 is negative, so the field points toward it: along \(+z\).</p>`,
+String.raw`<p><b>(c) Both rings push the same way at M.</b> Each ring is \(0.120\,\text{m}\) away: \((R^2+0.120^2)^{3/2}=(0.1562)^3=3.81\times10^{-3}\,\text{m}^3\), so each gives \(\dfrac{(44.95)(0.120)}{3.81\times10^{-3}}=1.42\times10^3\,\text{N/C}\). Ring 1 (positive) pushes away from itself, along \(+z\); ring 2 (negative) pulls toward itself, also along \(+z\). Total \(2.83\times10^3\,\text{N/C}\) along \(+z\).</p>`,
+String.raw`<p><b>(d) Direction.</b> At O2 only ring 1 contributes, and it pushes along \(+z\), so \(\vec E(\text{O2})\) is \(+z\) and the force on the electron, \(-e\vec E\), points along \(-z\): toward O1.</p>`,
+String.raw`<p><b>(d) Speed from energy.</b> The field does work \(W=q\,[V(\text{O2})-V(\text{O1})]=(-e)(-276.6-276.6)=+8.85\times10^{-17}\,\text{J}\) (\(553\,\text{eV}\)). So \(v=\sqrt{\dfrac{2W}{m_e}}=\sqrt{\dfrac{2(8.85\times10^{-17})}{9.11\times10^{-31}}}=1.39\times10^7\,\text{m/s}\), under \(5\%\) of \(c\), so the classical formula is fine.</p>`],
+ans:String.raw`(a) \(V(\text{O1})=277\,\text{V}\), \(V(\text{M})=0\), \(V(\text{O2})=-277\,\text{V}\); (b) \(614\,\text{N/C}\) along \(+z\); (c) \(2.83\times10^3\,\text{N/C}\) along \(+z\); (d) toward O1 (along \(-z\)), \(1.39\times10^7\,\text{m/s}\)`,
+hint:String.raw`On the axis, a ring is just a set of charges all at the same distance \(\sqrt{R^2+z^2}\). For the electron, use \(W=q\,\Delta V\) with \(q=-e\).`},
+
+{ref:"Mock midterm C · Q6",title:"A capacitive fuel gauge",size:"Exam question",pts:"10 points",mock:true,
+q:String.raw`<p>A fuel gauge is a vertical metal rod of radius \(a=2.00\,\text{mm}\) inside a coaxial metal tube of inner radius \(b=6.00\,\text{mm}\), both of length \(L=0.400\,\text{m}\). Fuel with dielectric constant \(K=2.00\) fills the gap between them up to height \(h\); above it is air. Ignore edge effects.</p>
+<figure class="figure"><svg viewBox="0 0 230 220" role="img" aria-label="A vertical rod inside a tube, with fuel filling the bottom part of the gap up to height h">
+<rect class="zl" x="71" y="120" width="78" height="80"/>
+<line class="s" x1="70" y1="20" x2="70" y2="200"/><line class="s" x1="150" y1="20" x2="150" y2="200"/>
+<rect class="s" x="105" y="15" width="10" height="185"/>
+<text x="158" y="70">air</text><text x="158" y="165">fuel, K</text>
+<line class="m" x1="196" y1="120" x2="196" y2="200"/><text x="202" y="164">h</text>
+<text x="88" y="12">rod (a)</text><text x="10" y="70">tube (b)</text></svg><figcaption>Side view: the shaded part of the gap holds fuel.</figcaption></figure>
+<ol class="parts"><li>(a, 2 points) Find the capacitance when the gauge is empty and when it is full.</li><li>(b, 3 points) Show that \(C(h)=\dfrac{2\pi\epsilon_0\,[Kh+(L-h)]}{\ln(b/a)}\), and find \(h\) when the gauge reads \(C=32.0\,\text{pF}\).</li><li>(c, 2 points) At that level, with \(9.00\,\text{V}\) across the gauge, find the charge and the stored energy.</li><li>(d, 3 points) Compare the electric field just outside the rod in the wet part and in the dry part, and the free charge per unit length on the rod in each part.</li></ol>`,
+steps:[String.raw`<p><b>(a) Coaxial capacitor.</b> \(C=\dfrac{2\pi\epsilon_0L}{\ln(b/a)}\) with \(\ln3=1.0986\):
+\[C_{\text{empty}}=\frac{2\pi(8.85\times10^{-12})(0.400)}{1.0986}=2.02\times10^{-11}\,\text{F}=20.2\,\text{pF}\]
+Full, every bit of gap has \(K=2.00\): \(C_{\text{full}}=40.5\,\text{pF}\).</p>`,
+String.raw`<p><b>(b) The wet and dry parts are in parallel.</b> They share the same two conductors, so the same voltage. The wet length \(h\) gives \(\dfrac{2\pi\epsilon_0Kh}{\ln(b/a)}\) and the dry length \(\dfrac{2\pi\epsilon_0(L-h)}{\ln(b/a)}\); parallel capacitances add, which gives the formula. \(C\) rises linearly with \(h\), at \(\dfrac{2\pi\epsilon_0(K-1)}{\ln(b/a)}=50.6\,\text{pF/m}\). So
+\[h=\frac{32.0-20.25}{50.6}\,\text{m}=0.232\,\text{m}\]</p>`,
+String.raw`<p><b>(c) Charge and energy.</b> \(Q=CV=(32.0\times10^{-12})(9.00)=2.88\times10^{-10}\,\text{C}\), \(U=\tfrac12CV^2=\tfrac12(32.0\times10^{-12})(9.00)^2=1.30\times10^{-9}\,\text{J}\).</p>`,
+String.raw`<p><b>(d) Same voltage, same geometry, same field.</b> In both parts \(E(r)=\dfrac{V}{r\ln(b/a)}\), so just outside the rod \(E=\dfrac{9.00}{(0.00200)(1.0986)}=4.10\times10^3\,\text{V/m}\), wet or dry. The free charge is not the same: dry, \(\lambda=\dfrac{2\pi\epsilon_0V}{\ln(b/a)}=4.56\times10^{-10}\,\text{C/m}\); wet, \(K\) times that, \(9.11\times10^{-10}\,\text{C/m}\). The extra free charge in the wet part is partly cancelled by bound charge on the fuel next to the rod, so the field comes out equal.</p>`],
+ans:String.raw`(a) \(20.2\,\text{pF}\) empty, \(40.5\,\text{pF}\) full; (b) wet and dry parts in parallel; \(h=0.232\,\text{m}\); (c) \(2.88\times10^{-10}\,\text{C}\), \(1.30\times10^{-9}\,\text{J}\); (d) same \(E=4.10\times10^3\,\text{V/m}\) in both; \(\lambda=4.56\times10^{-10}\,\text{C/m}\) dry, \(9.11\times10^{-10}\,\text{C/m}\) wet`,
+hint:String.raw`Split the gauge into a wet capacitor and a dry capacitor. Are they in series or in parallel?`},
+
+{ref:"Mock midterm C · Q7",title:"A bridge with a capacitor",size:"Exam question",pts:"14 points",mock:true,
+q:String.raw`<p>In the circuit below the battery has emf \(\mathcal E=24.0\,\text{V}\) and internal resistance \(r=1.00\,\text{k}\Omega\). \(R_1=2.00\,\text{k}\Omega\), \(R_2=6.00\,\text{k}\Omega\), \(R_3=R_4=4.00\,\text{k}\Omega\) and \(C=5.00\,\mu\text{F}\). Switch S has been closed for a long time.</p>
+<figure class="figure"><svg viewBox="0 0 360 220" role="img" aria-label="A battery with internal resistance and a switch feeds two branches, R1 over R2 and R3 over R4; a capacitor joins the midpoints a and b">
+<line class="s" x1="40" y1="30" x2="300" y2="30"/><line class="s" x1="40" y1="190" x2="300" y2="190"/>
+<line class="s" x1="40" y1="30" x2="40" y2="48"/><circle class="s" cx="40" cy="52" r="3"/><circle class="s" cx="40" cy="74" r="3"/><line class="s" x1="40" y1="55" x2="40" y2="71"/><text x="48" y="68">S</text>
+<line class="s" x1="40" y1="77" x2="40" y2="100"/><line class="s" x1="25" y1="100" x2="55" y2="100"/><line class="s" x1="32" y1="110" x2="48" y2="110"/><text x="58" y="98">+</text><text x="60" y="114">&#8496;</text>
+<polyline class="s" points="40,110 40,128 32,132 48,138 32,144 48,150 32,156 40,160 40,190"/><text x="52" y="150">r</text>
+<polyline class="s" points="150,30 150,48 142,52 158,58 142,64 158,70 142,76 150,80 150,110"/><text x="162" y="68">R1</text>
+<polyline class="s" points="150,110 150,138 142,142 158,148 142,154 158,160 142,166 150,170 150,190"/><text x="162" y="158">R2</text>
+<polyline class="s" points="270,30 270,48 262,52 278,58 262,64 278,70 262,76 270,80 270,110"/><text x="282" y="68">R3</text>
+<polyline class="s" points="270,110 270,138 262,142 278,148 262,154 278,160 262,166 270,170 270,190"/><text x="282" y="158">R4</text>
+<line class="s" x1="150" y1="110" x2="205" y2="110"/><line class="s" x1="205" y1="97" x2="205" y2="123"/><line class="s" x1="215" y1="97" x2="215" y2="123"/><line class="s" x1="215" y1="110" x2="270" y2="110"/><text x="204" y="90">C</text>
+<circle class="af" cx="150" cy="110" r="3"/><text x="132" y="106">a</text><circle class="af" cx="270" cy="110" r="3"/><text x="282" y="114">b</text></svg><figcaption>The capacitor joins the midpoint a of the left branch to the midpoint b of the right branch.</figcaption></figure>
+<ol class="parts"><li>(a, 4 points) Find the current through the battery and through each resistor, and the battery's terminal voltage.</li><li>(b, 3 points) Find \(V_a-V_b\), the charge on the capacitor, and which plate is positive.</li><li>(c, 4 points) At \(t=0\) switch S is opened. Find the time constant of the discharge and the charge on the capacitor at \(t=20.0\,\text{ms}\).</li><li>(d, 3 points) Just after S opens, find the current in \(R_2\) and in \(R_1\), and say whether each has the same direction as before. How much thermal energy is produced from then on?</li></ol>`,
+steps:[String.raw`<p><b>(a) A charged capacitor carries no current.</b> After a long time, ignore the capacitor branch. Each side is \(8.00\,\text{k}\Omega\), and the two sides in parallel give \(4.00\,\text{k}\Omega\). So \(I=\dfrac{24.0}{1.00+4.00}\,\text{mA}=4.80\,\text{mA}\), and the terminal voltage is \(24.0-(4.80\,\text{mA})(1.00\,\text{k}\Omega)=19.2\,\text{V}\).</p>`,
+String.raw`<p><b>(a) Split between the branches.</b> Each side has \(19.2\,\text{V}\) across \(8.00\,\text{k}\Omega\): \(2.40\,\text{mA}\), flowing down through \(R_1\) then \(R_2\), and down through \(R_3\) then \(R_4\). Junction check: \(2.40+2.40=4.80\,\text{mA}\).</p>`,
+String.raw`<p><b>(b) Potentials measured from the bottom wire.</b> \(V_a=(2.40\,\text{mA})(6.00\,\text{k}\Omega)=14.4\,\text{V}\) and \(V_b=(2.40\,\text{mA})(4.00\,\text{k}\Omega)=9.60\,\text{V}\). So \(V_a-V_b=4.80\,\text{V}\), \(Q=CV=(5.00\,\mu\text{F})(4.80\,\text{V})=24.0\,\mu\text{C}\), and the plate at a is positive.</p>`,
+String.raw`<p><b>(c) What the capacitor sees.</b> With S open the battery is out of the circuit. Between a and b there are two paths: through \(R_1\) and \(R_3\) via the top wire (\(6.00\,\text{k}\Omega\)) and through \(R_2\) and \(R_4\) via the bottom wire (\(10.0\,\text{k}\Omega\)). In parallel: \(\dfrac{(6.00)(10.0)}{16.0}=3.75\,\text{k}\Omega\). So \(\tau=(3.75\times10^3)(5.00\times10^{-6})=18.75\,\text{ms}\), which is \(18.8\,\text{ms}\).</p>`,
+String.raw`<p><b>(c) Exponential decay.</b> \(q=Q_0e^{-t/\tau}=(24.0\,\mu\text{C})\,e^{-20.0/18.75}=(24.0)(0.344)=8.26\,\mu\text{C}\).</p>`,
+String.raw`<p><b>(d) Initial currents.</b> \(V_C=4.80\,\text{V}\) drives \(\dfrac{4.80}{10.0\,\text{k}\Omega}=0.480\,\text{mA}\) from a down through \(R_2\) (same direction as before) and up through \(R_4\) (reversed), and \(\dfrac{4.80}{6.00\,\text{k}\Omega}=0.800\,\text{mA}\) from a up through \(R_1\) (reversed) and down through \(R_3\) (same). Total \(1.28\,\text{mA}=4.80/3.75\,\text{k}\Omega\). All the stored energy becomes heat: \(\tfrac12CV^2=\tfrac12(5.00\times10^{-6})(4.80)^2=5.76\times10^{-5}\,\text{J}\).</p>`],
+ans:String.raw`(a) \(4.80\,\text{mA}\) through the battery, \(2.40\,\text{mA}\) through each resistor, terminal voltage \(19.2\,\text{V}\); (b) \(4.80\,\text{V}\), \(24.0\,\mu\text{C}\), plate at a positive; (c) \(\tau=18.8\,\text{ms}\), \(8.26\,\mu\text{C}\); (d) \(0.480\,\text{mA}\) in \(R_2\) (same direction), \(0.800\,\text{mA}\) in \(R_1\) (reversed); \(5.76\times10^{-5}\,\text{J}\)`,
+hint:String.raw`In steady state the capacitor branch is open. After S opens, find the resistance between a and b with the battery branch gone.`},
+
+{ref:"Mock midterm C · Q8",title:"A proton in parallel fields",size:"Exam question",pts:"8 points",mock:true,
+q:String.raw`<p>In a region of space a uniform electric field \(E=2.00\times10^4\,\text{V/m}\) and a uniform magnetic field \(B=0.200\,\text{T}\) both point along \(+z\). A proton enters at the origin with velocity \(v_0=4.00\times10^5\,\text{m/s}\) along \(+x\). Ignore gravity.</p>
+<ol class="parts"><li>(a, 2 points) Seen from above (looking down the \(z\)-axis), the proton moves in a circle. Find its radius, and say whether it goes clockwise or counterclockwise as seen from \(+z\).</li><li>(b, 2 points) Does the electric field change the radius or the period of this circle? Explain.</li><li>(c, 2 points) How far along \(z\) has the proton moved after one full turn?</li><li>(d, 2 points) Find its speed after one full turn, and check it with the work done by the electric field.</li></ol>`,
+steps:[String.raw`<p><b>(a) Only the motion across \(\vec B\) curves.</b> The velocity in the \(xy\)-plane has size \(v_0\), so
+\[r=\frac{m_pv_0}{eB}=\frac{(1.67\times10^{-27})(4.00\times10^5)}{(1.60\times10^{-19})(0.200)}=2.09\times10^{-2}\,\text{m}\]
+The first force is \(e\vec v\times\vec B\propto\hat{\imath}\times\hat k=-\hat{\jmath}\): the proton heading along \(+x\) turns toward \(-y\), to its right. Seen from \(+z\) that is clockwise.</p>`,
+String.raw`<p><b>(b) The two fields act on different components.</b> \(\vec E\) is along \(z\), so it changes only \(v_z\). The magnetic force is perpendicular to \(\vec B\), so it has no \(z\)-part and doesn't change \(v_z\); it only turns the \(xy\) velocity, keeping its size \(v_0\). So the radius \(m_pv_0/(eB)\) and the period \(T=2\pi m_p/(eB)=3.28\times10^{-7}\,\text{s}\) both stay the same. The path is a helix whose turns get farther apart.</p>`,
+String.raw`<p><b>(c) Uniform acceleration along \(z\).</b> \(a_z=\dfrac{eE}{m_p}=\dfrac{(1.60\times10^{-19})(2.00\times10^4)}{1.67\times10^{-27}}=1.92\times10^{12}\,\text{m/s}^2\). After one period: \(z=\tfrac12a_zT^2=\tfrac12(1.916\times10^{12})(3.279\times10^{-7})^2=0.103\,\text{m}\).</p>`,
+String.raw`<p><b>(d) Speed and energy.</b> \(v_z=a_zT=6.28\times10^5\,\text{m/s}\), so \(v=\sqrt{v_0^2+v_z^2}=7.45\times10^5\,\text{m/s}\). Check: only \(\vec E\) does work, \(eEz=(1.60\times10^{-19})(2.00\times10^4)(0.1030)=3.30\times10^{-16}\,\text{J}\), and \(\tfrac12m_p(v^2-v_0^2)=3.30\times10^{-16}\,\text{J}\). They agree.</p>`],
+ans:String.raw`(a) \(r=2.09\,\text{cm}\), clockwise seen from \(+z\); (b) neither: \(E\) changes only \(v_z\), and \(r\), \(T=3.28\times10^{-7}\,\text{s}\) depend only on the \(xy\) speed; (c) \(0.103\,\text{m}\); (d) \(7.45\times10^5\,\text{m/s}\), and \(\Delta K=eEz=3.30\times10^{-16}\,\text{J}\)`,
+hint:String.raw`Split the motion: circle in the \(xy\)-plane, constant acceleration along \(z\). The magnetic force does no work.`},
+
+{ref:"Mock midterm C · Q9",title:"A wire bent at a right angle",size:"Exam question",pts:"8 points",mock:true,
+q:String.raw`<p>A long wire carries \(I=8.00\,\text{A}\). It runs along the \(y\)-axis from far away down to the origin, turns through a right angle, and runs along the \(x\)-axis out to far away. Point P is at \((a,\,a)\) with \(a=5.00\,\text{cm}\), inside the corner.</p>
+<figure class="figure"><svg viewBox="0 0 260 220" role="img" aria-label="A wire coming down the y-axis to the origin and leaving along the x-axis, with point P inside the corner">
+<line class="a" x1="50" y1="15" x2="50" y2="180"/><line class="a" x1="50" y1="180" x2="245" y2="180"/>
+<path class="af" d="M50,108 l-4,-8 h8 z"/><path class="af" d="M162,180 l-8,-4 v8 z"/><text x="30" y="104">I</text><text x="154" y="198">I</text>
+<line class="m" x1="130" y1="100" x2="130" y2="180"/><line class="m" x1="50" y1="100" x2="130" y2="100"/><text x="136" y="144">a</text><text x="86" y="94">a</text>
+<circle class="af" cx="130" cy="100" r="3"/><text x="136" y="96">P</text><text x="34" y="196">O</text><text x="236" y="200">x</text><text x="56" y="22">y</text></svg><figcaption>The current comes down the \(y\)-axis and leaves along the \(x\)-axis.</figcaption></figure>
+<ol class="parts"><li>(a, 2 points) Find the direction of the field at P due to each straight part.</li><li>(b, 4 points) Find the magnitude of \(\vec B\) at P. Compare it with the field at distance \(a\) from an infinitely long straight wire.</li><li>(c, 2 points) An electron passes through P moving at \(2.00\times10^6\,\text{m/s}\) along \(+x\). Find the magnetic force on it: magnitude and direction.</li></ol>`,
+steps:[String.raw`<p><b>(a) Right-hand rule for each part.</b> Along the \(x\)-axis the current flows along \(+x\) and P is on the \(+y\) side: \(d\vec l\times\hat r\propto\hat{\imath}\times\hat{\jmath}=+\hat k\), out of the page. Along the \(y\)-axis the current flows along \(-y\) and P is on the \(+x\) side: \((-\hat{\jmath})\times\hat{\imath}=+\hat k\), also out of the page. The two parts add.</p>`,
+String.raw`<p><b>(b) Field of a straight segment.</b> For a straight wire at perpendicular distance \(a\), \(B=\dfrac{\mu_0I}{4\pi a}(\sin\theta_1+\sin\theta_2)\), where \(\theta_1,\theta_2\) are the angles from the perpendicular to the two ends. For the \(x\)-axis part the foot of the perpendicular is at \((a,0)\); the corner is at \(\theta_1=45^\circ\) and the far end at \(\theta_2=90^\circ\). So each part gives \(\dfrac{\mu_0I}{4\pi a}\left(1+\dfrac1{\sqrt2}\right)\), and by symmetry the \(y\)-axis part gives the same.</p>`,
+String.raw`<p><b>(b) Add and compare.</b>
+\[B=\frac{\mu_0I}{2\pi a}\left(1+\frac1{\sqrt2}\right)=\frac{(2.00\times10^{-7})(8.00)}{0.0500}(1.707)=5.46\times10^{-5}\,\text{T}\]
+out of the page. A long straight wire would give \(\dfrac{\mu_0I}{2\pi a}=3.20\times10^{-5}\,\text{T}\); the corner field is \(1.71\) times larger, because P gets a share from both legs.</p>`,
+String.raw`<p><b>(c) Force on the electron.</b> \(\vec F=(-e)\vec v\times\vec B\), with \(\hat{\imath}\times\hat k=-\hat{\jmath}\), so \(\vec F\) points along \(+\hat{\jmath}\). Its size is \(evB=(1.60\times10^{-19})(2.00\times10^6)(5.46\times10^{-5})=1.75\times10^{-17}\,\text{N}\), along \(+y\), away from the \(x\)-axis part of the wire.</p>`],
+ans:String.raw`(a) both out of the page; (b) \(5.46\times10^{-5}\,\text{T}\), \(1.71\) times the long-wire value \(3.20\times10^{-5}\,\text{T}\); (c) \(1.75\times10^{-17}\,\text{N}\) along \(+y\)`,
+hint:String.raw`Each leg is a semi-infinite wire whose near end is at \(45^\circ\) as seen from P.`},
+
+{ref:"Mock midterm C · Q10",title:"A wire inside a tube",size:"Exam question",pts:"10 points",mock:true,
+q:String.raw`<p>A thin wire along the \(z\)-axis carries \(I_0=4.00\,\text{A}\) along \(+z\) (out of the page). Around it, a long coaxial conducting tube with inner radius \(a=2.00\,\text{cm}\) and outer radius \(b=4.00\,\text{cm}\) carries \(I=6.00\,\text{A}\) along \(-z\). In the tube the current density grows with radius, \(J=\alpha r\).</p>
+<figure class="figure"><svg viewBox="0 0 240 220" role="img" aria-label="Cross-section: a wire at the centre with current out of the page, inside a thick tube with current into the page">
+<path class="zl" fill-rule="evenodd" d="M30,110 a90,90 0 1,0 180,0 a90,90 0 1,0 -180,0 Z M75,110 a45,45 0 1,0 90,0 a45,45 0 1,0 -90,0 Z"/>
+<circle class="s" cx="120" cy="110" r="6"/><circle class="af" cx="120" cy="110" r="2"/>
+<text x="115" y="48">&#215;</text><text x="182" y="114">&#215;</text><text x="115" y="182">&#215;</text><text x="48" y="114">&#215;</text><text x="163" y="68">&#215;</text><text x="68" y="160">&#215;</text>
+<line class="m" x1="120" y1="110" x2="165" y2="110"/><text x="140" y="104">a</text><line class="m" x1="120" y1="110" x2="120" y2="20"/><text x="124" y="32">b</text></svg><figcaption>Cross-section: the wire's current comes out of the page, the tube's goes in.</figcaption></figure>
+<ol class="parts"><li>(a, 2 points) Find \(B\) at \(r=1.00\,\text{cm}\) and its sense (seen from \(+z\)).</li><li>(b, 3 points) Find the net current enclosed by a circle of radius \(r\) inside the tube, and evaluate \(B\) at \(r=3.00\,\text{cm}\).</li><li>(c, 3 points) At what radius inside the tube is \(B=0\)?</li><li>(d, 2 points) Find \(B\) at \(r=6.00\,\text{cm}\) and its sense.</li></ol>`,
+steps:[String.raw`<p><b>(a) Inside the hollow.</b> An Ampere circle of radius \(r\lt a\) encloses only the wire: \(B=\dfrac{\mu_0I_0}{2\pi r}=\dfrac{(2.00\times10^{-7})(4.00)}{0.0100}=8.00\times10^{-5}\,\text{T}\). Current out of the page gives field lines counterclockwise seen from \(+z\).</p>`,
+String.raw`<p><b>(b) Tube current inside radius \(r\).</b> Thin rings carry \(dI=\alpha r\cdot2\pi r\,dr\), so the tube current inside \(r\) grows as \(r^3-a^3\). Scaling to the full \(6.00\,\text{A}\) at \(r=b\): the tube contributes \(I\,\dfrac{r^3-a^3}{b^3-a^3}\) along \(-z\), and
+\[I_{\text{enc}}=I_0-I\,\frac{r^3-a^3}{b^3-a^3}\]
+At \(r=3.00\,\text{cm}\): \(\dfrac{27-8}{64-8}=\dfrac{19}{56}=0.339\), so \(I_{\text{enc}}=4.00-2.04=1.96\,\text{A}\) and \(B=\dfrac{(2.00\times10^{-7})(1.964)}{0.0300}=1.31\times10^{-5}\,\text{T}\), still counterclockwise.</p>`,
+String.raw`<p><b>(c) Zero field where the enclosed current is zero.</b> \(\dfrac{r^3-a^3}{b^3-a^3}=\dfrac{I_0}{I}=\dfrac23\), so \(r^3=8.00+\tfrac23(56.0)=45.3\,\text{cm}^3\) and \(r=3.57\,\text{cm}\). This is well past the middle of the wall, because more of the tube's current flows near its outer edge.</p>`,
+String.raw`<p><b>(d) Outside.</b> \(I_{\text{enc}}=4.00-6.00=-2.00\,\text{A}\): net \(2.00\,\text{A}\) into the page. \(B=\dfrac{(2.00\times10^{-7})(2.00)}{0.0600}=6.67\times10^{-6}\,\text{T}\), clockwise seen from \(+z\).</p>`],
+ans:String.raw`(a) \(8.00\times10^{-5}\,\text{T}\), counterclockwise; (b) \(I_{\text{enc}}=I_0-I\,(r^3-a^3)/(b^3-a^3)\); \(1.31\times10^{-5}\,\text{T}\), counterclockwise; (c) \(3.57\,\text{cm}\); (d) \(6.67\times10^{-6}\,\text{T}\), clockwise`,
+hint:String.raw`With \(J=\alpha r\), the current inside radius \(r\) involves \(\int r\cdot r\,dr\). Fix \(\alpha\) with the tube's total current rather than computing it.`}
+]},
+
+"90.7":{
+idea:String.raw`<p>A third full mock final on chapters 29 to 37 and quantum computing, with setups not used in A or B. Ten questions, 100 points, 120 minutes. Save it for last, after you have marked and redone A and B.</p>`,
+body:String.raw`<p>Mock final C: two conceptual questions, then a rod on V-shaped rails, a toroid, an AC coil measurement, a laser beam, diffraction, two-colour fringes, relativity and one qubit question. 100 points.</p>
+<div class="w" data-w="timer" data-o='{"k":"fin-c","min":120,"title":"Timer for mock final C"}'></div>
+<p>Start the timer, then press Continue to go to the questions. The timer keeps running while you work.</p>
+<h3>The questions</h3>
+<div class="tablewrap"><table class="t qtab"><tr><th>Q</th><th>Pts</th><th>Topic</th><th>Section</th></tr>
+<tr><td>Q1</td><td>8</td><td>light into water, a black film, a narrower slit, a lens under water (conceptual)</td><td>33.2, 35.4, 36.2, 34.4</td></tr>
+<tr><td>Q2</td><td>8</td><td>two bulbs and an inductor (conceptual)</td><td>30.2, 30.4</td></tr>
+<tr><td>Q3</td><td>12</td><td>rod on V-shaped rails</td><td>29.3, 29.4</td></tr>
+<tr><td>Q4</td><td>12</td><td>inductance of a toroid, then switching it on</td><td>30.2, 30.3, 30.4</td></tr>
+<tr><td>Q5</td><td>12</td><td>measuring a coil with an AC voltmeter: phase, power, resonance</td><td>31.3, 31.4, 31.5</td></tr>
+<tr><td>Q6</td><td>10</td><td>a laser beam: fields, intensity, force on a tilted mirror</td><td>32.3, 32.4</td></tr>
+<tr><td>Q7</td><td>10</td><td>slit, pinhole, and resolving two LEDs</td><td>36.2, 36.7</td></tr>
+<tr><td>Q8</td><td>8</td><td>double slit with two colours</td><td>35.2</td></tr>
+<tr><td>Q9</td><td>12</td><td>probe fired from a fast ship: speed, length, energy, Doppler</td><td>37.4, 37.5, 37.6, 37.8</td></tr>
+<tr><td>Q10</td><td>8</td><td>a qubit on the Bloch sphere: gates, phase, entanglement</td><td>38.1, 38.2, 38.3, 38.4</td></tr></table></div>
+<h3>After the timer stops</h3>
+<p>Mark each question with the step by step solutions. Give yourself the points for a part only if your method and your number both match; give half if the setup is right but the arithmetic slips. For every lost point, write one line saying why (setup, sign or direction, algebra, or not knowing the idea), then redo that question two days later without looking.</p>`,
+ptitle:"Paper",
+problems:[
+{ref:"Mock final C · Q1",title:"Four quick optics questions",size:"Exam question",pts:"8 points",mock:true,
+q:String.raw`<p>Answer each part with a short reason.</p>
+<ol class="parts"><li>(a, 2 points) Red laser light, of wavelength \(650\,\text{nm}\) in air, goes from air into water (\(n=1.33\)). What happens to its frequency, its speed and its wavelength? Does a swimmer under water see a different colour?</li><li>(b, 2 points) A vertical soap film lit with white light shows coloured bands. Just before it breaks, its top looks black in reflected light. Why black?</li><li>(c, 2 points) Light passes through a single slit, which is then narrowed to half its width. What happens to the width of the central maximum on the screen, and to the brightness at its centre?</li><li>(d, 2 points) A thin glass lens (\(n=1.50\)) has focal length \(20.0\,\text{cm}\) in air. It is put under water. Is it still converging? Find its new focal length.</li></ol>`,
+steps:[String.raw`<p><b>(a) The frequency is set by the source.</b> The wave crests can't pile up or vanish at the surface, so \(f\) stays the same. The speed drops to \(c/n=2.26\times10^8\,\text{m/s}\), and so does the wavelength: \(650/1.33=489\,\text{nm}\). The colour we see is tied to the frequency (and inside the eye the light is in the eye's own fluid anyway), so it still looks red.</p>`,
+String.raw`<p><b>(b) A very thin film cancels every colour.</b> Where the film is much thinner than a wavelength, the extra path \(2t\) is almost zero. The reflection at the front (air to soap, low to high index) gets a half-cycle shift; the one at the back (soap to air) doesn't. So the two reflected waves are half a cycle apart for every wavelength and cancel: black.</p>`,
+String.raw`<p><b>(c) Narrow slit, wide pattern.</b> The first zeros are at \(\sin\theta=\pm\lambda/a\). Halving \(a\) doubles the angle, so the central maximum is twice as wide. Half as much light gets through and it is spread over twice the width, so the centre is a quarter as bright (the central intensity goes as \(a^2\)).</p>`,
+String.raw`<p><b>(d) Lensmaker's equation in a medium.</b> The power is proportional to \(\left(\dfrac{n_{\text{lens}}}{n_{\text{medium}}}-1\right)\): \(0.500\) in air, and \(\dfrac{1.50}{1.33}-1=0.1278\) in water. So
+\[f_{\text{water}}=20.0\,\text{cm}\times\frac{0.500}{0.1278}=78.2\,\text{cm}\]
+Still converging, since the glass is still denser than its surroundings, but much weaker. In a liquid with \(n\gt1.50\) it would diverge.</p>`],
+ans:String.raw`(a) \(f\) unchanged; \(v=2.26\times10^8\,\text{m/s}\); \(\lambda=489\,\text{nm}\); still red; (b) thickness near zero plus one half-cycle reflection shift gives destructive interference for every colour; (c) twice as wide, a quarter as bright at the centre; (d) still converging, \(f=78.2\,\text{cm}\)`,
+hint:String.raw`For (d), the lens bends light because of the index difference between the glass and what surrounds it.`},
+
+{ref:"Mock final C · Q2",title:"Two bulbs and an inductor",size:"Exam question",pts:"8 points",mock:true,
+q:String.raw`<p>Two identical bulbs A and B (each of resistance \(R\), treated as constant) are in two parallel branches across an ideal battery of emf \(\mathcal E\), with switch S in the battery line. Bulb A is in series with an ideal inductor \(L\) (no resistance); bulb B is alone in its branch.</p>
+<figure class="figure"><svg viewBox="0 0 340 200" role="img" aria-label="Battery and switch feeding two parallel branches: bulb A with an inductor, and bulb B alone">
+<line class="s" x1="40" y1="30" x2="280" y2="30"/><line class="s" x1="40" y1="170" x2="280" y2="170"/>
+<line class="s" x1="40" y1="30" x2="40" y2="48"/><circle class="s" cx="40" cy="52" r="3"/><circle class="s" cx="40" cy="74" r="3"/><line class="s" x1="40" y1="55" x2="52" y2="70"/><text x="50" y="58">S</text>
+<line class="s" x1="40" y1="77" x2="40" y2="100"/><line class="s" x1="25" y1="100" x2="55" y2="100"/><line class="s" x1="32" y1="110" x2="48" y2="110"/><line class="s" x1="40" y1="110" x2="40" y2="170"/><text x="58" y="98">+</text><text x="60" y="122">&#8496;</text>
+<line class="s" x1="170" y1="30" x2="170" y2="53"/><circle class="s" cx="170" cy="65" r="12"/><line class="s" x1="161.5" y1="56.5" x2="178.5" y2="73.5"/><line class="s" x1="161.5" y1="73.5" x2="178.5" y2="56.5"/><text x="140" y="70">A</text>
+<path class="s" d="M170,77 v13 a6,6 0 0,1 0,12 a6,6 0 0,1 0,12 a6,6 0 0,1 0,12 a6,6 0 0,1 0,12 v32"/><text x="186" y="124">L</text>
+<line class="s" x1="280" y1="30" x2="280" y2="88"/><circle class="s" cx="280" cy="100" r="12"/><line class="s" x1="271.5" y1="91.5" x2="288.5" y2="108.5"/><line class="s" x1="271.5" y1="108.5" x2="288.5" y2="91.5"/><line class="s" x1="280" y1="112" x2="280" y2="170"/><text x="298" y="104">B</text></svg><figcaption>Switch S is drawn open. Bulb A shares its branch with the inductor; bulb B has its own branch.</figcaption></figure>
+<ol class="parts"><li>(a, 2 points) S is closed. Describe each bulb just after closing, and how it changes.</li><li>(b, 2 points) Long after closing, compare the two bulbs.</li><li>(c, 2 points) S is then opened. What happens to each bulb? Does either flash brighter?</li><li>(d, 2 points) Just after S opens, how big is the emf across the inductor, compared with \(\mathcal E\)?</li></ol>`,
+steps:[String.raw`<p><b>(a) Each branch sees the full \(\mathcal E\).</b> The battery is ideal, so the branches don't affect each other while S is closed. B has no inductor: its current jumps to \(\mathcal E/R\) and it lights fully at once. In A's branch the inductor opposes the change: the current starts at zero and grows as \(\dfrac{\mathcal E}{R}(1-e^{-t/\tau})\) with \(\tau=L/R\). A starts dark and brightens.</p>`,
+String.raw`<p><b>(b) Steady state.</b> An ideal inductor in steady DC is a plain wire. Both branches carry \(\mathcal E/R\): the bulbs are equally bright.</p>`,
+String.raw`<p><b>(c) Opening S leaves one series loop.</b> Without the battery, A, L and B form a single loop. The inductor keeps its current \(\mathcal E/R\) going for an instant: through A in the same direction as before, and through B in the reverse direction. Both glow as brightly as before for a moment, then fade together with \(\tau'=L/(2R)\). Neither flashes brighter, because the inductor's current is no larger than B's was. B's current reverses, but brightness doesn't care about direction.</p>`,
+String.raw`<p><b>(d) The inductor drives the loop.</b> It pushes \(\mathcal E/R\) through a total resistance \(2R\), so its emf is \(\dfrac{\mathcal E}{R}(2R)=2\mathcal E\), twice the battery's emf. An inductor can produce a larger voltage than the source that charged it.</p>`],
+ans:String.raw`(a) B lights fully at once; A starts dark and brightens with \(\tau=L/R\); (b) equally bright; (c) both keep their brightness for an instant (current in B reversed), then fade together with \(\tau'=L/2R\); neither flashes; (d) \(2\mathcal E\)`,
+hint:String.raw`An inductor's current can't jump. After S opens, follow the inductor's current around the only loop left.`},
+
+{ref:"Mock final C · Q3",title:"A rod on V-shaped rails",size:"Exam question",pts:"12 points",mock:true,
+q:String.raw`<p>Two straight conducting rails meet at O: one runs along the \(x\)-axis, the other along the line at \(\alpha=30.0^\circ\) above it. A straight rod, always perpendicular to the \(x\)-axis, slides along them at constant speed \(v=2.00\,\text{m/s}\), starting at O at \(t=0\), so that the rod and rails form a growing triangle. A uniform field \(B=0.350\,\text{T}\) points into the page. The rails and the rod are made of the same wire, with resistance \(0.150\,\Omega\) per metre; contact resistance is negligible.</p>
+<figure class="figure"><svg viewBox="0 0 340 200" role="img" aria-label="Two rails meeting at O at 30 degrees, a vertical rod sliding to the right, field into the page">
+<line class="s" x1="40" y1="170" x2="320" y2="170"/><line class="s" x1="40" y1="170" x2="320" y2="8"/>
+<line class="a" x1="220" y1="176" x2="220" y2="58" stroke-width="4"/><line class="s" x1="228" y1="120" x2="270" y2="120"/><path class="af" d="M278,120 l-8,-4 v8 z"/><text x="258" y="112">v</text>
+<text x="100" y="162">&#215;</text><text x="150" y="162">&#215;</text><text x="150" y="132">&#215;</text><text x="190" y="158">&#215;</text><text x="190" y="110">&#215;</text><text x="270" y="158">&#215;</text><text x="300" y="100">&#215;</text><text x="90" y="60">&#215;</text>
+<text x="76" y="164">30&#176;</text><text x="28" y="186">O</text><text x="312" y="188">x</text><text x="228" y="80">rod</text></svg><figcaption>The circuit is the triangle formed by the two rails and the rod.</figcaption></figure>
+<ol class="parts"><li>(a, 3 points) Find the magnetic flux through the triangle as a function of \(t\), and the emf at \(t=3.00\,\text{s}\).</li><li>(b, 3 points) Find the current at \(t=3.00\,\text{s}\), and show that it is the same at every time. Which way does it circulate?</li><li>(c, 3 points) What force must be applied to the rod at \(t=3.00\,\text{s}\) to keep its speed constant? Check that its power equals the power dissipated.</li><li>(d, 3 points) Find the charge that passes through the rod, and the thermal energy produced, during the first \(3.00\,\text{s}\).</li></ol>`,
+steps:[String.raw`<p><b>(a) Geometry at time \(t\).</b> The rod is at \(x=vt\). Its length inside the circuit is \(\ell=x\tan\alpha\), and the triangle's area is \(A=\tfrac12x^2\tan\alpha\). So
+\[\Phi_B=\tfrac12Bv^2t^2\tan\alpha,\qquad\mathcal E=\frac{d\Phi_B}{dt}=Bv^2t\tan\alpha=Bv\ell\]
+At \(t=3.00\,\text{s}\): \(x=6.00\,\text{m}\), \(\ell=3.46\,\text{m}\), \(\mathcal E=(0.350)(2.00)(3.464)=2.42\,\text{V}\).</p>`,
+String.raw`<p><b>(b) The resistance grows too.</b> The perimeter is \(x+x\tan\alpha+\dfrac{x}{\cos\alpha}=x(1+0.5774+1.1547)=2.732x=16.39\,\text{m}\), so \(R=(0.150)(16.39)=2.46\,\Omega\) and \(I=\dfrac{2.425}{2.459}=0.986\,\text{A}\). In general
+\[I=\frac{Bvx\tan\alpha}{(0.150\,\Omega/\text{m})\,x\,(1+\tan\alpha+\sec\alpha)}\]
+and \(x\) cancels: the emf and the resistance both grow in proportion to \(t\), so the current is constant.</p>`,
+String.raw`<p><b>(b) Direction by Lenz.</b> The flux into the page is growing, so the induced current makes field out of the page inside the triangle: counterclockwise, which is up the rod. Check with the force on positive charges in the rod: \(\hat{\imath}\times(-\hat k)=+\hat{\jmath}\).</p>`,
+String.raw`<p><b>(c) Force and power.</b> The magnetic force on the rod is \(I\ell B=(0.986)(3.464)(0.350)=1.20\,\text{N}\), opposing the motion, so you must push with \(1.20\,\text{N}\) along \(+x\). Power: \(Fv=2.39\,\text{W}\), and \(I^2R=(0.986)^2(2.459)=2.39\,\text{W}\). They agree. The force grows in proportion to \(t\), because \(\ell\) does.</p>`,
+String.raw`<p><b>(d) Charge and heat.</b> The current is constant, so \(q=It=(0.986)(3.00)=2.96\,\text{C}\). The power grows linearly from zero to \(2.39\,\text{W}\), so the heat is the area of a triangle: \(\tfrac12(2.391\,\text{W})(3.00\,\text{s})=3.59\,\text{J}\), equal to the work you did.</p>`],
+ans:String.raw`(a) \(\Phi_B=\tfrac12Bv^2t^2\tan\alpha\); \(\mathcal E=2.42\,\text{V}\); (b) \(0.986\,\text{A}\) at every time, counterclockwise (up the rod); (c) \(1.20\,\text{N}\) along \(+x\); \(2.39\,\text{W}\) both ways; (d) \(2.96\,\text{C}\), \(3.59\,\text{J}\)`,
+hint:String.raw`Write both the emf and the circuit's resistance in terms of \(x=vt\) before plugging in numbers.`},
+
+{ref:"Mock final C · Q4",title:"Switching on a toroid",size:"Exam question",pts:"12 points",mock:true,
+q:String.raw`<p>A toroid of \(N=500\) turns is wound on a nonmagnetic core with a rectangular cross-section: inner radius \(a=4.00\,\text{cm}\), outer radius \(b=6.00\,\text{cm}\), height \(h=1.50\,\text{cm}\). It is connected in series with a resistor \(R=8.00\,\Omega\) (which includes the winding's resistance), an ideal \(12.0\,\text{V}\) battery and a switch, closed at \(t=0\).</p>
+<ol class="parts"><li>(a, 4 points) Use Ampere's law and the flux through one turn to find the inductance \(L\).</li><li>(b, 3 points) Find the time constant and the final current. At what time are the voltages across the toroid and across the resistor equal?</li><li>(c, 3 points) At that moment, find the current, the energy stored in the toroid, and the rate at which energy is being stored.</li><li>(d, 2 points) In steady state, find the largest and smallest \(B\) in the core, and where each occurs.</li></ol>`,
+steps:[String.raw`<p><b>(a) Field in the core.</b> An Ampere circle of radius \(r\) inside the core links all \(N\) turns: \(B(2\pi r)=\mu_0NI\), so \(B=\dfrac{\mu_0NI}{2\pi r}\), weaker toward the outside.</p>`,
+String.raw`<p><b>(a) Flux and inductance.</b> One turn encloses the rectangle from \(a\) to \(b\), height \(h\):
+\[\Phi_B=\int_a^b\frac{\mu_0NI}{2\pi r}h\,dr=\frac{\mu_0NIh}{2\pi}\ln\frac ba\]
+\[L=\frac{N\Phi_B}{I}=\frac{\mu_0N^2h}{2\pi}\ln\frac ba=(2.00\times10^{-7})(500)^2(0.0150)(0.4055)=3.04\times10^{-4}\,\text{H}\]</p>`,
+String.raw`<p><b>(b) R-L growth.</b> \(\tau=\dfrac LR=\dfrac{3.041\times10^{-4}}{8.00}=3.80\times10^{-5}\,\text{s}=38.0\,\mu\text{s}\) and \(I_f=\dfrac{12.0}{8.00}=1.50\,\text{A}\). The toroid's voltage is \(\mathcal Ee^{-t/\tau}\) and the resistor's is \(\mathcal E(1-e^{-t/\tau})\). They are equal when \(e^{-t/\tau}=\tfrac12\), at \(t=\tau\ln2=26.3\,\mu\text{s}\).</p>`,
+String.raw`<p><b>(c) At that moment.</b> \(I=\tfrac12I_f=0.750\,\text{A}\). Stored energy \(U=\tfrac12LI^2=\tfrac12(3.041\times10^{-4})(0.750)^2=8.55\times10^{-5}\,\text{J}\). Each element has \(6.00\,\text{V}\), so energy goes into the field at \(Iv_L=(0.750)(6.00)=4.50\,\text{W}\), the same rate at which the resistor turns it into heat.</p>`,
+String.raw`<p><b>(d) Field range.</b> With \(I=1.50\,\text{A}\), the largest field is at the inner edge: \(B(a)=\dfrac{(2.00\times10^{-7})(500)(1.50)}{0.0400}=3.75\times10^{-3}\,\text{T}\). The smallest is at the outer edge: \(B(b)=2.50\times10^{-3}\,\text{T}\). Outside the core, \(B=0\).</p>`],
+ans:String.raw`(a) \(L=\mu_0N^2h\ln(b/a)/2\pi=3.04\times10^{-4}\,\text{H}\); (b) \(\tau=38.0\,\mu\text{s}\), \(I_f=1.50\,\text{A}\), equal at \(t=\tau\ln2=26.3\,\mu\text{s}\); (c) \(0.750\,\text{A}\), \(8.55\times10^{-5}\,\text{J}\), \(4.50\,\text{W}\); (d) \(3.75\,\text{mT}\) at \(r=a\), \(2.50\,\text{mT}\) at \(r=b\)`,
+hint:String.raw`The field in a toroid depends on \(r\), so the flux through one turn is an integral across the rectangle.`},
+
+{ref:"Mock final C · Q5",title:"Measuring a coil with a voltmeter",size:"Exam question",pts:"12 points",mock:true,
+q:String.raw`<p>A coil with unknown resistance \(r\) and inductance \(L\) is connected in series with a resistor \(R=100\,\Omega\) across a \(120\,\text{V}\) rms, \(50.0\,\text{Hz}\) supply. An AC voltmeter reads \(40.0\,\text{V}\) rms across \(R\) and \(90.0\,\text{V}\) rms across the coil.</p>
+<figure class="figure"><svg viewBox="0 0 340 170" role="img" aria-label="An AC source in series with a resistor R and a coil that has both resistance and inductance">
+<circle class="s" cx="40" cy="95" r="20"/><text x="32" y="100">~</text><line class="s" x1="40" y1="75" x2="40" y2="30"/><line class="s" x1="40" y1="115" x2="40" y2="150"/>
+<line class="s" x1="40" y1="30" x2="100" y2="30"/><polyline class="s" points="100,30 110,30 115,22 125,38 135,22 145,38 155,22 160,30 170,30"/><text x="126" y="58">R</text>
+<line class="s" x1="170" y1="30" x2="210" y2="30"/><rect class="s" x="210" y="16" width="90" height="28"/><text x="220" y="35">coil (r, L)</text>
+<polyline class="s" points="300,30 320,30 320,150 40,150"/><text x="72" y="100">120 V, 50.0 Hz</text></svg><figcaption>The voltmeter is used across \(R\), then across the coil.</figcaption></figure>
+<ol class="parts"><li>(a, 2 points) Find the rms current. Why don't the two readings add up to \(120\,\text{V}\)?</li><li>(b, 4 points) Find \(r\) and \(L\).</li><li>(c, 3 points) Find the phase angle between the supply voltage and the current, the power factor, the average power delivered by the supply, and the power used in the coil.</li><li>(d, 3 points) A capacitor is added in series so that the current comes into phase with the supply. Find \(C\), the new rms current, and the new voltmeter reading across the coil.</li></ol>`,
+steps:[String.raw`<p><b>(a) Current from the resistor.</b> \(I=\dfrac{40.0}{100}=0.400\,\text{A}\). The coil's voltage leads the current but the resistor's is in phase with it, so the two are not in step: they add as phasors, not as numbers.</p>`,
+String.raw`<p><b>(b) Two phasor triangles.</b> The coil has \(Ir\) in phase with \(I\) and \(IX_L\) at \(90^\circ\):
+\[(Ir)^2+(IX_L)^2=90.0^2,\qquad(40.0+Ir)^2+(IX_L)^2=120^2\]
+Subtracting: \(1600+80.0\,Ir=14400-8100\), so \(Ir=58.75\,\text{V}\) and \(r=147\,\Omega\).</p>`,
+String.raw`<p><b>(b) Inductance.</b> \(IX_L=\sqrt{8100-3452}=68.2\,\text{V}\), so \(X_L=170\,\Omega\) and \(L=\dfrac{X_L}{2\pi f}=\dfrac{170.45}{314.16}=0.543\,\text{H}\).</p>`,
+String.raw`<p><b>(c) Phase and power.</b> \(Z=120/0.400=300\,\Omega\). \(\tan\phi=\dfrac{X_L}{R+r}=\dfrac{170.4}{246.9}\), so \(\phi=34.6^\circ\), with the voltage leading. Power factor \(\cos\phi=\dfrac{246.9}{300}=0.823\). \(P=VI\cos\phi=(120)(0.400)(0.823)=39.5\,\text{W}\); check: \(I^2(R+r)=(0.400)^2(246.9)=39.5\,\text{W}\). The coil uses \(I^2r=23.5\,\text{W}\), all in its resistance; the ideal inductance takes no average power.</p>`,
+String.raw`<p><b>(d) Cancel the reactance.</b> In phase means \(X_C=X_L\): \(C=\dfrac{1}{\omega X_L}=\dfrac1{(314.2)(170.4)}=1.87\times10^{-5}\,\text{F}=18.7\,\mu\text{F}\). Now \(Z=R+r=246.9\,\Omega\), so \(I=\dfrac{120}{246.9}=0.486\,\text{A}\). The coil's own impedance is \(\sqrt{r^2+X_L^2}=225\,\Omega\) (that is \(90.0/0.400\)), so the voltmeter now reads \((0.486)(225)=109\,\text{V}\) across it.</p>`],
+ans:String.raw`(a) \(0.400\,\text{A}\); the voltages are out of phase and add as phasors; (b) \(r=147\,\Omega\), \(X_L=170\,\Omega\), \(L=0.543\,\text{H}\); (c) \(\phi=34.6^\circ\) (voltage leads), power factor \(0.823\), \(39.5\,\text{W}\), \(23.5\,\text{W}\) in the coil; (d) \(18.7\,\mu\text{F}\), \(0.486\,\text{A}\), \(109\,\text{V}\)`,
+hint:String.raw`Draw the phasors: the resistor's voltage and the coil's \(Ir\) point the same way, the coil's \(IX_L\) is at right angles to them.`},
+
+{ref:"Mock final C · Q6",title:"A laser beam",size:"Exam question",pts:"10 points",mock:true,
+q:String.raw`<p>A laser beam in vacuum has electric field \(\vec E=E_{\max}\cos(ky+\omega t)\,\hat{\imath}\), with \(E_{\max}=2.00\times10^4\,\text{V/m}\) and \(k=1.20\times10^7\,\text{rad/m}\). The beam's cross-section is \(2.00\,\text{mm}^2\), with uniform intensity across it.</p>
+<ol class="parts"><li>(a, 3 points) Which way does the beam travel? Find its wavelength and frequency.</li><li>(b, 2 points) Write \(\vec B(y,t)\): its amplitude and direction.</li><li>(c, 2 points) Find the intensity and the power of the beam.</li><li>(d, 3 points) The whole beam hits a perfectly reflecting mirror at \(45.0^\circ\) from the normal. Find the force on the mirror. Compare it with the force if the beam were absorbed at normal incidence.</li></ol>`,
+steps:[String.raw`<p><b>(a) Direction and wavelength.</b> The phase \(ky+\omega t\) stays constant if \(y\) decreases as \(t\) grows, so the wave travels along \(-y\). \(\lambda=\dfrac{2\pi}{k}=\dfrac{2\pi}{1.20\times10^7}=5.24\times10^{-7}\,\text{m}=524\,\text{nm}\) (green), and \(f=\dfrac c\lambda=5.73\times10^{14}\,\text{Hz}\) (\(\omega=ck=3.60\times10^{15}\,\text{rad/s}\)).</p>`,
+String.raw`<p><b>(b) The magnetic field.</b> \(B_{\max}=\dfrac{E_{\max}}c=\dfrac{2.00\times10^4}{3.00\times10^8}=6.67\times10^{-5}\,\text{T}\). \(\vec E\times\vec B\) must point along \(-\hat{\jmath}\), and \(\hat{\imath}\times\hat k=-\hat{\jmath}\), so
+\[\vec B=B_{\max}\cos(ky+\omega t)\,\hat k\]
+in phase with \(\vec E\).</p>`,
+String.raw`<p><b>(c) Intensity and power.</b>
+\[I=\frac{E_{\max}^2}{2\mu_0c}=\frac{(2.00\times10^4)^2}{2(4\pi\times10^{-7})(3.00\times10^8)}=5.31\times10^5\,\text{W/m}^2\]
+\(P=IA=(5.305\times10^5)(2.00\times10^{-6})=1.06\,\text{W}\).</p>`,
+String.raw`<p><b>(d) Momentum bookkeeping.</b> The beam brings momentum at the rate \(P/c\). Reflection reverses the component normal to the mirror and keeps the parallel one, so the normal momentum changes at the rate \(2(P/c)\cos45.0^\circ\):
+\[F=\frac{2(1.061)(0.7071)}{3.00\times10^8}=5.00\times10^{-9}\,\text{N}\]
+perpendicular to the mirror, pushing into it. Absorbed at normal incidence: \(F=P/c=3.54\times10^{-9}\,\text{N}\), along the beam. The whole beam is caught either way, so the force goes as \(\cos\theta\); the pressure formula has \(\cos^2\theta\) only because the beam's spot on the mirror grows by \(1/\cos\theta\).</p>`],
+ans:String.raw`(a) along \(-y\); \(524\,\text{nm}\); \(5.73\times10^{14}\,\text{Hz}\); (b) \(\vec B=(6.67\times10^{-5}\,\text{T})\cos(ky+\omega t)\,\hat k\); (c) \(5.31\times10^5\,\text{W/m}^2\), \(1.06\,\text{W}\); (d) \(5.00\times10^{-9}\,\text{N}\) normal to the mirror; absorbed at normal incidence, \(3.54\times10^{-9}\,\text{N}\)`,
+hint:String.raw`The Poynting vector \(\vec E\times\vec B\) points along the direction of travel. For (d), work with the beam's momentum per second, not the pressure.`},
+
+{ref:"Mock final C · Q7",title:"Slit, pinhole and two LEDs",size:"Exam question",pts:"10 points",mock:true,
+q:String.raw`<p>A helium-neon laser (\(\lambda=633\,\text{nm}\)) shines on a screen \(2.50\,\text{m}\) away.</p>
+<ol class="parts"><li>(a, 2 points) The beam passes through a single slit \(0.120\,\text{mm}\) wide. Find the width of the central bright maximum on the screen.</li><li>(b, 3 points) Find the intensity at \(5.00\,\text{mm}\) from the centre of the pattern, as a fraction of the central intensity.</li><li>(c, 2 points) The slit is replaced by a circular pinhole of diameter \(0.120\,\text{mm}\). Find the radius of the first dark ring on the screen.</li><li>(d, 3 points) Two small LEDs \(2.00\,\text{mm}\) apart both emit at \(550\,\text{nm}\). Your pupil is \(3.00\,\text{mm}\) across. Using Rayleigh's criterion, how far away can you be and still see them as two?</li></ol>`,
+steps:[String.raw`<p><b>(a) First zeros.</b> They are at \(y=\pm\lambda L/a\), so the central maximum is
+\[\frac{2\lambda L}{a}=\frac{2(633\times10^{-9})(2.50)}{0.120\times10^{-3}}=2.64\times10^{-2}\,\text{m}=26.4\,\text{mm}\]
+wide.</p>`,
+String.raw`<p><b>(b) Single-slit intensity.</b> With small angles, \(\dfrac\beta2=\dfrac{\pi ay}{\lambda L}=\dfrac{\pi(0.120\times10^{-3})(5.00\times10^{-3})}{(633\times10^{-9})(2.50)}=1.191\,\text{rad}\). Then
+\[\frac I{I_0}=\left[\frac{\sin(\beta/2)}{\beta/2}\right]^2=\left(\frac{0.9289}{1.191}\right)^2=0.608\]
+This point is inside the central maximum (which reaches \(13.2\,\text{mm}\)), so a large fraction makes sense.</p>`,
+String.raw`<p><b>(c) Circular aperture.</b> The first dark ring is at \(\sin\theta_1=1.22\dfrac\lambda D=\dfrac{1.22(633\times10^{-9})}{0.120\times10^{-3}}=6.44\times10^{-3}\), so its radius is \(L\tan\theta_1\approx(2.50)(6.44\times10^{-3})=16.1\,\text{mm}\), 22% farther out than the slit's first zero.</p>`,
+String.raw`<p><b>(d) Rayleigh's criterion.</b> The smallest resolvable angle is \(\theta_R=1.22\dfrac\lambda D=\dfrac{1.22(550\times10^{-9})}{3.00\times10^{-3}}=2.24\times10^{-4}\,\text{rad}\). The LEDs subtend \(s/L\), so the largest distance is
+\[L_{\max}=\frac{s}{\theta_R}=\frac{2.00\times10^{-3}}{2.237\times10^{-4}}=8.94\,\text{m}\]</p>`],
+ans:String.raw`(a) \(26.4\,\text{mm}\); (b) \(0.608\); (c) \(16.1\,\text{mm}\); (d) \(8.94\,\text{m}\)`,
+hint:String.raw`Keep \(\beta/2\) in radians. A circular hole has the extra factor 1.22.`},
+
+{ref:"Mock final C · Q8",title:"Two colours through one double slit",size:"Exam question",pts:"8 points",mock:true,
+q:String.raw`<p>Light containing two wavelengths, \(\lambda_1=480\,\text{nm}\) and \(\lambda_2=600\,\text{nm}\), falls on a double slit with \(d=0.150\,\text{mm}\). The screen is \(1.50\,\text{m}\) away. Use small angles.</p>
+<ol class="parts"><li>(a, 2 points) Find the bright-fringe spacing for each colour.</li><li>(b, 3 points) Apart from the centre, where is the nearest point on the screen at which bright fringes of both colours coincide? Which orders are they?</li><li>(c, 2 points) Is there any point on the screen where both colours have a dark fringe?</li><li>(d, 1 point) The whole apparatus is put under water (\(n=1.33\)). Find the new fringe spacing for the \(600\,\text{nm}\) light.</li></ol>`,
+steps:[String.raw`<p><b>(a) Spacing.</b> \(\Delta y=\dfrac{\lambda L}{d}\): for \(480\,\text{nm}\), \(\dfrac{(480\times10^{-9})(1.50)}{0.150\times10^{-3}}=4.80\,\text{mm}\); for \(600\,\text{nm}\), \(6.00\,\text{mm}\).</p>`,
+String.raw`<p><b>(b) Same path difference for both.</b> Bright fringes coincide where \(m_1\lambda_1=m_2\lambda_2\): \(480m_1=600m_2\), or \(4m_1=5m_2\). The smallest nonzero solution is \(m_1=5\), \(m_2=4\), with path difference \(2400\,\text{nm}\). On the screen, \(y=5(4.80)=4(6.00)=24.0\,\text{mm}\) from the centre (on both sides).</p>`,
+String.raw`<p><b>(c) Both dark needs odd multiples of half-wavelengths.</b> We would need \((m_1+\tfrac12)480=(m_2+\tfrac12)600\), that is \(4(2m_1+1)=5(2m_2+1)\). The left side is even and the right side is odd, so there is no solution: nowhere on the screen are both colours dark at once.</p>`,
+String.raw`<p><b>(d) Shorter wavelength in water.</b> \(\lambda=600/1.33=451\,\text{nm}\), so \(\Delta y=\dfrac{6.00\,\text{mm}}{1.33}=4.51\,\text{mm}\).</p>`],
+ans:String.raw`(a) \(4.80\,\text{mm}\) and \(6.00\,\text{mm}\); (b) \(24.0\,\text{mm}\) from the centre, 5th order of \(480\,\text{nm}\) and 4th order of \(600\,\text{nm}\); (c) no: \(4(2m_1+1)=5(2m_2+1)\) has no integer solution; (d) \(4.51\,\text{mm}\)`,
+hint:String.raw`Compare path differences, not screen positions. For (c), look at whether each side of your equation is even or odd.`},
+
+{ref:"Mock final C · Q9",title:"A probe fired from a fast ship",size:"Exam question",pts:"12 points",mock:true,
+q:String.raw`<p>A spaceship moves away from Earth at \(0.800c\). It fires a probe straight ahead (also away from Earth) at \(0.600c\) relative to the ship. The probe's proper length is \(12.0\,\text{m}\) and its mass is \(200\,\text{kg}\).</p>
+<ol class="parts"><li>(a, 3 points) Find the probe's velocity relative to Earth.</li><li>(b, 3 points) Find the probe's length as measured in Earth's frame.</li><li>(c, 3 points) Find the probe's kinetic energy in Earth's frame and in the ship's frame. Why are they different?</li><li>(d, 3 points) The probe transmits radio waves at \(3.00\,\text{GHz}\) in its own frame, back toward the ship and Earth. What frequency does the ship receive? What does Earth receive?</li></ol>`,
+steps:[String.raw`<p><b>(a) Relativistic velocity addition.</b>
+\[v=\frac{u+v'}{1+uv'/c^2}=\frac{0.800+0.600}{1+0.480}\,c=0.946c=2.84\times10^8\,\text{m/s}\]
+away from Earth. Not \(1.40c\): nothing overtakes light.</p>`,
+String.raw`<p><b>(b) Length contraction.</b> \(v/c=1.40/1.48=35/37\), so \(\gamma=\dfrac{1}{\sqrt{1-(35/37)^2}}=\dfrac{37}{12}=3.08\). The length along the motion is \(L=\dfrac{12.0\,\text{m}}{3.083}=3.89\,\text{m}\).</p>`,
+String.raw`<p><b>(c) Kinetic energy depends on the frame.</b> Rest energy \(mc^2=(200)(3.00\times10^8)^2=1.80\times10^{19}\,\text{J}\). Earth frame: \(K=(\gamma-1)mc^2=(2.083)(1.80\times10^{19})=3.75\times10^{19}\,\text{J}\). Ship frame: \(\gamma'=\dfrac1{\sqrt{1-0.600^2}}=1.25\), so \(K'=(0.25)(1.80\times10^{19})=4.50\times10^{18}\,\text{J}\). Speed is relative, so kinetic energy is too, just as in classical mechanics. Only the rest energy is the same in every frame.</p>`,
+String.raw`<p><b>(d) Doppler for a receding source.</b> \(f=f_0\sqrt{\dfrac{1-\beta}{1+\beta}}\). The probe moves away from the ship at \(0.600c\): \(f=3.00\sqrt{\dfrac{0.400}{1.600}}=1.50\,\text{GHz}\). It moves away from Earth at \(\tfrac{35}{37}c\): \(f=3.00\sqrt{\dfrac{2/37}{72/37}}=\dfrac{3.00}{6}=0.500\,\text{GHz}\). Check: the factors multiply. The ship's own recession at \(0.800c\) has factor \(\sqrt{0.2/1.8}=\tfrac13\), and \(\tfrac12\times\tfrac13=\tfrac16\).</p>`],
+ans:String.raw`(a) \(0.946c=2.84\times10^8\,\text{m/s}\), away from Earth; (b) \(3.89\,\text{m}\); (c) \(3.75\times10^{19}\,\text{J}\) (Earth), \(4.50\times10^{18}\,\text{J}\) (ship): kinetic energy depends on the frame; (d) ship \(1.50\,\text{GHz}\), Earth \(0.500\,\text{GHz}\)`,
+hint:String.raw`Get the probe's speed relative to Earth first; (b), (c) and the Earth part of (d) all use it.`},
+
+{ref:"Mock final C · Q10",title:"A qubit on the Bloch sphere",size:"Exam question",pts:"8 points",mock:true,
+q:String.raw`<p>A qubit is prepared at the point on the Bloch sphere with \(\theta=60.0^\circ\) and \(\phi=90.0^\circ\). Use \(|\psi\rangle=\cos\tfrac\theta2|0\rangle+e^{i\phi}\sin\tfrac\theta2|1\rangle\), the Hadamard gate \(H=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\) and the phase gate \(S^\dagger=\begin{pmatrix}1&0\\0&-i\end{pmatrix}\).</p>
+<ol class="parts"><li>(a, 2 points) Write \(|\psi\rangle\) with numbers. Give \(P(0)\), \(P(1)\) and the Bloch vector.</li><li>(b, 2 points) Apply \(H\), then measure. Find the probabilities.</li><li>(c, 2 points) Instead apply \(S^\dagger\), then \(H\), then measure. Find the probabilities. Why do they differ from (b)?</li><li>(d, 2 points) Instead, \(|\psi\rangle\) is used as the control of a CNOT whose target starts in \(|0\rangle\) (write states as \(|q_0q_1\rangle\), with \(q_0\) the control). Write the two-qubit state, give the probabilities of the four outcomes, and say whether it is entangled.</li></ol>`,
+steps:[String.raw`<p><b>(a) Plug in the angles.</b> \(\cos30^\circ=\tfrac{\sqrt3}2\), \(\sin30^\circ=\tfrac12\), \(e^{i90^\circ}=i\):
+\[|\psi\rangle=\frac{\sqrt3}2|0\rangle+\frac i2|1\rangle\]
+\(P(0)=\tfrac34=0.750\), \(P(1)=0.250\). Bloch vector \((\sin\theta\cos\phi,\ \sin\theta\sin\phi,\ \cos\theta)=(0,\ 0.866,\ 0.500)\).</p>`,
+String.raw`<p><b>(b) Hadamard.</b>
+\[H|\psi\rangle=\frac{1}{\sqrt2}\left[\left(\tfrac{\sqrt3}2+\tfrac i2\right)|0\rangle+\left(\tfrac{\sqrt3}2-\tfrac i2\right)|1\rangle\right]\]
+Each bracket has \(|\cdot|^2=\tfrac34+\tfrac14=1\), so \(P(0)=P(1)=\tfrac12\). On the sphere, \(H\) swaps the \(x\) and \(z\) axes and flips \(y\); the new \(z\) is the old \(x=0\), a point on the equator.</p>`,
+String.raw`<p><b>(c) Undo the phase first.</b> \(S^\dagger\) multiplies the \(|1\rangle\) amplitude by \(-i\): \(\tfrac i2(-i)=\tfrac12\), so \(S^\dagger|\psi\rangle=\tfrac{\sqrt3}2|0\rangle+\tfrac12|1\rangle\), now on the \(x\)-\(z\) great circle with \(x=0.866\). Then \(H\) gives amplitudes \(\dfrac{\sqrt3/2+1/2}{\sqrt2}=0.966\) and \(\dfrac{\sqrt3/2-1/2}{\sqrt2}=0.259\): \(P(0)=\dfrac{2+\sqrt3}4=0.933\), \(P(1)=0.0670\). The relative phase \(i\) doesn't show in a direct measurement, but it changes how the two amplitudes interfere after \(H\).</p>`,
+String.raw`<p><b>(d) CNOT copies the basis label, not the state.</b> It flips \(q_1\) only in the \(|1\rangle\) part of \(q_0\):
+\[\text{CNOT}\,|\psi\rangle|0\rangle=\frac{\sqrt3}2|00\rangle+\frac i2|11\rangle\]
+\(P(00)=0.750\), \(P(11)=0.250\), \(P(01)=P(10)=0\). Product test with amplitudes \(a,b,c,d\) for \(|00\rangle,|01\rangle,|10\rangle,|11\rangle\): \(ad-bc=\tfrac{\sqrt3}2\cdot\tfrac i2-0=\tfrac{\sqrt3}4i\neq0\), so it is entangled: measuring either qubit fixes the other.</p>`],
+ans:String.raw`(a) \(|\psi\rangle=\tfrac{\sqrt3}2|0\rangle+\tfrac i2|1\rangle\); \(0.750\), \(0.250\); Bloch vector \((0,\,0.866,\,0.500)\); (b) \(\tfrac12\) each; (c) \(0.933\) and \(0.0670\): removing the phase changes the interference; (d) \(\tfrac{\sqrt3}2|00\rangle+\tfrac i2|11\rangle\); \(0.750,\,0,\,0,\,0.250\); entangled (\(ad-bc\neq0\))`,
+hint:String.raw`Work with the two amplitudes as complex numbers; probabilities are \(|\cdot|^2\). For (d), apply the CNOT to each basis part separately.`}
 ]}
 }});
 })();

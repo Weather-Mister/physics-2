@@ -198,6 +198,9 @@ body:String.raw`
 <p>For an infinitely long line or cylinder, \(\vec E\) points radially away from the axis. Use a coaxial cylinder of radius \(r\) and length \(l\): the end caps get no flux, the side gets \(E\cdot2\pi rl\).</p>
 <p>\[E\cdot2\pi rl=\frac{\lambda_{\text{encl}}\,l}{\epsilon_0}\ \Rightarrow\ E=\frac{\lambda_{\text{encl}}}{2\pi\epsilon_0r}\]</p>
 <p>Outside a long line or cylinder with charge \(\lambda\) per length, that's the infinite-line field of 21.5, now in two lines. Inside a uniform solid cylinder, \(\lambda_{\text{encl}}=\rho\pi r^2\), giving \(E=\rho r/2\epsilon_0\). For a coaxial cable, only the charge per length inside your radius counts: between the conductors you see only the inner one.</p>
+<h3>Try it: E(r) from Gauss's law</h3>
+<p>Pick a distribution and slide the Gaussian surface in and out, watching \(Q_{\text{encl}}\). Inside the solid ball \(E\) grows like \(r\), inside the conductor it is zero, and outside every sphere the curve lands on the point-charge \(1/r^2\) line.</p>
+<div class="w" data-w="gauss" data-o='{"kind":"solid","r":0.6}'></div>
 <h3>Planes</h3>
 <p>For a large uniform sheet, \(\vec E\) is perpendicular to it and the same at equal distances on both sides. A pillbox of face area \(A\) straddling the sheet gets \(EA\) through each face and nothing through its side:</p>
 <p>\[2EA=\frac{\sigma A}{\epsilon_0}\ \Rightarrow\ E=\frac{\sigma}{2\epsilon_0}\]</p>

@@ -231,6 +231,9 @@ body:String.raw`
 <tr><td>Coating on glass (1, 1.38, 1.52)</td><td>2 (both)</td><td>\(2nt=m\lambda\)</td></tr>
 <tr><td>Air gap between glass plates</td><td>1 (bottom only)</td><td>\(2t=(m+\frac12)\lambda\)</td></tr></table></div>
 <div class="note"><span class="lab">Thin-film procedure</span><ol><li>Write the three indices top to bottom and count half-cycle shifts.</li><li>Pick the right pair of conditions from the box.</li><li>Use the film's index in \(2nt\), and the vacuum wavelength \(\lambda\).</li><li>For "which colours", solve for \(\lambda\) with \(m=0,1,2,\dots\) and keep the ones between \(400\) and \(700\,\text{nm}\).</li></ol></div>
+<h3>Try it: count the shifts</h3>
+<p>A soap film in air (\(n=1.33\), air below) has one shift. Put glass below it instead and there are two, so the bright and dark conditions swap. Back with the soap film in air, push \(t\) toward zero (the film goes black), then past \(1000\,\text{nm}\) (the colours wash out).</p>
+<div class="w" data-w="thinfilm" data-o='{"t":300,"n":1.33,"below":"air"}'></div>
 <h3>Anti-reflection coatings and very thin films</h3>
 <p>A coating with index between air and glass has a shift at both surfaces. To cancel the reflection you want \(2nt=\frac12\lambda\), the <b>quarter-wave coating</b> \(t=\lambda/(4n)\). It is designed for the middle of the visible range (about \(550\,\text{nm}\)), so a little red and blue still reflect: that's the purple tint. The energy that isn't reflected is transmitted, so the lens lets more light through.</p>
 <p>A soap film much thinner than \(\lambda\) has \(2nt\approx0\), and with one shift that means destructive: the top of a draining soap film turns black just before it pops.</p>

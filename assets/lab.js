@@ -8,7 +8,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 /* chapters that have content files; others show as coming soon */
 const READY = new Set([21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,90]);
 const UNITCOL = { mid: '#2f6b9a', fin: '#6f4cb5', ex: '#b8405a' };
-const VER = '1798340000';
+const VER = '1798350000';
 const chName = c => c.label || c.warm || ('Chapter ' + c.n);
 const secName = id => CH[SEC[id].ch].label ? SEC[id].title : id + ' ' + SEC[id].title;
 
@@ -20,6 +20,7 @@ CATALOG.units.forEach(u => u.chapters.forEach(c => {
 }));
 
 /* ---------- content store ---------- */
+const SOLURL = 'https://claude.ai/artifact/PBEwsjK5UbCrUABuyTpiDa';
 const DATA = {}, waiting = {}, requested = {};
 window.EM = { chapter(n, obj){ DATA[n] = obj; (waiting[n] || []).forEach(f => f()); delete waiting[n]; } };
 function loadChapter(n){
@@ -90,7 +91,7 @@ function sectionParts(id){
   /* Problems: own practice questions, with the past exam questions mixed in where they belong */
   if ((x.problems || []).length){
     const ps = x.problems.map(p => ({ type: 'board', kind: p.mock ? 'Mock exam question' : isExam(p) ? 'Past exam question' : 'Practice problem', item: p }));
-    if (x.more) ps.push({ type: 'teach', title: 'Book practice', html: /^\s*</.test(x.more) ? x.more : `<p>${x.more}</p>` });
+    if (x.more) ps.push({ type: 'teach', title: 'Book practice', html: (/^\s*</.test(x.more) ? x.more : `<p>${x.more}</p>`) + (SEC[id].ch >= 21 && SEC[id].ch <= 37 ? `<p class="solLink"><a href="${SOLURL}#ch${SEC[id].ch}" target="_blank" rel="noopener">Worked solutions to some of these, chapter ${SEC[id].ch}</a> (private page, opens only when you're signed in to Claude)</p>` : '') });
     parts.push({ title: x.ptitle || 'Problems', short: x.ptitle, kind: 'pr', screens: ps });
   }
   /* Check */
@@ -380,11 +381,24 @@ window.toggleHeroTools = function(force){
   const open = typeof force === 'boolean' ? force : !panel.classList.contains('open');
   panel.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open));
 };
-window.openFormulas = function(){
-  const c = CH[S.ch], d = DATA[S.ch]; if (!d) return;
-  $('#formulaTitle').textContent = `${c.label ? c.title : chName(c)} formula sheet`;
-  $('#formulaBody').innerHTML = c.sections.map(([id, t]) => { const f = (d.sections[id] || {}).formulas || []; return f.length ? `<h3>${id} ${esc(t)}</h3>${formulasHTML(f)}` : ''; }).join('');
-  $('#formulaModal').classList.add('open'); typeset($('#formulaBody'));
+window.openFormulas = function(mode){
+  if (mode !== 'mid' && mode !== 'fin') mode = 'ch';
+  const one = n => { const c = CH[n], d = DATA[n]; if (!d) return ''; return c.sections.map(([id, t]) => { const f = (d.sections[id] || {}).formulas || []; return f.length ? `<h3>${id} ${esc(t)}</h3>${formulasHTML(f)}` : ''; }).join(''); };
+  ['fsThis','fsMid','fsFin'].forEach((b, i) => { const e = $('#' + b); if (e) e.setAttribute('aria-pressed', String(['ch','mid','fin'][i] === mode)); });
+  const body = $('#formulaBody');
+  $('#formulaModal').classList.add('open');
+  if (mode === 'ch'){
+    const c = CH[S.ch]; if (!DATA[S.ch]) return;
+    $('#formulaTitle').textContent = `${c.label ? c.title : chName(c)} formula sheet`;
+    body.innerHTML = one(S.ch) || '<p>This page has no formulas of its own. Pick the midterm or final sheet above.</p>'; typeset(body); return;
+  }
+  const u = CATALOG.units.find(x => x.id === mode), list = u.chapters.map(x => x.n).filter(n => READY.has(n));
+  $('#formulaTitle').textContent = mode === 'mid' ? 'Midterm formula sheet' : 'Final formula sheet';
+  body.innerHTML = '<p>Loading…</p>';
+  Promise.all(list.map(n => loadChapter(n).catch(() => null))).then(() => {
+    body.innerHTML = list.map(n => { const h = one(n); return h ? `<h2 class="fsCh">${esc(CH[n].warm || CH[n].label ? CH[n].title : chName(CH[n]))}</h2>${h}` : ''; }).join('');
+    typeset(body);
+  });
 };
 window.goExams = () => { goChapter(90); document.body.classList.remove('mobileNavOpen'); const mb = document.querySelector('.mobileNavBtn'); if (mb) mb.setAttribute('aria-expanded', 'false'); };
 window.closeFormulas = () => $('#formulaModal').classList.remove('open');

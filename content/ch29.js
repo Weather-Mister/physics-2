@@ -202,6 +202,9 @@ body:String.raw`
 <li>Newton's second law with whatever else acts (an applied force, gravity).</li>
 <li>Energy check: mechanical power \(Fv\) equals electrical power \(I^2R\).</li></ol></div>
 <p>Because the drag grows with speed, a bar pulled by a constant force \(F\) speeds up until \(\frac{B^2L^2v}{R}=F\), and then moves at a <b>terminal velocity</b> \(v_t=\frac{FR}{B^2L^2}\). Newton's law here, \(m\frac{dv}{dt}=F-\frac{B^2L^2}{R}v\), has the same form as the R-C charging equation of 26.4, so \(v\) approaches \(v_t\) exponentially with time constant \(\tau=\frac{mR}{B^2L^2}\).</p>
+<h3>Try it: the sliding bar</h3>
+<p>Follow the chain on the widget: the slope of the flux graph is \(\mathcal E=vBL\), the current runs counterclockwise while the inward flux grows, and the drag \(ILB\) always opposes \(\vec v\). Reverse \(v\) and every direction flips, but \(Fv=I^2R\) still holds.</p>
+<div class="w" data-w="induction" data-o='{"B":0.5,"L":0.5,"v":2,"R":2}'></div>
 <h3>A rod rotating about one end</h3>
 <p>Different parts of a rotating rod move at different speeds, \(v=\omega r\), so add up the emf piece by piece: \(d\mathcal E=vB\,dr=\omega rB\,dr\).</p>
 <div class="thm"><span class="lab">Rotating rod (field along the axis)</span><p>\[ \mathcal E=\int_0^L\omega Br\,dr=\tfrac12B\omega L^2 \]</p></div>
