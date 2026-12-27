@@ -153,7 +153,7 @@ E("Example 2","Charge at the centre of a cube",String.raw`<p>A \(6.00\,\text{nC}
 String.raw`<p><b>Symmetry.</b> The six faces are identical as seen from the centre, so each gets one sixth: \(\dfrac{q}{6\epsilon_0}=113\,\text{N}\cdot\text{m}^2/\text{C}\).</p>`,
 String.raw`<p><b>Size of the cube.</b> Irrelevant: the total is fixed, and the symmetry still splits it six ways. You could not have found this by integrating \(E\) easily.</p>`],String.raw`\(113\,\text{N}\cdot\text{m}^2/\text{C}\), for any size of cube`),
 E("Example 3","Reading charge off a field",String.raw`<p>Inside a charged ball of radius \(R=0.100\,\text{m}\), the field is radial with magnitude \(E=cr\), \(c=2.00\times10^4\,\text{N/(C}\cdot\text{m)}\). Find the charge inside radius \(r\), the charge density, and the total charge.</p>`,
-[String.raw`<p><b>Gauss on a sphere of radius \(r<R\).</b> \(E\) is radial and constant on it: \(cr\cdot4\pi r^2=Q(r)/\epsilon_0\Rightarrow Q(r)=4\pi\epsilon_0cr^3\).</p>`,
+[String.raw`<p><b>Gauss on a sphere of radius \(r\lt R\).</b> \(E\) is radial and constant on it: \(cr\cdot4\pi r^2=Q(r)/\epsilon_0\Rightarrow Q(r)=4\pi\epsilon_0cr^3\).</p>`,
 String.raw`<p><b>Density.</b> \(Q(r)\propto r^3\propto\) volume, so the density is uniform: \(\rho=\dfrac{Q(r)}{\frac43\pi r^3}=3\epsilon_0c=3(8.85\times10^{-12})(2.00\times10^4)=5.31\times10^{-7}\,\text{C/m}^3\).</p>`,
 String.raw`<p><b>Total.</b> \(Q=4\pi\epsilon_0cR^3=4\pi(8.85\times10^{-12})(2.00\times10^4)(0.100)^3=2.22\times10^{-9}\,\text{C}\).</p>`],String.raw`\(Q(r)=4\pi\epsilon_0cr^3\); \(\rho=5.31\times10^{-7}\,\text{C/m}^3\); \(Q=2.22\,\text{nC}\)`)],
 problems:[

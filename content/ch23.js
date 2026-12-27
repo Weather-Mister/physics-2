@@ -47,7 +47,7 @@ body:String.raw`
 <div class="note"><span class="lab">How to solve an energy problem</span><ol><li>Pick the initial and final positions. Write \(U\) at each, keeping the signs of all charges.</li><li>Write \(K\) at each. "From rest" means \(K=0\); "very far away" usually means \(U=0\).</li><li>If both bodies are free to move, also conserve momentum.</li><li>Solve \(K_a+U_a=K_b+U_b\).</li></ol></div>
 <h3>A uniform field</h3>
 <p>Between two large parallel plates the field is uniform, so the force \(\vec F=q_0\vec E\) is constant, exactly like gravity near the ground. The work along a displacement \(\vec d\) is just \(W=q_0\vec E\cdot\vec d\).</p>
-<figure class="figure"><svg viewBox="0 0 360 170" role="img" aria-label="Positive plate on top, negative plate at the bottom, field arrows pointing down, a positive test charge at height y above the negative plate">
+<figure class="figure"><svg viewBox="0 0 378 170" role="img" aria-label="Positive plate on top, negative plate at the bottom, field arrows pointing down, a positive test charge at height y above the negative plate">
 <line class="s" x1="60" y1="25" x2="260" y2="25" style="stroke-width:4"/><line class="s" x1="60" y1="145" x2="260" y2="145" style="stroke-width:4"/>
 <text x="270" y="30">+ plate</text><text x="270" y="150">− plate (y = 0)</text>
 <line class="a" x1="90" y1="32" x2="90" y2="132"/><path class="af" d="M90,138 l-4,-9 h8 z"/>
@@ -59,7 +59,7 @@ body:String.raw`
 <p>\[U=q_0Ey\]</p>
 <p>with \(y\) measured against the field (from the negative plate toward the positive plate) and \(U=0\) at \(y=0\).</p></div>
 <p>For \(q_0\gt0\), \(U\) rises as the charge moves toward the positive plate and falls as it moves along \(\vec E\). For \(q_0\lt0\) every sign flips: a negative charge has its <i>lowest</i> energy next to the positive plate, so it is "downhill" for it to move against the field. In 23.2 you divide \(U\) by \(q_0\) to get the potential, which belongs to the field alone.</p>`,
-formulas:[["Work and potential energy","\\(W_{a\\to b}=U_a-U_b\\)"],["Two point charges","\\(U=\\dfrac{kqq_0}{r}\\)"],["System of charges","\\(U=k\\sum_{i<j}\\dfrac{q_iq_j}{r_{ij}}\\)"],["Uniform field","\\(U=q_0Ey\\)"],["Energy conservation","\\(K_a+U_a=K_b+U_b\\)"]],
+formulas:[["Work and potential energy","\\(W_{a\\to b}=U_a-U_b\\)"],["Two point charges","\\(U=\\dfrac{kqq_0}{r}\\)"],["System of charges","\\(U=k\\sum_{i\\lt j}\\dfrac{q_iq_j}{r_{ij}}\\)"],["Uniform field","\\(U=q_0Ey\\)"],["Energy conservation","\\(K_a+U_a=K_b+U_b\\)"]],
 examples:[
 E("Example 1","Energy of a pair",String.raw`<p>A \(+3.0\,\mu\text{C}\) charge and a \(-2.0\,\mu\text{C}\) charge are \(0.40\,\text{m}\) apart. Find their potential energy. How much work must you do to pull them infinitely far apart?</p>`,
 [String.raw`<p><b>Use the point-charge formula with signs.</b> \(U=\dfrac{kq_1q_2}{r}=\dfrac{(8.99\times10^9)(3.0\times10^{-6})(-2.0\times10^{-6})}{0.40}\).</p>`,

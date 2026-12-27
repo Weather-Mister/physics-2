@@ -28,7 +28,7 @@ body:String.raw`
 <h3>The Biot-Savart law</h3>
 <p>A small length \(d\vec l\) of wire carrying current \(I\) contains moving charge \(dQ\) with \(dQ\,\vec v=I\,d\vec l\) (\(n\) carriers per volume, \(dQ=nqA\,dl\), \(I=nqv_dA\)). Put that into the point-charge formula:</p>
 <div class="def"><span class="lab">Biot-Savart law</span><p>\[d\vec B=\frac{\mu_0}{4\pi}\,\frac{I\,d\vec l\times\hat r}{r^2}\]</p><p>\[\vec B=\frac{\mu_0}{4\pi}\int\frac{I\,d\vec l\times\hat r}{r^2}\]</p><p>\(d\vec l\) points along the current; \(\hat r\) points from the element to the field point.</p></div>
-<figure class="figure"><svg viewBox="0 0 360 170" role="img" aria-label="A current element pointing up, a vector r to a point P on the right, and the field at P into the page">
+<figure class="figure"><svg viewBox="0 0 372 170" role="img" aria-label="A current element pointing up, a vector r to a point P on the right, and the field at P into the page">
 <line class="s" x1="100" y1="160" x2="100" y2="10"/><line class="a" x1="100" y1="110" x2="100" y2="70"/><path class="af" d="M100 62 l-5 10 h10 z"/><text x="80" y="92">dl</text><text x="108" y="22">I</text>
 <line class="s" x1="100" y1="90" x2="245" y2="60"/><path class="af" d="M253 58 l-10 -3 l2 9 z"/><text x="170" y="64">r</text>
 <path class="s" d="M260 50 l12 12 M272 50 l-12 12"/><circle class="s" cx="266" cy="56" r="8"/><text x="280" y="60">dB into page</text>

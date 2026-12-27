@@ -92,7 +92,7 @@ body:String.raw`
 <figure class="figure"><svg viewBox="0 0 360 150" role="img" aria-label="Phasor chain bent into a semicircular arc; the resultant is the diameter">
 <path class="s" d="M80 120 A100 100 0 0 1 280 120"/>
 <line class="a" x1="80" y1="120" x2="280" y2="120"/><path class="af" d="M280 120 l-9 -4 v8 z"/>
-<text x="150" y="40">arc length E₀</text><text x="160" y="138">chord Eₚ</text><text x="40" y="124">start</text>
+<text x="180" y="14" text-anchor="middle">arc length E₀</text><text x="160" y="138">chord Eₚ</text><text x="40" y="124">start</text>
 </svg><figcaption>At \(\beta=\pi\) (path difference \(\lambda/2\) across the slit) the phasor chain is a semicircle of length \(E_0\). The resultant is the diameter, \(2E_0/\pi\), so \(I=(2/\pi)^2I_0=0.405I_0\). At \(\beta=2\pi\) the chain closes into a full circle and the resultant is zero: the first dark fringe.</figcaption></figure>
 <div class="thm"><span class="lab">Single-slit intensity</span><p>\[I=I_0\left[\frac{\sin(\beta/2)}{\beta/2}\right]^2,\qquad\beta=\frac{2\pi a\sin\theta}{\lambda}\]</p><p>Zeros where \(\beta/2=m\pi\), that is \(\beta=2m\pi\) with \(m\ne0\), which is \(a\sin\theta=m\lambda\) again.</p></div>
 <h3>The shape of the pattern</h3>

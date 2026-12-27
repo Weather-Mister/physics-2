@@ -74,7 +74,7 @@ more:String.raw`<div class="note"><span class="lab">Young &amp; Freedman 15e, ch
 idea:String.raw`<p>Shine one coherent wave on two narrow slits a distance \(d\) apart and each slit becomes a source. On a far screen the path difference is \(d\sin\theta\), so bright fringes sit where \(d\sin\theta=m\lambda\) and dark ones halfway between. For small angles the fringes are evenly spaced by \(R\lambda/d\), which is how Young first measured the wavelength of light.</p>`,
 body:String.raw`
 <p>Young's experiment makes two coherent sources out of one: a single wavefront hits a barrier with two narrow slits, and each slit sends out its own wave (Huygens's principle, 33.6). Because both come from the same wavefront, they start in phase.</p>
-<figure class="figure"><svg viewBox="0 0 360 200" role="img" aria-label="Double slit geometry: two slits a distance d apart, rays to a point P on a distant screen at angle theta, with the path difference d sin theta">
+<figure class="figure"><svg viewBox="0 0 372 200" role="img" aria-label="Double slit geometry: two slits a distance d apart, rays to a point P on a distant screen at angle theta, with the path difference d sin theta">
 <line class="s" x1="60" y1="10" x2="60" y2="76"/><line class="s" x1="60" y1="84" x2="60" y2="116"/><line class="s" x1="60" y1="124" x2="60" y2="190"/>
 <line class="s" x1="320" y1="15" x2="320" y2="185"/>
 <line class="a" x1="60" y1="80" x2="320" y2="40"/><line class="a" x1="60" y1="120" x2="320" y2="40"/>

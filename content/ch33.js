@@ -399,7 +399,7 @@ body:String.raw`
 <div class="def"><span class="lab">Huygens's principle</span><p>Every point on a wavefront acts as a source of secondary spherical wavelets that spread out at the wave speed of the medium. A time \(t\) later, the new wavefront is the surface tangent to all of those wavelets (their envelope).</p></div>
 <p>In a uniform medium this just moves a plane wavefront forward by \(vt\), and turns a sphere into a bigger sphere. The power of the idea shows up at boundaries, where the wavelets on the two sides spread at different speeds.</p>
 <h3>Deriving Snell's law</h3>
-<figure class="figure"><svg viewBox="0 0 360 230" role="img" aria-label="Huygens construction for refraction: a wavelet from A in the slower medium and the point A prime define the refracted wavefront">
+<figure class="figure"><svg viewBox="0 0 382 230" role="img" aria-label="Huygens construction for refraction: a wavelet from A in the slower medium and the point A prime define the refracted wavefront">
 <rect class="z" x="20" y="140" width="320" height="85"/>
 <line class="s" x1="20" y1="140" x2="340" y2="140"/>
 <line class="a" x1="51.6" y1="82.7" x2="100" y2="140"/><path class="af" d="M80.7 117.1 L72.8 113.2 L78.2 108.7Z"/>

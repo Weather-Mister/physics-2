@@ -685,9 +685,9 @@ ans:String.raw`(a) \(3.98\times10^{-5}\,\text{W/m}^2\); (b) \(0.173\,\text{V/m}\
 {ref:"Mock final B · Q8",title:"Oil on water, and a coated lens",size:"Exam question",pts:"10 points",mock:true,
 q:String.raw`<p>A film of oil (\(n=1.45\)) of thickness \(380\,\text{nm}\) floats on water (\(n=1.33\)). White light shines straight down on it, and you look at the reflected light. Take visible light as \(400\) to \(700\,\text{nm}\).</p>
 <figure class="figure"><svg viewBox="0 0 300 170" role="img" aria-label="Air above, an oil layer, and water below; light reflects from both surfaces of the oil">
-<text x="20" y="30">air, n = 1.00</text><rect class="z" x="20" y="60" width="260" height="40"/><line class="s" x1="20" y1="60" x2="280" y2="60"/><line class="s" x1="20" y1="100" x2="280" y2="100"/><text x="196" y="86">oil, n = 1.45</text><text x="20" y="140">water, n = 1.33</text>
+<text x="176" y="30">air, n = 1.00</text><rect class="z" x="20" y="60" width="260" height="40"/><line class="s" x1="20" y1="60" x2="280" y2="60"/><line class="s" x1="20" y1="100" x2="280" y2="100"/><text x="196" y="86">oil, n = 1.45</text><text x="20" y="140">water, n = 1.33</text>
 <line class="a" x1="90" y1="15" x2="110" y2="60"/><line class="a" x1="110" y1="60" x2="130" y2="15"/><line class="a" x1="110" y1="60" x2="128" y2="100"/><line class="a" x1="128" y1="100" x2="146" y2="60"/><line class="a" x1="146" y1="60" x2="166" y2="15"/>
-<text x="50" y="86">t = 380 nm</text></svg><figcaption>Rays are drawn slanted for clarity; the light actually arrives straight down.</figcaption></figure>
+<text x="26" y="86">t = 380 nm</text></svg><figcaption>Rays are drawn slanted for clarity; the light actually arrives straight down.</figcaption></figure>
 <ol class="parts"><li>(a, 4 points) Which visible wavelengths are strongly reflected?</li><li>(b, 3 points) Which visible wavelength is reflected most weakly? What colour does the film look?</li><li>(c, 3 points) Separately: find the thinnest coating of MgF\(_2\) (\(n=1.38\)) on glass (\(n=1.52\)) that cancels reflected light of \(550\,\text{nm}\).</li></ol>`,
 steps:[String.raw`<p><b>(a) Count the phase flips.</b> At the top (air to oil, low to high \(n\)) the reflection flips by half a wavelength. At the bottom (oil to water, high to low \(n\)) there is no flip. One flip, so bright reflection needs \(2nt=\left(m+\tfrac12\right)\lambda\). Here \(2nt=2(1.45)(380)=1102\,\text{nm}\).</p>`,
 String.raw`<p><b>(a) Try orders.</b> \(m=0\): \(2204\,\text{nm}\); \(m=1\): \(735\,\text{nm}\) (just past red); \(m=2\): \(441\,\text{nm}\); \(m=3\): \(315\,\text{nm}\) (ultraviolet). The only strongly reflected visible wavelength is \(441\,\text{nm}\) (violet-blue).</p>`,
@@ -738,7 +738,7 @@ ptitle:"Paper",
 problems:[
 {ref:"Mock midterm C · Q1",title:"Two capacitors share a slab",size:"Exam question",pts:"8 points",mock:true,
 q:String.raw`<p>Two identical air-filled parallel-plate capacitors, each of capacitance \(C\) and plate gap \(d\), are connected in parallel and charged by a battery to voltage \(V_0\). The battery is then disconnected. A slab with dielectric constant \(K=3.00\) is slid into capacitor 2 until it fills the gap completely. Capacitor 1 stays empty. Give each answer in terms of \(C\), \(V_0\) and \(d\), with a one-line reason.</p>
-<figure class="figure"><svg viewBox="0 0 300 170" role="img" aria-label="Two parallel-plate capacitors connected in parallel by a top and a bottom wire; the second one is filled by a slab">
+<figure class="figure"><svg viewBox="0 0 318 170" role="img" aria-label="Two parallel-plate capacitors connected in parallel by a top and a bottom wire; the second one is filled by a slab">
 <line class="s" x1="50" y1="30" x2="250" y2="30"/><line class="s" x1="50" y1="140" x2="250" y2="140"/>
 <line class="s" x1="100" y1="30" x2="100" y2="75"/><line class="s" x1="80" y1="75" x2="120" y2="75"/><line class="s" x1="80" y1="95" x2="120" y2="95"/><line class="s" x1="100" y1="95" x2="100" y2="140"/><text x="128" y="90">1</text>
 <line class="s" x1="200" y1="30" x2="200" y2="75"/><rect class="zl" x="181" y="77" width="38" height="16"/><line class="s" x1="180" y1="75" x2="220" y2="75"/><line class="s" x1="180" y1="95" x2="220" y2="95"/><line class="s" x1="200" y1="95" x2="200" y2="140"/><text x="228" y="90">2 (slab, K)</text>
@@ -834,13 +834,13 @@ hint:String.raw`On the axis, a ring is just a set of charges all at the same dis
 
 {ref:"Mock midterm C · Q6",title:"A capacitive fuel gauge",size:"Exam question",pts:"10 points",mock:true,
 q:String.raw`<p>A fuel gauge is a vertical metal rod of radius \(a=2.00\,\text{mm}\) inside a coaxial metal tube of inner radius \(b=6.00\,\text{mm}\), both of length \(L=0.400\,\text{m}\). Fuel with dielectric constant \(K=2.00\) fills the gap between them up to height \(h\); above it is air. Ignore edge effects.</p>
-<figure class="figure"><svg viewBox="0 0 230 220" role="img" aria-label="A vertical rod inside a tube, with fuel filling the bottom part of the gap up to height h">
+<figure class="figure"><svg viewBox="0 -6 230 226" role="img" aria-label="A vertical rod inside a tube, with fuel filling the bottom part of the gap up to height h">
 <rect class="zl" x="71" y="120" width="78" height="80"/>
 <line class="s" x1="70" y1="20" x2="70" y2="200"/><line class="s" x1="150" y1="20" x2="150" y2="200"/>
 <rect class="s" x="105" y="15" width="10" height="185"/>
-<text x="158" y="70">air</text><text x="158" y="165">fuel, K</text>
+<text x="158" y="70">air</text><text x="156" y="150">fuel,</text><text x="156" y="166">K</text>
 <line class="m" x1="196" y1="120" x2="196" y2="200"/><text x="202" y="164">h</text>
-<text x="88" y="12">rod (a)</text><text x="10" y="70">tube (b)</text></svg><figcaption>Side view: the shaded part of the gap holds fuel.</figcaption></figure>
+<text x="118" y="12" text-anchor="start">rod (a)</text><text x="10" y="70">tube (b)</text></svg><figcaption>Side view: the shaded part of the gap holds fuel.</figcaption></figure>
 <ol class="parts"><li>(a, 2 points) Find the capacitance when the gauge is empty and when it is full.</li><li>(b, 3 points) Show that \(C(h)=\dfrac{2\pi\epsilon_0\,[Kh+(L-h)]}{\ln(b/a)}\), and find \(h\) when the gauge reads \(C=32.0\,\text{pF}\).</li><li>(c, 2 points) At that level, with \(9.00\,\text{V}\) across the gauge, find the charge and the stored energy.</li><li>(d, 3 points) Compare the electric field just outside the rod in the wet part and in the dry part, and the free charge per unit length on the rod in each part.</li></ol>`,
 steps:[String.raw`<p><b>(a) Coaxial capacitor.</b> \(C=\dfrac{2\pi\epsilon_0L}{\ln(b/a)}\) with \(\ln3=1.0986\):
 \[C_{\text{empty}}=\frac{2\pi(8.85\times10^{-12})(0.400)}{1.0986}=2.02\times10^{-11}\,\text{F}=20.2\,\text{pF}\]
