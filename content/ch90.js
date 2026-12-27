@@ -1,14 +1,16 @@
 (function(){
 const Q=(q,o,a,why,w)=>({q,o,a,why,w});
 EM.chapter(90,{
-intro:String.raw`<p>Six timed mock papers, three for the midterm and three for the final, each worth 100 points and meant to take about 120 minutes. They were written for this site in the style of a typical first-year calculus-based E&amp;M and optics exam. Work through the chapters first, then use these for timed runs.</p>`,
+intro:String.raw`<p>Six timed mock papers, three for the midterm and three for the final, each worth 100 points and meant to take about 120 minutes. They were written for this site in the style of a typical first-year calculus-based E&amp;M and optics exam. Work through the chapters first, then use these for timed runs. The last two sections, 90.8 and 90.9, collect the derivation and state-and-explain questions for each exam.</p>`,
 sections:{
 "90.1":{
 idea:String.raw`<p>The two written exams are half of your grade, and they test the same few skills again and again: set up an integral or a Gaussian surface, write Kirchhoff or Faraday correctly, and keep track of directions. The mocks here train exactly that under time pressure.</p>`,
 body:String.raw`<p>General Physics A part 2 has two written exams. The midterm (week 8) covers chapters 21 to 28: electrostatics, capacitors, DC circuits and magnetic fields. The final (week 16) covers chapters 29 to 37 plus the quantum computing intro: induction, inductance, AC circuits, electromagnetic waves, optics, interference and diffraction, relativity, and qubits. Last year the grade was pre-class 10%, post-class 30%, group discussion 10%, midterm 25% and final 25%.</p>
+<h3>What we know about Prof. Yang's course</h3>
+<ul><li>Her section is flipped: you watch short videos and do a warm-up before class, class time goes to concept questions that you answer, discuss with your neighbours and answer again, and after class you do group work.</li><li>In 114-2 the grade was pre-class 10%, post-class 30%, group discussion 10%, midterm 25%, final 25%. Her 115-1 part 1 course added 10% for foundation quizzes, so 115-2 may too. Check her 115-2 course page once it's posted.</li><li>Her own exams aren't public. Exams from other sections of this same course lean on derivations ("derive", "show that") and on "state and explain" questions, so practise 90.8 and 90.9 alongside the mock papers.</li><li>The Check quizzes at the end of each section are the closest thing on this site to her in-class concept questions.</li></ul>
 <h3>What the papers look like</h3>
-<p>No past papers from this professor are public, so the six mocks here are written in the style of typical first-year calculus-based E&amp;M and optics exams, with the conceptual flavour of a flipped course that uses concept questions and peer discussion.</p>
-<ul><li>About 100 points in about 120 minutes.</li><li>One or two short conceptual questions: explain, rank, or give a direction. These look like the concept questions from class, but you have to justify your answer in a sentence.</li><li>Eight or nine multi-part calculations, 8 to 14 points each. The parts build on each other, so a wrong part (a) can cost you later parts unless you show your method.</li><li>Partial credit goes to a correct setup: the right Gaussian surface, the right loop equation, the right integral with limits.</li></ul>
+<p>This page has six timed mocks (90.2 to 90.7) and two derivation sets: 90.8 for the midterm and 90.9 for the final. No past papers from this professor are public, so the six mocks here are written in the style of typical first-year calculus-based E&amp;M and optics exams, with the conceptual flavour of a flipped course that uses concept questions and peer discussion.</p>
+<ul><li>About 100 points in about 120 minutes.</li><li>One or two short conceptual questions: explain, rank, or give a direction. These look like the concept questions from class, but you have to justify your answer in a sentence.</li><li>Eight or nine multi-part calculations, 8 to 14 points each. The parts build on each other, so a wrong part (a) can cost you later parts unless you show your method.</li><li>Partial credit goes to a correct setup: the right Gaussian surface, the right loop equation, the right integral with limits.</li><li>Expect at least one derivation or "state and explain" part, like those in 90.8 and 90.9.</li></ul>
 <h3>A time plan for 120 minutes</h3>
 <div class="tablewrap"><table class="t"><tr><th>Minutes</th><th>What to do</th></tr>
 <tr><td>0 to 5</td><td>Read every question. Mark the ones you can do fast.</td></tr>
@@ -16,7 +18,7 @@ body:String.raw`<p>General Physics A part 2 has two written exams. The midterm (
 <tr><td>20 to 105</td><td>Do the calculations, easiest first. That leaves about 85 minutes for about 85 points, so budget one minute per point: a 12 point question gets about 12 minutes. If you pass the budget, write the setup and move on.</td></tr>
 <tr><td>105 to 120</td><td>Go back to what you skipped, then check units, signs and directions.</td></tr></table></div>
 <h3>How to practise</h3>
-<div class="note"><span class="lab">A routine that works</span><ol><li>Finish the chapters first: Learn, the worked examples, and at least the Applied and Challenge problems.</li><li>About ten days before the exam, sit mock A in one go with the timer. No notes beyond the formula sheet you are allowed.</li><li>Mark it with the step by step solutions. For every lost point, write one line saying why: setup, algebra, sign, or not knowing the idea.</li><li>Redo the questions you lost points on two days later, then sit mock B.</li><li>Mark and redo B the same way, then sit mock C as a last full rehearsal.</li><li>In the last days, redo the conceptual questions out loud, as if explaining to your discussion group.</li></ol></div>
+<div class="note"><span class="lab">A routine that works</span><ol><li>Finish the chapters first: Learn, the worked examples, and at least the Applied and Challenge problems.</li><li>About ten days before the exam, sit mock A in one go with the timer. No notes beyond the formula sheet you are allowed.</li><li>Mark it with the step by step solutions. For every lost point, write one line saying why: setup, algebra, sign, or not knowing the idea.</li><li>Redo the questions you lost points on two days later, then sit mock B.</li><li>Mark and redo B the same way, then sit mock C as a last full rehearsal.</li><li>Between mocks, write two or three derivations from 90.8 (midterm) or 90.9 (final) from a blank page each day, until you can do every one on the checklist without looking.</li><li>In the last days, redo the conceptual questions out loud, as if explaining to your discussion group.</li></ol></div>
 <h3>Where the points are</h3>
 <p>For the midterm, the heavy topics are field calculations (integrating over an arc or rod, Gauss's law with nonuniform charge), capacitors with dielectrics, and circuits (Kirchhoff with two loops, RC with a time constant). Each mock midterm puts about 40 points on fields and potential (chapters 21 to 23; 42 in each of A, B and C), 30 to 40 on capacitors and circuits (24 to 26; 40 in A, 32 in B and in C), and about 20 on magnetism (27 and 28: forces on charges and currents, Biot-Savart, Ampere; 18 in A, 26 in B and in C).</p>
 <p>For the final, induction, inductance and AC (chapters 29 to 31) take about half of each mock (54 points in A, 44 in B and in C), waves and optics (32 to 36) about a third (28 in A, 36 in B and in C), and relativity and quantum computing the rest (18 in A, 20 in B and in C). Chapter 34 (mirrors and lenses) was not on last year's schedule, so it gets only one short part, in final B and in final C; check this year's syllabus. The quantum part is short but worth easy points if you can multiply a gate by a state.</p>
@@ -1091,6 +1093,576 @@ String.raw`<p><b>(d) CNOT copies the basis label, not the state.</b> It flips \(
 \(P(00)=0.750\), \(P(11)=0.250\), \(P(01)=P(10)=0\). Product test with amplitudes \(a,b,c,d\) for \(|00\rangle,|01\rangle,|10\rangle,|11\rangle\): \(ad-bc=\tfrac{\sqrt3}2\cdot\tfrac i2-0=\tfrac{\sqrt3}4i\neq0\), so it is entangled: measuring either qubit fixes the other.</p>`],
 ans:String.raw`(a) \(|\psi\rangle=\tfrac{\sqrt3}2|0\rangle+\tfrac i2|1\rangle\); \(0.750\), \(0.250\); Bloch vector \((0,\,0.866,\,0.500)\); (b) \(\tfrac12\) each; (c) \(0.933\) and \(0.0670\): removing the phase changes the interference; (d) \(\tfrac{\sqrt3}2|00\rangle+\tfrac i2|11\rangle\); \(0.750,\,0,\,0,\,0.250\); entangled (\(ad-bc\neq0\))`,
 hint:String.raw`Work with the two amplitudes as complex numbers; probabilities are \(|\cdot|^2\). For (d), apply the CNOT to each basis part separately.`}
+]},
+"90.8":{
+idea:String.raw`<p>Many exam questions in this course give no numbers: they say "derive", "show that" or "state and explain". This section collects the derivations from chapters 21 to 28 that keep coming back, each written out the way a marker wants to see it, so you can practise them from a blank page.</p>`,
+body:String.raw`<p>Exams from other sections of this same course lean heavily on derivations. A typical question: "Use the Biot-Savart law to find \(B\) a distance \(r\) from a long straight wire, get the same result from Ampère's law, then find the force per unit length between two such wires." The answer is a formula, often followed by a limit check or a short number. Points are given for each stage, not only for the last line.</p>
+<h3>How a derivation is marked</h3>
+<div class="note"><span class="lab">Five things a full-marks answer has</span><ol><li><b>State the law</b> you start from, as an equation, and say what each symbol means.</li><li><b>Draw the figure</b>: coordinates, the element \(dq\) or \(d\vec l\), the distance \(r\), the point where you want the field. Give the symmetry argument in words ("the perpendicular parts cancel in pairs", "by symmetry \(E\) is radial and has the same size everywhere on the sphere").</li><li><b>Set up</b> the integral with its variable and limits, or pick the Gaussian surface or Amperian loop and say why it works.</li><li><b>Carry it out</b> cleanly, keeping vectors, directions and signs.</li><li><b>Check</b> units and at least one limit (far away it should look like a point charge; inside a conductor it should vanish).</li></ol></div>
+<p>If you get stuck in step 4, steps 1 to 3 still earn most of the marks, so always write them down.</p>
+<h3>Checklist: chapters 21 to 24</h3>
+<div class="tablewrap"><table class="t"><tr><th>Ch</th><th>Derivations to know from memory</th><th>Here</th></tr>
+<tr><td>21</td><td>field of a ring on its axis, and of a disk built from rings; field of a finite and an infinite line charge by integration</td><td>D1, D2</td></tr>
+<tr><td>22</td><td>Gauss for a uniform sphere (inside and out), an infinite line and an infinite plane; the field \(\sigma/\epsilon_0\) just outside a conductor; why excess charge sits on a conductor's surface</td><td>D3, D4, D19</td></tr>
+<tr><td>23</td><td>\(V(r)\) for a solid sphere and for concentric shells, by integrating \(E\); the pressure on a charged conductor surface</td><td>D3, D5, D6</td></tr>
+<tr><td>24</td><td>\(U=Q^2/2C\) and \(u=\tfrac12\epsilon_0E^2\); \(C\) for spherical and cylindrical capacitors; series and parallel rules; field and bound charge with a dielectric</td><td>D7, D8, D9, D12</td></tr></table></div>
+<h3>Checklist: chapters 25 to 28</h3>
+<div class="tablewrap"><table class="t"><tr><th>Ch</th><th>Derivations to know from memory</th><th>Here</th></tr>
+<tr><td>25</td><td>\(I=nqv_dA\), \(J=\sigma E\), and from them \(R=\rho L/A\)</td><td>D10</td></tr>
+<tr><td>26</td><td>series and parallel resistors from Kirchhoff's rules; RC charging and discharging; the battery supplies twice the energy the capacitor stores</td><td>D11, D12</td></tr>
+<tr><td>27</td><td>radius and period of a circular orbit (cyclotron); torque \(\vec\tau=\vec\mu\times\vec B\) and energy \(U=-\vec\mu\cdot\vec B\) of a loop</td><td>D13, D14</td></tr>
+<tr><td>28</td><td>Biot-Savart for a straight segment and for a loop on its axis; Ampère for a thick wire, solenoid and toroid; force between parallel wires</td><td>D15 to D18</td></tr></table></div>
+<h3>How to use this section</h3>
+<p>Read the question, then write the whole derivation on paper from a blank page before you open any step. Then open the steps one at a time and compare, including the figure and the sentences of reasoning, not just the algebra. A derivation counts as known when you can do it twice, a few days apart, without looking. Most take 5 to 10 minutes on an exam, so time yourself.</p>
+<p>Do these alongside the mock midterms (90.2, 90.3, 90.6): the mocks train speed with numbers, these train the "show that" questions.</p>`,
+ptitle:"Derivations",
+problems:[
+{ref:"Derivation 1",title:"A ring on its axis, then a disk",size:"Derivation",
+q:String.raw`<p>A thin ring of radius \(a\) carries charge \(Q\gt0\) spread uniformly.</p>
+<figure class="figure"><svg viewBox="0 0 320 170" role="img" aria-label="A ring seen edge-on, its axis, a point P on the axis, and the field contributions from the top and bottom of the ring">
+<ellipse class="s" cx="70" cy="85" rx="18" ry="55"/><line class="m" x1="40" y1="85" x2="310" y2="85"/>
+<line class="m" x1="70" y1="85" x2="70" y2="30"/><text x="54" y="62">a</text>
+<circle class="af" cx="70" cy="30" r="4"/><text x="78" y="26">dq</text><circle class="af" cx="70" cy="140" r="4"/>
+<line class="m" x1="70" y1="30" x2="250" y2="85"/><line class="m" x1="70" y1="140" x2="250" y2="85"/>
+<circle class="af" cx="250" cy="85" r="3"/><text x="244" y="78">P</text><text x="156" y="100">x</text>
+<line class="a" x1="250" y1="85" x2="292" y2="98"/><path class="af" d="M298,100 L289.2,101.5 L291.6,93.9 Z"/>
+<line class="a" x1="250" y1="85" x2="292" y2="72"/><path class="af" d="M298,70 L291.6,76.1 L289.2,68.5 Z"/>
+<text x="296" y="120">dE</text></svg><figcaption>Opposite elements give contributions whose perpendicular parts cancel; the parts along the axis add.</figcaption></figure>
+<ol class="parts"><li>Derive the electric field at a point on the axis a distance \(x\) from the centre.</li><li>Show that it vanishes at the centre and looks like a point charge for \(x\gg a\).</li><li>Find where on the axis the field is largest.</li><li>Use (a) to find the field on the axis of a uniformly charged disk of radius \(R\) and surface density \(\sigma\), and its limit as \(R\to\infty\).</li></ol>`,
+steps:[String.raw`<p><b>State the law and use symmetry.</b> An element \(dq\) is a distance \(r=\sqrt{x^2+a^2}\) from P, so \(dE=k\,dq/(x^2+a^2)\). For every element there is one on the opposite side whose component perpendicular to the axis is equal and opposite, so only the axial components survive: \(dE_x=dE\cos\alpha\) with \(\cos\alpha=x/\sqrt{x^2+a^2}\).</p>`,
+String.raw`<p><b>Integrate.</b> Every element has the same \(r\) and the same \(\alpha\), so they come out of the integral:
+\[E_x=\frac{kx}{(x^2+a^2)^{3/2}}\int dq=\frac{kQx}{(x^2+a^2)^{3/2}}\]
+directed along the axis, away from the ring for \(Q\gt0\).</p>`,
+String.raw`<p><b>(b) Check the limits.</b> At \(x=0\) the factor \(x\) gives \(E=0\): every element's pull is cancelled by the opposite one. For \(x\gg a\), \((x^2+a^2)^{3/2}\approx x^3\), so \(E\approx kQ/x^2\), a point charge \(Q\), as it must be from far away.</p>`,
+String.raw`<p><b>(c) Maximise.</b> \[\frac{dE_x}{dx}=kQ\,\frac{(x^2+a^2)-3x^2}{(x^2+a^2)^{5/2}}=0\ \Rightarrow\ x=\frac{a}{\sqrt2}\]
+There \(E_{\max}=\dfrac{2kQ}{3\sqrt3\,a^2}\approx0.385\,kQ/a^2\).</p>`,
+String.raw`<p><b>(d) Build the disk from rings.</b> A ring of radius \(r\), width \(dr\) has \(dQ=\sigma\,2\pi r\,dr\) and gives \(dE_x=\dfrac{k x\,\sigma 2\pi r\,dr}{(x^2+r^2)^{3/2}}\). Integrate from 0 to \(R\):
+\[E_x=2\pi k\sigma x\left[\frac{-1}{\sqrt{x^2+r^2}}\right]_0^R=\frac{\sigma}{2\epsilon_0}\left(1-\frac{x}{\sqrt{x^2+R^2}}\right)\]
+As \(R\to\infty\) this becomes \(\sigma/2\epsilon_0\), the infinite sheet, which you will meet again with Gauss's law in D4.</p>`],
+ans:String.raw`(a) \(E_x=\dfrac{kQx}{(x^2+a^2)^{3/2}}\) along the axis; (b) \(0\) at the centre, \(kQ/x^2\) far away; (c) \(x=a/\sqrt2\), \(E_{\max}=2kQ/(3\sqrt3\,a^2)\); (d) \(\dfrac{\sigma}{2\epsilon_0}\left(1-\dfrac{x}{\sqrt{x^2+R^2}}\right)\to\dfrac{\sigma}{2\epsilon_0}\)`,
+hint:String.raw`Cancel the perpendicular parts by symmetry before you integrate; then everything except \(dq\) is constant.`},
+
+{ref:"Derivation 2",title:"A line charge by integration",size:"Derivation",
+q:String.raw`<p>A thin rod lies on the \(y\)-axis from \(y=-L\) to \(y=+L\) with uniform charge per length \(\lambda\). Point P is on the \(x\)-axis at distance \(x\).</p><ol class="parts"><li>Set up and evaluate the integral for the field at P.</li><li>Show the result reduces to a point charge for \(x\gg L\).</li><li>Take \(L\to\infty\) to get the field of an infinite line charge.</li></ol>`,
+steps:[String.raw`<p><b>Element and symmetry.</b> The element \(dq=\lambda\,dy\) at height \(y\) is a distance \(r=\sqrt{x^2+y^2}\) from P. The element at \(-y\) gives an equal \(y\)-component in the opposite direction, so \(E_y=0\). The \(x\)-component is \(dE_x=\dfrac{k\lambda\,dy}{x^2+y^2}\cdot\dfrac{x}{\sqrt{x^2+y^2}}\).</p>`,
+String.raw`<p><b>Integrate.</b> With the standard integral \(\int\dfrac{dy}{(x^2+y^2)^{3/2}}=\dfrac{y}{x^2\sqrt{x^2+y^2}}\):
+\[E_x=k\lambda x\int_{-L}^{L}\frac{dy}{(x^2+y^2)^{3/2}}=\frac{2k\lambda L}{x\sqrt{x^2+L^2}}\]
+(Substituting \(y=x\tan\theta\) gives the same integral if you don't remember it.)</p>`,
+String.raw`<p><b>(b) Far away.</b> For \(x\gg L\), \(\sqrt{x^2+L^2}\approx x\), so \(E\approx\dfrac{k(2\lambda L)}{x^2}=\dfrac{kQ}{x^2}\) with \(Q=2\lambda L\), the total charge.</p>`,
+String.raw`<p><b>(c) Infinite line.</b> For \(L\gg x\), \(\sqrt{x^2+L^2}\approx L\), so
+\[E=\frac{2k\lambda}{x}=\frac{\lambda}{2\pi\epsilon_0 x}\]
+radially away from the line. The field falls off as \(1/x\), not \(1/x^2\), because the line is infinitely long. Gauss's law gives this in two lines (D4).</p>`],
+ans:String.raw`(a) \(E_x=\dfrac{2k\lambda L}{x\sqrt{x^2+L^2}}\), \(E_y=0\); (b) \(kQ/x^2\) with \(Q=2\lambda L\); (c) \(E=\dfrac{\lambda}{2\pi\epsilon_0x}\)`,
+hint:String.raw`Only the \(x\)-component survives; write \(\cos\) of the angle as \(x/r\).`},
+
+{ref:"Derivation 3",title:"A uniform sphere: E and V everywhere",size:"Derivation",
+q:String.raw`<p>An insulating sphere of radius \(R\) carries charge \(Q\) spread uniformly through its volume.</p><ol class="parts"><li>Use Gauss's law to find \(E(r)\) inside and outside.</li><li>Integrate to find \(V(r)\) everywhere, with \(V=0\) at infinity.</li><li>Find \(V\) at the centre and compare it with \(V\) at the surface.</li></ol>`,
+steps:[String.raw`<p><b>State the law and the symmetry.</b> Gauss: \(\oint\vec E\cdot d\vec A=Q_{\text{encl}}/\epsilon_0\). The charge is spherically symmetric, so \(\vec E\) is radial and has the same size on any sphere centred on the charge. Use a concentric sphere of radius \(r\): the flux is \(E\cdot4\pi r^2\).</p>`,
+String.raw`<p><b>Outside and inside.</b> For \(r\ge R\): \(Q_{\text{encl}}=Q\), so \(E=\dfrac{kQ}{r^2}\). For \(r\le R\): the enclosed fraction is the volume fraction, \(Q_{\text{encl}}=Q\,r^3/R^3\), so
+\[E\cdot4\pi r^2=\frac{Qr^3}{\epsilon_0R^3}\ \Rightarrow\ E=\frac{kQr}{R^3}\]
+The two agree at \(r=R\), and \(E\) rises linearly from zero at the centre.</p>`,
+String.raw`<p><b>(b) Potential outside.</b> \(V(r)=-\int_\infty^r E\,dr=\dfrac{kQ}{r}\) for \(r\ge R\).</p>`,
+String.raw`<p><b>Potential inside.</b> Start from the surface value and keep integrating inward:
+\[V(r)=\frac{kQ}{R}-\int_R^r\frac{kQr'}{R^3}\,dr'=\frac{kQ}{2R^3}\left(3R^2-r^2\right)\]</p>`,
+String.raw`<p><b>(c) Centre.</b> \(V(0)=\dfrac{3kQ}{2R}\), which is \(\tfrac32\) of the surface value \(kQ/R\). \(V\) is largest at the centre and continuous everywhere, as it must be when \(E\) is finite.</p>`],
+ans:String.raw`(a) \(E=kQr/R^3\) for \(r\le R\), \(kQ/r^2\) for \(r\ge R\); (b) \(V=\dfrac{kQ}{2R^3}(3R^2-r^2)\) inside, \(kQ/r\) outside; (c) \(V(0)=3kQ/2R=1.5\,V(R)\)`,
+hint:String.raw`Inside, only the charge within radius \(r\) counts. For \(V\) inside, integrate from infinity to \(R\) with the outside field, then from \(R\) to \(r\) with the inside field.`},
+
+{ref:"Derivation 4",title:"Gauss for a line, a plane and a conductor",size:"Derivation",
+q:String.raw`<p>Use Gauss's law, with a clearly drawn Gaussian surface and a symmetry argument each time, to derive:</p><ol class="parts"><li>the field of an infinite line charge \(\lambda\);</li><li>the field of an infinite thin sheet with charge density \(\sigma\);</li><li>the field just outside the surface of a conductor where the local surface charge density is \(\sigma\).</li><li>Explain why (b) and (c) differ by a factor of 2.</li></ol>`,
+steps:[String.raw`<p><b>(a) Cylinder around the line.</b> By symmetry \(\vec E\) points radially away from the line and has the same size at a given distance \(r\). Take a coaxial cylinder of radius \(r\), length \(\ell\). The end caps have \(\vec E\) parallel to them, so zero flux; the side gives \(E\cdot2\pi r\ell\). Enclosed charge \(\lambda\ell\):
+\[E\,2\pi r\ell=\frac{\lambda\ell}{\epsilon_0}\ \Rightarrow\ E=\frac{\lambda}{2\pi\epsilon_0 r}\]
+the same as integrating in D2.</p>`,
+String.raw`<p><b>(b) Pillbox through the sheet.</b> By symmetry \(\vec E\) is perpendicular to the sheet, pointing away on both sides, with equal size at equal distance. A pillbox of face area \(A\) straddling the sheet has flux \(EA\) through each face and none through its side:
+\[2EA=\frac{\sigma A}{\epsilon_0}\ \Rightarrow\ E=\frac{\sigma}{2\epsilon_0}\]
+independent of distance.</p>`,
+String.raw`<p><b>(c) Pillbox with one face inside the metal.</b> In electrostatic equilibrium \(\vec E=0\) inside a conductor, and just outside \(\vec E\) is perpendicular to the surface (a tangential part would push charges along the surface). So only the outside face has flux:
+\[EA=\frac{\sigma A}{\epsilon_0}\ \Rightarrow\ E=\frac{\sigma}{\epsilon_0}\]</p>`,
+String.raw`<p><b>(d) Why the 2.</b> The isolated sheet sends half its field lines to each side. At a conductor's surface all the lines leave on the outside, because the rest of the conductor's charge arranges itself to cancel the field inside and double it outside. Check: a thin isolated metal plate with total charge \(\sigma_{\text{tot}}\) per area puts \(\sigma_{\text{tot}}/2\) on each face, and (c) gives \(\sigma_{\text{tot}}/2\epsilon_0\), the same as (b).</p>`],
+ans:String.raw`(a) \(\lambda/2\pi\epsilon_0r\); (b) \(\sigma/2\epsilon_0\); (c) \(\sigma/\epsilon_0\), perpendicular to the surface; (d) at a conductor all the flux leaves on one side because \(E=0\) inside`,
+hint:String.raw`Say why the flux through each part of the surface is either \(EA\) or zero. That sentence is where the marks are.`},
+
+{ref:"Derivation 5",title:"Pressure on a charged conductor",size:"Derivation",
+q:String.raw`<p>A conductor carries surface charge density \(\sigma\) at some point of its surface.</p><ol class="parts"><li>Show that the outward force per unit area on the surface charge is \(\sigma^2/2\epsilon_0=\tfrac12\epsilon_0E^2\), where \(E\) is the field just outside.</li><li>A soap bubble of radius \(R\) (treat it as a thin conducting shell) carries charge \(Q\). Find the electrostatic pressure on it, and confirm it with energy: \(F=-dU/dR\) at constant \(Q\).</li></ol>`,
+steps:[String.raw`<p><b>Split the field into two parts.</b> Look at a tiny patch of the surface, charge \(\sigma\,dA\). Just outside, the total field is \(\sigma/\epsilon_0\); just inside, it is 0. Very close to the patch, the patch itself looks like an infinite sheet: it gives \(\sigma/2\epsilon_0\) outward on the outside and \(\sigma/2\epsilon_0\) inward on the inside. Everything else (the rest of the charge) must supply \(\sigma/2\epsilon_0\) outward on both sides, so that the sums are \(\sigma/\epsilon_0\) and 0.</p>`,
+String.raw`<p><b>The patch feels only the other charges.</b> A charge exerts no net force on itself, so the patch is pushed by the field \(\sigma/2\epsilon_0\) of the rest:
+\[dF=(\sigma\,dA)\frac{\sigma}{2\epsilon_0}\ \Rightarrow\ p=\frac{dF}{dA}=\frac{\sigma^2}{2\epsilon_0}=\frac12\epsilon_0E^2\]
+It is outward whatever the sign of \(\sigma\), and equals the energy density just outside.</p>`,
+String.raw`<p><b>(b) The bubble.</b> \(\sigma=Q/4\pi R^2\), so
+\[p=\frac{1}{2\epsilon_0}\left(\frac{Q}{4\pi R^2}\right)^2=\frac{Q^2}{32\pi^2\epsilon_0R^4}\]
+outward. A charged bubble expands slightly.</p>`,
+String.raw`<p><b>Energy check.</b> The shell's energy is \(U=\dfrac{Q^2}{2C}=\dfrac{Q^2}{8\pi\epsilon_0R}\). At constant \(Q\), \(F=-\dfrac{dU}{dR}=\dfrac{Q^2}{8\pi\epsilon_0R^2}\), outward. Divided by the area \(4\pi R^2\) this is \(\dfrac{Q^2}{32\pi^2\epsilon_0R^4}\), the same.</p>`],
+ans:String.raw`(a) \(p=\sigma^2/2\epsilon_0=\tfrac12\epsilon_0E^2\), outward; (b) \(p=\dfrac{Q^2}{32\pi^2\epsilon_0R^4}\), matching \(-\dfrac{1}{4\pi R^2}\dfrac{dU}{dR}\)`,
+hint:String.raw`The surface charge sits where the field jumps from 0 to \(\sigma/\epsilon_0\); it feels the average, \(\sigma/2\epsilon_0\).`},
+
+{ref:"Derivation 6",title:"Two concentric shells",size:"Derivation",
+q:String.raw`<p>Two thin concentric spherical shells: radius \(a\) with charge \(q_a\), radius \(b\gt a\) with charge \(q_b\).</p>
+<figure class="figure"><svg viewBox="0 0 240 200" role="img" aria-label="Two concentric circles, inner radius a and outer radius b"><circle class="s" cx="120" cy="100" r="40"/><circle class="s" cx="120" cy="100" r="80"/><circle class="af" cx="120" cy="100" r="2"/><line class="m" x1="120" y1="100" x2="148" y2="72"/><text x="126" y="80">a</text><line class="m" x1="120" y1="100" x2="200" y2="100"/><text x="176" y="94">b</text><text x="100" y="152">q<tspan font-size="9.8" dy="3.2">a</tspan></text><text x="190" y="40">q<tspan font-size="9.8" dy="3.2">b</tspan></text></svg><figcaption>Inner shell \(q_a\) at radius \(a\); outer shell \(q_b\) at radius \(b\).</figcaption></figure>
+<ol class="parts"><li>Find \(E(r)\) in the three regions.</li><li>Find \(V(r)\) in the three regions (\(V=0\) at infinity).</li><li>Show that \(V_a-V_b\) does not depend on \(q_b\). What happens if the shells are joined by a wire?</li></ol>`,
+steps:[String.raw`<p><b>(a) Gauss on concentric spheres.</b> Symmetry makes \(\vec E\) radial. A sphere of radius \(r\) encloses 0 for \(r\lt a\), \(q_a\) for \(a\lt r\lt b\), and \(q_a+q_b\) for \(r\gt b\):
+\[E=0,\qquad E=\frac{kq_a}{r^2},\qquad E=\frac{k(q_a+q_b)}{r^2}\]</p>`,
+String.raw`<p><b>(b) Integrate inward from infinity.</b> Outside: \(V=\dfrac{k(q_a+q_b)}{r}\) for \(r\ge b\). Between, add \(-\int_b^r kq_a/r'^2\,dr'\):
+\[V=\frac{kq_a}{r}+\frac{kq_b}{b}\quad(a\le r\le b)\]
+Inside, \(E=0\) so \(V\) stays at its value at \(a\): \(V=\dfrac{kq_a}{a}+\dfrac{kq_b}{b}\) for \(r\le a\). A quick cross-check: each shell contributes \(kq/r\) outside itself and the constant \(kq/R\) inside itself, and the potentials just add.</p>`,
+String.raw`<p><b>(c) The difference.</b> \[V_a-V_b=kq_a\left(\frac1a-\frac1b\right)\]
+The outer shell's potential is the same constant everywhere inside it, so it cancels. If \(q_a\gt0\) the inner shell is at the higher potential, so when a wire joins them positive charge flows outward until \(V_a=V_b\), which needs \(q_a=0\): all the charge ends up on the outer shell, whatever \(q_b\) was. This is how a Van de Graaff generator keeps piling charge onto its dome.</p>`],
+ans:String.raw`(a) \(0\); \(kq_a/r^2\); \(k(q_a+q_b)/r^2\); (b) \(kq_a/a+kq_b/b\); \(kq_a/r+kq_b/b\); \(k(q_a+q_b)/r\); (c) \(V_a-V_b=kq_a(1/a-1/b)\); joined, all the charge moves to the outer shell`,
+hint:String.raw`Superpose: a single shell gives \(kq/r\) outside and \(kq/R\) inside.`},
+
+{ref:"Derivation 7",title:"Energy in a capacitor and in the field",size:"Derivation",
+q:String.raw`<ol class="parts"><li>Show that the work to charge a capacitor \(C\) from 0 to \(Q\) is \(U=Q^2/2C=\tfrac12CV^2=\tfrac12QV\).</li><li>For a parallel-plate capacitor (area \(A\), gap \(d\), vacuum), show that this energy equals \(\tfrac12\epsilon_0E^2\) times the volume between the plates.</li><li>Check (a) a second way: find the force between the plates and the work to pull them from 0 to \(d\) apart at fixed \(Q\).</li></ol>`,
+steps:[String.raw`<p><b>(a) Move charge in small bits.</b> When the capacitor holds \(q\), its voltage is \(v=q/C\). Moving the next \(dq\) from the negative to the positive plate takes work \(dW=v\,dq=(q/C)\,dq\). Add up:
+\[U=\int_0^Q\frac{q}{C}\,dq=\frac{Q^2}{2C}=\frac12CV^2=\frac12QV\]
+The \(\tfrac12\) appears because the voltage grows from 0 to \(V\) while you charge it.</p>`,
+String.raw`<p><b>(b) Rewrite in terms of the field.</b> For parallel plates \(C=\epsilon_0A/d\) and \(V=Ed\):
+\[U=\frac12\frac{\epsilon_0A}{d}(Ed)^2=\frac12\epsilon_0E^2\,(Ad)\]
+\(Ad\) is the volume where the field is, so the energy per volume is \(u=\tfrac12\epsilon_0E^2\). This result is general: any electric field stores this energy density.</p>`,
+String.raw`<p><b>(c) Force between plates.</b> Each plate sits in the field of the other plate only, \(\sigma/2\epsilon_0\) (not \(\sigma/\epsilon_0\), see D5). So \(F=Q\dfrac{\sigma}{2\epsilon_0}=\dfrac{Q^2}{2\epsilon_0A}\), attractive and independent of the gap. The work to pull them from touching to a gap \(d\) is
+\[W=Fd=\frac{Q^2d}{2\epsilon_0A}=\frac{Q^2}{2C}\]
+the same as (a).</p>`],
+ans:String.raw`(a) \(U=Q^2/2C\); (b) \(U=\tfrac12\epsilon_0E^2(Ad)\Rightarrow u=\tfrac12\epsilon_0E^2\); (c) \(F=Q^2/2\epsilon_0A\), \(W=Fd=Q^2/2C\)`,
+hint:String.raw`The voltage while charging is \(q/C\), not the final \(V\).`},
+
+{ref:"Derivation 8",title:"Spherical and cylindrical capacitors",size:"Derivation",
+q:String.raw`<ol class="parts"><li>Two concentric conducting spheres, radii \(a\lt b\), carry \(+Q\) and \(-Q\). Derive \(C\). Check the limits \(b\to\infty\) and \(b-a=d\ll a\).</li><li>Two coaxial conducting cylinders, radii \(a\lt b\), length \(L\), carry \(+Q\) and \(-Q\). Derive \(C\).</li><li>For the cylinder, integrate \(u=\tfrac12\epsilon_0E^2\) over the volume between them and check you get \(Q^2/2C\).</li></ol>`,
+steps:[String.raw`<p><b>Recipe.</b> Assume charges \(\pm Q\), find \(E\) between the conductors with Gauss, integrate to get \(V_{ab}\), then \(C=Q/V_{ab}\). The answer must depend only on geometry.</p>`,
+String.raw`<p><b>(a) Spheres.</b> Between them \(E=kQ/r^2\), so
+\[V_{ab}=\int_a^b\frac{kQ}{r^2}dr=kQ\frac{b-a}{ab}\ \Rightarrow\ C=\frac{4\pi\epsilon_0ab}{b-a}\]
+For \(b\to\infty\): \(C\to4\pi\epsilon_0a\), an isolated sphere. For \(b-a=d\ll a\): \(C\approx\dfrac{4\pi\epsilon_0a^2}{d}=\dfrac{\epsilon_0A}{d}\), parallel plates, as a thin gap should look.</p>`,
+String.raw`<p><b>(b) Cylinders.</b> With \(\lambda=Q/L\), Gauss gives \(E=\dfrac{\lambda}{2\pi\epsilon_0r}\) between them, so
+\[V_{ab}=\frac{\lambda}{2\pi\epsilon_0}\ln\frac ba\ \Rightarrow\ C=\frac{2\pi\epsilon_0L}{\ln(b/a)}\]</p>`,
+String.raw`<p><b>(c) Energy in the field.</b> A shell of radius \(r\), thickness \(dr\) has volume \(2\pi rL\,dr\):
+\[U=\int_a^b\frac12\epsilon_0\left(\frac{\lambda}{2\pi\epsilon_0r}\right)^22\pi rL\,dr=\frac{\lambda^2L}{4\pi\epsilon_0}\ln\frac ba\]
+and \(\dfrac{Q^2}{2C}=\dfrac{\lambda^2L^2\ln(b/a)}{4\pi\epsilon_0L}\) is the same.</p>`],
+ans:String.raw`(a) \(C=\dfrac{4\pi\epsilon_0ab}{b-a}\), \(\to4\pi\epsilon_0a\) and \(\to\epsilon_0A/d\); (b) \(C=\dfrac{2\pi\epsilon_0L}{\ln(b/a)}\); (c) \(U=\dfrac{\lambda^2L}{4\pi\epsilon_0}\ln\dfrac ba=\dfrac{Q^2}{2C}\)`,
+hint:String.raw`Only the field between the conductors matters for \(V_{ab}\).`},
+
+{ref:"Derivation 9",title:"A dielectric: field and bound charge",size:"Derivation",
+q:String.raw`<p>A parallel-plate capacitor has free charge density \(\pm\sigma\) on its plates and is completely filled with a dielectric of constant \(K\).</p><ol class="parts"><li>The field inside is measured to be \(E=E_0/K\), where \(E_0=\sigma/\epsilon_0\). Use Gauss's law to find the induced (bound) surface charge density \(\sigma_i\) on the dielectric's faces.</li><li>Show \(C=KC_0\) and that the energy density is \(\tfrac12K\epsilon_0E^2\).</li><li>The dielectric is slid in (i) with the capacitor isolated, (ii) with a battery connected. Does the stored energy go up or down, by what factor?</li></ol>`,
+steps:[String.raw`<p><b>(a) Pillbox including both charges.</b> A pillbox with one face in the plate and one in the dielectric encloses the free charge \(\sigma A\) and the bound charge \(-\sigma_iA\) on the dielectric's face (opposite sign, pulled toward the plate). Gauss:
+\[EA=\frac{(\sigma-\sigma_i)A}{\epsilon_0}\ \text{with}\ E=\frac{\sigma}{K\epsilon_0}\ \Rightarrow\ \sigma_i=\sigma\left(1-\frac1K\right)\]
+\(\sigma_i\) is less than \(\sigma\) and goes to 0 for \(K=1\). The same idea is Gauss's law in a dielectric: \(\oint K\vec E\cdot d\vec A=Q_{\text{free}}/\epsilon_0\).</p>`,
+String.raw`<p><b>(b) Capacitance and energy.</b> The same free \(Q\) now gives a voltage \(V=Ed=V_0/K\), so \(C=Q/V=KC_0=K\epsilon_0A/d\). Then \(U=\tfrac12CV^2=\tfrac12K\epsilon_0E^2(Ad)\), so \(u=\tfrac12K\epsilon_0E^2\).</p>`,
+String.raw`<p><b>(c) Which quantity is fixed?</b> (i) Isolated: \(Q\) fixed, \(U=Q^2/2C\) becomes \(U_0/K\): it drops, and the field does positive work pulling the slab in. (ii) Battery connected: \(V\) fixed, \(U=\tfrac12CV^2\) becomes \(KU_0\): it rises, because the battery pushes in more charge (it supplies \(2\times\) the energy gain; the extra half is the work on the slab).</p>`],
+ans:String.raw`(a) \(\sigma_i=\sigma(1-1/K)\); (b) \(C=KC_0\), \(u=\tfrac12K\epsilon_0E^2\); (c) isolated: \(U\to U_0/K\) (down); with battery: \(U\to KU_0\) (up)`,
+hint:String.raw`The total enclosed charge is free plus bound; the field it produces is the reduced field \(E_0/K\).`},
+
+{ref:"Derivation 10",title:"From drift speed to R = ρL/A",size:"Derivation",
+q:String.raw`<p>A wire of length \(L\) and cross-section \(A\) has \(n\) free charges per volume, each of charge \(q\), drifting at speed \(v_d\).</p><ol class="parts"><li>Show that \(I=nqv_dA\) and \(J=nqv_d\).</li><li>With the microscopic Ohm's law \(\vec J=\sigma\vec E\) (\(\sigma=1/\rho\)), show that the wire's resistance is \(R=\rho L/A\).</li><li>A copper wire (\(n=8.5\times10^{28}\,\text{m}^{-3}\)) of cross-section \(1.00\,\text{mm}^2\) carries \(2.00\,\text{A}\). Find \(v_d\).</li></ol>`,
+steps:[String.raw`<p><b>(a) Count what crosses.</b> In time \(dt\) every carrier within a distance \(v_d\,dt\) of a cross-section passes it. That is a volume \(Av_d\,dt\) containing \(nAv_d\,dt\) carriers, so \(dQ=nqAv_d\,dt\) and
+\[I=\frac{dQ}{dt}=nqv_dA,\qquad J=\frac IA=nqv_d\]</p>`,
+String.raw`<p><b>(b) Uniform field in a uniform wire.</b> The field along the wire is \(E=V/L\). Then \(J=\sigma E=\dfrac{V}{\rho L}\), and \(I=JA=\dfrac{VA}{\rho L}\). So
+\[V=I\,\frac{\rho L}{A}\ \Rightarrow\ R=\frac{\rho L}{A}\]
+Longer wires resist more (more field length to push through), thicker wires less (more parallel paths).</p>`,
+String.raw`<p><b>(c) Numbers.</b> \[v_d=\frac{I}{nqA}=\frac{2.00}{(8.5\times10^{28})(1.60\times10^{-19})(1.00\times10^{-6})}=1.47\times10^{-4}\,\text{m/s}\]
+About a tenth of a millimetre per second. The current starts almost instantly because the field sets up along the wire at nearly light speed, not because the carriers move fast.</p>`],
+ans:String.raw`(a) \(I=nqv_dA\), \(J=nqv_d\); (b) \(R=\rho L/A\); (c) \(v_d=1.47\times10^{-4}\,\text{m/s}\)`,
+hint:String.raw`Picture a cylinder of length \(v_d\,dt\) behind the cross-section: all its carriers get through in \(dt\).`},
+
+{ref:"Derivation 11",title:"Charging an RC circuit: where half the energy goes",size:"Derivation",
+q:String.raw`<p>An ideal battery \(\mathcal E\), a resistor \(R\) and an uncharged capacitor \(C\) are connected in series at \(t=0\).</p><ol class="parts"><li>Write the loop equation and solve it for \(q(t)\) and \(i(t)\).</li><li>Show that by the time the capacitor is full, the battery has supplied \(C\mathcal E^2\), the capacitor stores \(\tfrac12C\mathcal E^2\), and the resistor has dissipated \(\tfrac12C\mathcal E^2\), whatever \(R\) is.</li><li>The battery is removed and the capacitor discharges through \(R\). Find \(q(t)\).</li></ol>`,
+steps:[String.raw`<p><b>(a) Loop rule.</b> Going around the loop in the direction of the current: \(\mathcal E-iR-\dfrac qC=0\) with \(i=dq/dt\). Separate variables:
+\[\frac{dq}{C\mathcal E-q}=\frac{dt}{RC}\ \Rightarrow\ -\ln\frac{C\mathcal E-q}{C\mathcal E}=\frac{t}{RC}\]
+using \(q(0)=0\).</p>`,
+String.raw`<p><b>Solution.</b> \[q(t)=C\mathcal E\left(1-e^{-t/RC}\right),\qquad i(t)=\frac{dq}{dt}=\frac{\mathcal E}{R}e^{-t/RC}\]
+The time constant is \(\tau=RC\). At \(t=0\) the empty capacitor acts like a wire (\(i=\mathcal E/R\)); at long times it acts like a break (\(i\to0\)).</p>`,
+String.raw`<p><b>(b) Energy bookkeeping.</b> The battery moves the final charge \(Q_f=C\mathcal E\) through \(\mathcal E\): \(W_{\text{bat}}=\int\mathcal E\,i\,dt=\mathcal EQ_f=C\mathcal E^2\). The capacitor stores \(\tfrac12C\mathcal E^2\) (D7). The resistor dissipates
+\[\int_0^\infty i^2R\,dt=\frac{\mathcal E^2}{R}\int_0^\infty e^{-2t/RC}dt=\frac{\mathcal E^2}{R}\cdot\frac{RC}{2}=\frac12C\mathcal E^2\]
+\(R\) cancels: a small \(R\) gives a big current for a short time, a large \(R\) a small current for a long time, and the heat is the same.</p>`,
+String.raw`<p><b>(c) Discharge.</b> Now \(-iR-q/C=0\) with \(i=dq/dt\), so \(dq/q=-dt/RC\) and \(q(t)=Q_0e^{-t/RC}\), with \(Q_0=C\mathcal E\). All of \(\tfrac12C\mathcal E^2\) ends up as heat in \(R\).</p>`],
+ans:String.raw`(a) \(q=C\mathcal E(1-e^{-t/RC})\), \(i=(\mathcal E/R)e^{-t/RC}\); (b) \(C\mathcal E^2=\tfrac12C\mathcal E^2+\tfrac12C\mathcal E^2\); (c) \(q=Q_0e^{-t/RC}\)`,
+hint:String.raw`Write \(\mathcal E-iR-q/C=0\), then separate \(q\) and \(t\).`},
+
+{ref:"Derivation 12",title:"Series and parallel from Kirchhoff",size:"Derivation",
+q:String.raw`<p>Using only the junction rule, the loop rule and \(V=IR\) or \(Q=CV\), derive:</p><ol class="parts"><li>the equivalent resistance of \(R_1\) and \(R_2\) in series, and in parallel;</li><li>the equivalent capacitance of \(C_1\) and \(C_2\) in parallel, and in series, explaining why capacitors in series carry equal charge;</li><li>the current divider: how a current \(I\) splits between \(R_1\) and \(R_2\) in parallel.</li></ol>`,
+steps:[String.raw`<p><b>(a) Resistors in series.</b> No junction between them, so the same \(I\) goes through both. The loop rule says the voltages add: \(V=IR_1+IR_2\), so \(R_{\text{eq}}=R_1+R_2\).</p>`,
+String.raw`<p><b>Resistors in parallel.</b> Both connect the same two nodes, so both have voltage \(V\). The junction rule says the currents add: \(I=\dfrac V{R_1}+\dfrac V{R_2}\), so \(\dfrac1{R_{\text{eq}}}=\dfrac1{R_1}+\dfrac1{R_2}\).</p>`,
+String.raw`<p><b>(b) Capacitors.</b> Parallel: same \(V\), charges add, \(Q=C_1V+C_2V\), so \(C_{\text{eq}}=C_1+C_2\). Series: the inner plates of \(C_1\) and \(C_2\) and the wire between them form an isolated piece that started neutral, so if one plate gets \(-Q\) the other gets \(+Q\): both capacitors hold the same \(Q\). Voltages add: \(V=\dfrac Q{C_1}+\dfrac Q{C_2}\), so \(\dfrac1{C_{\text{eq}}}=\dfrac1{C_1}+\dfrac1{C_2}\). The rules are the "opposite" of resistors because \(V=Q/C\) while \(V=IR\).</p>`,
+String.raw`<p><b>(c) Current divider.</b> The parallel voltage is \(V=IR_{\text{eq}}=I\dfrac{R_1R_2}{R_1+R_2}\), so
+\[I_1=\frac V{R_1}=I\frac{R_2}{R_1+R_2},\qquad I_2=I\frac{R_1}{R_1+R_2}\]
+More current takes the smaller resistance.</p>`],
+ans:String.raw`(a) \(R_1+R_2\); \(R_1R_2/(R_1+R_2)\); (b) parallel \(C_1+C_2\), series \(C_1C_2/(C_1+C_2)\), equal \(Q\) because the middle piece is isolated and neutral; (c) \(I_1=IR_2/(R_1+R_2)\)`,
+hint:String.raw`Ask first: what is the same for both elements, the current (or charge) or the voltage?`},
+
+{ref:"Derivation 13",title:"Torque on a current loop",size:"Derivation",
+q:String.raw`<p>A rectangular loop with sides \(a\) and \(b\) carries current \(I\) in a uniform field \(\vec B\). It can turn about an axis through its centre parallel to the sides of length \(a\), which stay perpendicular to \(\vec B\). The loop's normal (right-hand rule with the current) makes angle \(\phi\) with \(\vec B\).</p><ol class="parts"><li>Find the force on each side and show the net force is zero.</li><li>Show the torque is \(\tau=IAB\sin\phi\), i.e. \(\vec\tau=\vec\mu\times\vec B\) with \(\vec\mu=IA\hat n\).</li><li>Show the potential energy is \(U=-\vec\mu\cdot\vec B\). Which orientation is stable?</li></ol>`,
+steps:[String.raw`<p><b>(a) Forces from \(\vec F=I\vec L\times\vec B\).</b> The two sides of length \(a\) are perpendicular to \(\vec B\) and carry opposite currents, so they feel forces \(IaB\) in opposite directions. The two sides of length \(b\) make angle \(90^\circ-\phi\) with \(\vec B\); they feel equal and opposite forces \(IbB\cos\phi\) along the rotation axis, on the same line. All four forces add to zero: a uniform field exerts no net force on a closed loop.</p>`,
+String.raw`<p><b>(b) Torque.</b> The \(b\)-side forces act along one line, so they give no torque. The \(a\)-side forces are equal, opposite and not on the same line: each has lever arm \((b/2)\sin\phi\) about the axis, and both turn the loop the same way:
+\[\tau=2\,(IaB)\frac b2\sin\phi=I(ab)B\sin\phi=IAB\sin\phi\]
+With \(\vec\mu=IA\hat n\) this is \(\vec\tau=\vec\mu\times\vec B\). Any flat loop can be cut into thin rectangles whose inner currents cancel, so the result holds for any shape, and for \(N\) turns \(\mu=NIA\).</p>`,
+String.raw`<p><b>(c) Energy.</b> The torque tends to decrease \(\phi\). The work you do turning it from \(90^\circ\) to \(\phi\) is
+\[U(\phi)=\int_{90^\circ}^{\phi}\mu B\sin\phi'\,d\phi'=-\mu B\cos\phi=-\vec\mu\cdot\vec B\]
+Minimum at \(\phi=0\) (\(\vec\mu\) along \(\vec B\)): stable. Maximum at \(\phi=180^\circ\): unstable. This is how a compass needle and a motor coil behave.</p>`],
+ans:String.raw`(a) \(IaB\) on the \(a\)-sides, \(IbB\cos\phi\) on the \(b\)-sides, net force 0; (b) \(\tau=IAB\sin\phi\), \(\vec\tau=\vec\mu\times\vec B\); (c) \(U=-\mu B\cos\phi\), stable when \(\vec\mu\parallel\vec B\)`,
+hint:String.raw`Draw the loop edge-on, looking along the rotation axis: the two \(a\)-sides become dots with forces up and down.`},
+
+{ref:"Derivation 14",title:"Cyclotron radius, period and energy",size:"Derivation",
+q:String.raw`<p>A particle of charge \(q\) and mass \(m\) moves with speed \(v\) perpendicular to a uniform field \(B\).</p><ol class="parts"><li>Show that it moves in a circle and derive the radius and the period. Show the period does not depend on \(v\).</li><li>In a cyclotron the dees have radius \(R\). Find the kinetic energy of the particle when it leaves.</li><li>For a proton with \(B=1.50\,\text{T}\) and \(R=0.500\,\text{m}\), find the frequency and the exit energy in MeV.</li><li>What path does it follow if \(\vec v\) also has a component along \(\vec B\)?</li></ol>`,
+steps:[String.raw`<p><b>(a) The force is always perpendicular to \(\vec v\).</b> \(\vec F=q\vec v\times\vec B\) does no work, so the speed is constant, and its size \(|q|vB\) is constant: that is uniform circular motion. Newton's second law with the centripetal acceleration:
+\[|q|vB=\frac{mv^2}{r}\ \Rightarrow\ r=\frac{mv}{|q|B}\]</p>`,
+String.raw`<p><b>Period.</b> \[T=\frac{2\pi r}{v}=\frac{2\pi m}{|q|B},\qquad f=\frac{|q|B}{2\pi m}\]
+\(v\) cancels: a faster particle runs a bigger circle in the same time. That is why a cyclotron can use a fixed-frequency voltage.</p>`,
+String.raw`<p><b>(b) Exit energy.</b> At the edge \(r=R\), so \(v=|q|BR/m\) and
+\[K=\frac12mv^2=\frac{q^2B^2R^2}{2m}\]</p>`,
+String.raw`<p><b>(c) Numbers.</b> \(f=\dfrac{(1.60\times10^{-19})(1.50)}{2\pi(1.67\times10^{-27})}=2.29\times10^7\,\text{Hz}=22.9\,\text{MHz}\). \(K=\dfrac{(1.60\times10^{-19})^2(1.50)^2(0.500)^2}{2(1.67\times10^{-27})}=4.31\times10^{-12}\,\text{J}=26.9\,\text{MeV}\). The exit speed is \(7.19\times10^7\,\text{m/s}\approx0.24c\), so the non-relativistic formulas are still roughly fine.</p>`,
+String.raw`<p><b>(d) Helix.</b> The component along \(\vec B\) feels no force and stays constant, while the perpendicular part still circles with the same \(r\) (using \(v_\perp\)) and \(T\). The path is a helix of pitch \(v_\parallel T\).</p>`],
+ans:String.raw`(a) \(r=mv/|q|B\), \(T=2\pi m/|q|B\); (b) \(K=q^2B^2R^2/2m\); (c) \(22.9\,\text{MHz}\), \(4.31\times10^{-12}\,\text{J}=26.9\,\text{MeV}\); (d) a helix with pitch \(v_\parallel T\)`,
+hint:String.raw`Set the magnetic force equal to \(mv^2/r\).`},
+
+{ref:"Derivation 15",title:"Biot-Savart: a straight segment and a square loop",size:"Derivation",
+q:String.raw`<p>A straight wire on the \(y\)-axis runs from \(y_1\) to \(y_2\) and carries current \(I\) in the \(+y\) direction. P is on the \(x\)-axis at distance \(x\).</p>
+<figure class="figure"><svg viewBox="0 0 300 200" role="img" aria-label="A vertical wire segment, an element dl on it, and a point P at perpendicular distance x"><line class="s" x1="80" y1="30" x2="80" y2="170"/><path class="af" d="M80,22 L75,32 L85,32 Z"/><text x="88" y="34">I</text><text x="44" y="34">y<tspan font-size="9.8" dy="3.2">2</tspan></text><text x="44" y="174">y<tspan font-size="9.8" dy="3.2">1</tspan></text><line class="a" x1="80" y1="70" x2="80" y2="52"/><text x="88" y="64">dl</text><line class="m" x1="80" y1="60" x2="240" y2="110"/><line class="m" x1="80" y1="110" x2="240" y2="110"/><circle class="af" cx="240" cy="110" r="3"/><text x="246" y="114">P</text><text x="150" y="126">x</text><text x="150" y="80">r</text></svg><figcaption>The element \(d\vec l\) at height \(y\) is a distance \(r=\sqrt{x^2+y^2}\) from P.</figcaption></figure>
+<ol class="parts"><li>Derive \(B\) at P.</li><li>Take the infinite-wire limit.</li><li>Find \(B\) at the centre of a square loop of side \(s\) carrying \(I\).</li></ol>`,
+steps:[String.raw`<p><b>State the law.</b> \(d\vec B=\dfrac{\mu_0}{4\pi}\dfrac{I\,d\vec l\times\hat r}{r^2}\). Every element gives \(d\vec B\) in the same direction (by the right-hand rule, \(-z\), into the page for this figure), so the magnitudes just add. \(|d\vec l\times\hat r|=dy\sin\theta\), where \(\theta\) is the angle between \(d\vec l\) and \(\hat r\), and \(\sin\theta=x/r\).</p>`,
+String.raw`<p><b>(a) Integrate.</b> \[B=\frac{\mu_0I}{4\pi}\int_{y_1}^{y_2}\frac{x\,dy}{(x^2+y^2)^{3/2}}=\frac{\mu_0I}{4\pi x}\left[\frac{y_2}{\sqrt{x^2+y_2^2}}-\frac{y_1}{\sqrt{x^2+y_1^2}}\right]\]
+Each bracket term is the sine of the angle from P's perpendicular to that end of the wire.</p>`,
+String.raw`<p><b>(b) Infinite wire.</b> Let \(y_2\to\infty\), \(y_1\to-\infty\): the bracket goes to \(1-(-1)=2\), so \(B=\dfrac{\mu_0I}{2\pi x}\), circling the wire.</p>`,
+String.raw`<p><b>(c) Square loop.</b> The centre is \(x=s/2\) from each side, and each side runs from \(-s/2\) to \(s/2\): the bracket is \(2\cdot\dfrac{s/2}{\sqrt{s^2/2}}=\sqrt2\). One side gives \(\dfrac{\mu_0I}{4\pi(s/2)}\sqrt2=\dfrac{\sqrt2\mu_0I}{2\pi s}\), and all four point the same way:
+\[B=\frac{2\sqrt2\,\mu_0I}{\pi s}\approx\frac{0.900\,\mu_0I}{s}\]
+A circle of diameter \(s\) gives \(\mu_0I/s\), a little more, because the square's corners are farther from the centre.</p>`],
+ans:String.raw`(a) \(B=\dfrac{\mu_0I}{4\pi x}\left[\dfrac{y_2}{\sqrt{x^2+y_2^2}}-\dfrac{y_1}{\sqrt{x^2+y_1^2}}\right]\); (b) \(\mu_0I/2\pi x\); (c) \(2\sqrt2\mu_0I/\pi s\approx0.900\,\mu_0I/s\)`,
+hint:String.raw`Use \(\sin\theta=x/r\) and the same integral as the line charge in D2.`},
+
+{ref:"Derivation 16",title:"Biot-Savart: a loop on its axis",size:"Derivation",
+q:String.raw`<p>A circular loop of radius \(a\) carries current \(I\).</p><ol class="parts"><li>Derive \(B\) on the axis at distance \(x\) from the centre.</li><li>Give the field at the centre and for \(N\) tightly wound turns.</li><li>Show that far away \(B\approx\dfrac{\mu_0}{2\pi}\dfrac{\mu}{x^3}\) with \(\mu=I\pi a^2\), and compare with an electric dipole.</li></ol>`,
+steps:[String.raw`<p><b>Each element.</b> Every \(d\vec l\) is perpendicular to the line \(\hat r\) to P, and \(r=\sqrt{x^2+a^2}\), so \(dB=\dfrac{\mu_0I\,dl}{4\pi(x^2+a^2)}\). \(d\vec B\) is perpendicular to both \(d\vec l\) and \(\hat r\), so it tilts away from the axis.</p>`,
+String.raw`<p><b>Symmetry.</b> The element on the opposite side gives a \(d\vec B\) with the opposite perpendicular part, so only the axial parts survive: \(dB_x=dB\cdot\dfrac{a}{\sqrt{x^2+a^2}}\) (the angle between \(d\vec B\) and the axis equals the angle between \(\hat r\) and the plane of the loop).</p>`,
+String.raw`<p><b>(a) Integrate.</b> Everything is constant around the loop, and \(\oint dl=2\pi a\):
+\[B_x=\frac{\mu_0Ia}{4\pi(x^2+a^2)^{3/2}}\,2\pi a=\frac{\mu_0Ia^2}{2(x^2+a^2)^{3/2}}\]
+along the axis, direction by the right-hand rule (curl fingers with the current, thumb gives \(\vec B\)).</p>`,
+String.raw`<p><b>(b) Centre and N turns.</b> At \(x=0\): \(B=\dfrac{\mu_0I}{2a}\). \(N\) turns multiply by \(N\): \(B=\dfrac{\mu_0NIa^2}{2(x^2+a^2)^{3/2}}\).</p>`,
+String.raw`<p><b>(c) Far away.</b> For \(x\gg a\): \(B\approx\dfrac{\mu_0Ia^2}{2x^3}=\dfrac{\mu_0}{2\pi}\dfrac{I\pi a^2}{x^3}=\dfrac{\mu_0}{2\pi}\dfrac{\mu}{x^3}\). An electric dipole on its axis gives \(E=\dfrac{1}{2\pi\epsilon_0}\dfrac{p}{x^3}\): the same \(1/x^3\) shape with \(\mu_0\leftrightarrow1/\epsilon_0\), \(\mu\leftrightarrow p\). That is why a small loop is called a magnetic dipole.</p>`],
+ans:String.raw`(a) \(B=\dfrac{\mu_0Ia^2}{2(x^2+a^2)^{3/2}}\); (b) \(\mu_0I/2a\), times \(N\) for \(N\) turns; (c) \(\dfrac{\mu_0\mu}{2\pi x^3}\), like \(E=\dfrac{p}{2\pi\epsilon_0x^3}\)`,
+hint:String.raw`Same symmetry trick as the charged ring in D1: cancel the perpendicular parts first.`},
+
+{ref:"Derivation 17",title:"Ampère's law: thick wire, solenoid, toroid",size:"Derivation",
+q:String.raw`<p>State Ampère's law, then use it, with a sketch of each Amperian loop, to derive:</p><ol class="parts"><li>\(B(r)\) inside and outside a long straight wire of radius \(R\) with current \(I\) spread uniformly over its cross-section;</li><li>\(B\) inside a long solenoid with \(n\) turns per length;</li><li>\(B\) inside a toroid of \(N\) turns, at distance \(r\) from its centre, and outside it.</li></ol>`,
+steps:[String.raw`<p><b>The law.</b> \(\oint\vec B\cdot d\vec l=\mu_0I_{\text{encl}}\): the line integral of \(\vec B\) around any closed loop equals \(\mu_0\) times the current through any surface bounded by the loop, with sign by the right-hand rule. It always holds (for steady currents), but it gives \(B\) only when symmetry makes \(B\) constant along the loop.</p>`,
+String.raw`<p><b>(a) Thick wire.</b> By symmetry \(\vec B\) circles the axis with a size depending only on \(r\). Use a circle of radius \(r\): \(\oint=B\,2\pi r\). Outside, \(I_{\text{encl}}=I\): \(B=\dfrac{\mu_0I}{2\pi r}\). Inside, \(I_{\text{encl}}=I\,r^2/R^2\):
+\[B\,2\pi r=\mu_0I\frac{r^2}{R^2}\ \Rightarrow\ B=\frac{\mu_0Ir}{2\pi R^2}\]
+rising linearly to the surface value \(\mu_0I/2\pi R\), then falling as \(1/r\). Same shape as \(E\) for the uniform sphere in D3, but with \(1/r\) outside.</p>`,
+String.raw`<p><b>(b) Solenoid.</b> Inside a long solenoid \(\vec B\) is along the axis and uniform; outside it is nearly zero (the fields of the two sides of each turn cancel far from the coil). Take a rectangle with one side of length \(\ell\) inside, parallel to the axis, and one outside. Only the inside side contributes: \(B\ell=\mu_0(n\ell)I\), so \(B=\mu_0nI\), the same everywhere inside, not only on the axis.</p>`,
+String.raw`<p><b>(c) Toroid.</b> By symmetry \(\vec B\) circles the toroid's centre. A circle of radius \(r\) inside the windings is threaded by all \(N\) turns, each carrying \(I\) the same way: \(B\,2\pi r=\mu_0NI\Rightarrow B=\dfrac{\mu_0NI}{2\pi r}\). A circle outside the toroid (or in its central hole) encloses equal currents in both directions, or none: \(I_{\text{encl}}=0\) and \(B=0\).</p>`],
+ans:String.raw`(a) \(\mu_0Ir/2\pi R^2\) inside, \(\mu_0I/2\pi r\) outside; (b) \(B=\mu_0nI\); (c) \(\mu_0NI/2\pi r\) inside, 0 outside`,
+hint:String.raw`For each loop say why \(\vec B\) is parallel to it and of constant size, or zero, on each part.`},
+
+{ref:"Derivation 18",title:"Force between parallel wires, and the ampere",size:"Derivation",
+q:String.raw`<p>Two long parallel wires a distance \(d\) apart carry currents \(I_1\) and \(I_2\).</p><ol class="parts"><li>Derive the force per unit length on each wire.</li><li>Show with the right-hand rule that parallel currents attract and antiparallel currents repel.</li><li>Explain how this was used to define the ampere, and find the force per length for \(1\,\text{A}\) in each wire, \(1\,\text{m}\) apart.</li></ol>`,
+steps:[String.raw`<p><b>(a) Field of one, force on the other.</b> Wire 1 makes \(B_1=\dfrac{\mu_0I_1}{2\pi d}\) at wire 2 (from D15 or D17), perpendicular to wire 2. A length \(L\) of wire 2 feels \(F=I_2LB_1\):
+\[\frac FL=\frac{\mu_0I_1I_2}{2\pi d}\]
+Wire 1 feels the same size of force from wire 2: Newton's third law holds.</p>`,
+String.raw`<p><b>(b) Direction.</b> Put both currents along \(+z\), wire 1 at the origin, wire 2 at \(x=d\). At wire 2, \(\vec B_1\) points along \(+y\) (thumb along \(+z\), fingers curl from \(+x\) toward \(+y\)). \(\vec F=I_2\vec L\times\vec B_1\) with \(\hat k\times\hat\jmath=-\hat\imath\): toward wire 1, attraction. Reverse \(I_2\) and the force reverses: repulsion.</p>`,
+String.raw`<p><b>(c) The ampere.</b> With \(I_1=I_2=1\,\text{A}\), \(d=1\,\text{m}\) and \(\mu_0=4\pi\times10^{-7}\,\text{T}\cdot\text{m/A}\):
+\[\frac FL=\frac{4\pi\times10^{-7}}{2\pi}=2\times10^{-7}\,\text{N/m}\]
+For decades the ampere was defined as the current giving exactly this force. Since 2019 the SI fixes the electron charge instead, and \(\mu_0\) is measured, but it is still \(4\pi\times10^{-7}\) to about one part in \(10^{10}\).</p>`],
+ans:String.raw`(a) \(F/L=\mu_0I_1I_2/2\pi d\); (b) parallel attract, antiparallel repel; (c) \(2\times10^{-7}\,\text{N/m}\)`,
+hint:String.raw`Use the infinite-wire field at the other wire, then \(\vec F=I\vec L\times\vec B\).`},
+
+{ref:"Derivation 19",title:"State and explain: Coulomb, superposition, Gauss",size:"Derivation",
+q:String.raw`<p>Answer in words and equations.</p><ol class="parts"><li>State Coulomb's law and the principle of superposition.</li><li>State Gauss's law and say what each symbol means.</li><li>Show that Gauss's law holds for a point charge and a sphere, and explain why it also holds for any closed surface around the charge, and gives zero for a charge outside.</li><li>Gauss's law is always true. Why can't you use it to find the field of a finite rod or a dipole?</li><li>Explain why \(\vec E=0\) inside a conductor in equilibrium and why any excess charge sits on its surface.</li></ol>`,
+steps:[String.raw`<p><b>(a) Coulomb and superposition.</b> Two point charges at distance \(r\) exert \(\vec F=k\dfrac{q_1q_2}{r^2}\hat r\) on each other along the line joining them, repulsive for like signs, with \(k=1/4\pi\epsilon_0\). Superposition: the force (or field) from many charges is the vector sum of the forces from each one on its own; charges don't change each other's fields.</p>`,
+String.raw`<p><b>(b) Gauss.</b> \(\displaystyle\oint\vec E\cdot d\vec A=\frac{Q_{\text{encl}}}{\epsilon_0}\). The left side is the electric flux through a closed surface, with \(d\vec A\) pointing outward; \(Q_{\text{encl}}\) is the net charge inside the surface (charges outside don't count); \(\epsilon_0\) is the permittivity of free space.</p>`,
+String.raw`<p><b>(c) Point charge.</b> On a sphere of radius \(r\) around \(q\), \(E=kq/r^2\) is perpendicular to the surface and constant, so the flux is \(\dfrac{kq}{r^2}4\pi r^2=q/\epsilon_0\), independent of \(r\). Any other closed surface around \(q\) is crossed by the same field lines (the flux through each small patch equals \(kq\) times the solid angle it subtends, and the solid angles add to \(4\pi\)). A charge outside: every field line that enters leaves again, so the net flux is 0. By superposition the result holds for any set of charges.</p>`,
+String.raw`<p><b>(d) Why it's not always useful.</b> Gauss gives only the total flux, an integral of \(\vec E\). To pull \(E\) out of the integral you need a surface on which \(E\) is constant and perpendicular (or parallel) to the surface, which needs spherical, cylindrical or planar symmetry. A finite rod or a dipole has no such surface, so you integrate Coulomb's law instead (D2).</p>`,
+String.raw`<p><b>(e) Conductors.</b> A conductor has free charges. If \(\vec E\) were not zero inside, they would move, so in equilibrium \(\vec E=0\) everywhere in the metal. Then a Gaussian surface drawn just inside the surface has zero flux, so it encloses zero net charge: any excess charge must be on the surface.</p>`],
+ans:String.raw`(a) \(F=kq_1q_2/r^2\) along the line, fields add as vectors; (b) \(\oint\vec E\cdot d\vec A=Q_{\text{encl}}/\epsilon_0\); (c) flux \(q/\epsilon_0\) through any surface around \(q\), 0 if \(q\) is outside; (d) needs symmetry to take \(E\) out of the integral; (e) free charges move until \(E=0\); Gauss inside the metal then gives zero enclosed charge`,
+hint:String.raw`For "state and explain", one equation plus one sentence per symbol is what earns the points.`}
+]},
+
+"90.9":{
+idea:String.raw`<p>The second half of the course has its own set of "derive" and "state and explain" questions: Faraday's law on a sliding rod, the loop equations of RL, LC and RLC circuits, Maxwell's equations and the wave they predict, the optics conditions, and Einstein's postulates. This section writes each one out the way a marker wants to see it.</p>`,
+body:String.raw`<p>Exams from other sections of this course ask things like "write the energy of an RLC circuit, turn it into a differential equation and find the damped frequency", "show that power is dissipated only in the resistor", "derive the critical and Brewster angles" and "derive time dilation with a light clock". Each has a short standard route. Learn the route, and the marks follow.</p>
+<h3>How a derivation is marked</h3>
+<div class="note"><span class="lab">Five things a full-marks answer has</span><ol><li><b>State the law</b> (Faraday, Kirchhoff's loop rule, Snell, Einstein's postulates) as an equation, with what each symbol means.</li><li><b>Draw the figure</b>: the circuit with a chosen current direction, the loop and its normal, the rays and the angles from the normal, the two frames.</li><li><b>Set up</b>: the flux as a function of time, the loop equation, the path difference, the transformation.</li><li><b>Carry it out</b>: solve the differential equation, take the derivative, simplify.</li><li><b>Check</b>: units, a limit (\(R\to0\), \(v\ll c\), normal incidence), and the sign or direction by Lenz's law.</li></ol></div>
+<h3>Checklist: chapters 29 to 32</h3>
+<div class="tablewrap"><table class="t"><tr><th>Ch</th><th>Derivations to know from memory</th><th>Here</th></tr>
+<tr><td>29</td><td>motional emf \(BLv\) and the force and power on a sliding rod; a \(B(t)\) that keeps the flux constant; induced \(E\) inside and outside a solenoid; displacement current</td><td>F1, F2, F10</td></tr>
+<tr><td>30</td><td>\(L\) of a solenoid and a toroid; \(U=\tfrac12LI^2\) and \(u=B^2/2\mu_0\); RL growth and decay; LC oscillation; damped RLC and \(\omega'\)</td><td>F3 to F6</td></tr>
+<tr><td>31</td><td>impedance and phase from phasors; the three cases \(X_L\gt X_C\), \(=\), \(\lt\); power only in \(R\); transformer ratios</td><td>F7 to F9</td></tr>
+<tr><td>32</td><td>Maxwell's equations in words; the wave equation, \(c=1/\sqrt{\epsilon_0\mu_0}\) and \(E=cB\); Poynting vector, intensity and radiation pressure</td><td>F10 to F12</td></tr></table></div>
+<h3>Checklist: chapters 33 to 37 and quantum</h3>
+<div class="tablewrap"><table class="t"><tr><th>Ch</th><th>Derivations to know from memory</th><th>Here</th></tr>
+<tr><td>33</td><td>critical angle; Brewster angle and why the reflected light is polarized</td><td>F13</td></tr>
+<tr><td>35</td><td>double-slit maxima, minima and \(I=I_0\cos^2(\phi/2)\); thin-film conditions with phase shifts; Michelson fringe counting</td><td>F14, F16, F18</td></tr>
+<tr><td>36</td><td>single-slit minima and intensity; grating resolving power \(Nm\)</td><td>F15, F17</td></tr>
+<tr><td>37</td><td>postulates; time dilation from a light clock; muons; velocity addition from the Lorentz transformation; \(E^2=(pc)^2+(mc^2)^2\)</td><td>F19 to F21</td></tr>
+<tr><td>QC</td><td>\(H^2=I\); a CNOT on \(|+\rangle|0\rangle\) makes a Bell state; showing it is entangled</td><td>F22</td></tr></table></div>
+<h3>How to use this section</h3>
+<p>Write each derivation on paper from a blank page before opening the steps, then compare line by line, including the sentences of reasoning. Redo the ones you missed a few days later. Do them alongside the mock finals (90.4, 90.5, 90.7): the mocks train speed with numbers, these train the "show that" questions.</p>`,
+ptitle:"Derivations",
+problems:[
+{ref:"Derivation F1",title:"A sliding rod, and a field that cancels its emf",size:"Derivation",
+q:String.raw`<p>A rod of length \(L\) and mass \(m\) slides without friction on two parallel rails joined at the left by a resistor \(R\). A uniform field \(\vec B\) points into the page. The rod is a distance \(x\) from the resistor.</p>
+<figure class="figure"><svg viewBox="0 0 340 190" role="img" aria-label="Two horizontal rails joined by a resistor on the left, a vertical rod on the right moving right with velocity v, and a magnetic field into the page shown by crosses">
+<line class="s" x1="40" y1="40" x2="320" y2="40"/><line class="s" x1="40" y1="150" x2="320" y2="150"/>
+<polyline class="s" points="40,40 40,70 32,75 48,85 32,95 48,105 32,115 40,120 40,150"/><text x="12" y="99">R</text>
+<line class="a" x1="220" y1="34" x2="220" y2="156"/><text x="226" y="132">L</text>
+<line class="a" x1="226" y1="95" x2="264" y2="95"/><path class="af" d="M274,95 L263,90 L263,100 Z"/><text x="262" y="86">v</text>
+<text x="90" y="72">×</text><text x="150" y="72">×</text><text x="290" y="72">×</text><text x="90" y="128">×</text><text x="150" y="128">×</text><text x="290" y="128">×</text>
+<line class="m" x1="40" y1="168" x2="220" y2="168"/><text x="126" y="182">x</text></svg><figcaption>\(\vec B\) into the page; the circuit's area is \(Lx\).</figcaption></figure>
+<ol class="parts"><li>The rod moves at constant speed \(v\) in a constant \(B\). Derive the emf, the current and its direction, and the force needed to keep \(v\) constant. Show the power you supply equals \(I^2R\).</li><li>The rod is given speed \(v_0\) and released. Find \(v(t)\).</li><li>Now the rod moves at constant \(v\), starting at \(x_0\) at \(t=0\). Find \(B(t)\), with \(B(0)=B_0\), so that no current ever flows.</li></ol>`,
+steps:[String.raw`<p><b>State the law.</b> Faraday: \(\mathcal E=-\dfrac{d\Phi_B}{dt}\), with \(\Phi_B=\int\vec B\cdot d\vec A\). Here \(\Phi_B=BLx\) (taking the normal into the page).</p>`,
+String.raw`<p><b>(a) Emf and current.</b> \(|\mathcal E|=BL\dfrac{dx}{dt}=BLv\), so \(I=\dfrac{BLv}{R}\). The inward flux grows, so the induced current makes outward field inside the loop: counterclockwise (up through the rod). The force on the rod is \(ILB=\dfrac{B^2L^2v}{R}\), and by \(\vec F=I\vec L\times\vec B\) it points left, opposing the motion (Lenz). You must push with that force, so your power is
+\[Fv=\frac{B^2L^2v^2}{R}=\left(\frac{BLv}{R}\right)^2R=I^2R\]
+All your work turns into heat in \(R\).</p>`,
+String.raw`<p><b>(b) Released rod.</b> Only the magnetic force acts: \(m\dfrac{dv}{dt}=-\dfrac{B^2L^2}{R}v\). So
+\[v(t)=v_0e^{-t/\tau},\qquad\tau=\frac{mR}{B^2L^2}\]
+It coasts a total distance \(v_0\tau\), and all its kinetic energy \(\tfrac12mv_0^2\) becomes heat.</p>`,
+String.raw`<p><b>(c) Constant flux means zero emf.</b> Now both \(B\) and \(x\) change, and Faraday uses the total change: \(\mathcal E=-L\left(x\dfrac{dB}{dt}+Bv\right)\). For it to vanish at all times the flux must stay at its starting value:
+\[B(t)\,L(x_0+vt)=B_0Lx_0\ \Rightarrow\ B(t)=\frac{B_0x_0}{x_0+vt}\]
+Check: \(x\,dB/dt=-B_0x_0v/(x_0+vt)=-Bv\), so the two terms cancel. The motional emf is exactly cancelled by the emf from the falling field.</p>`],
+ans:String.raw`(a) \(\mathcal E=BLv\), \(I=BLv/R\) counterclockwise, \(F=B^2L^2v/R\), \(Fv=I^2R\); (b) \(v=v_0e^{-B^2L^2t/mR}\); (c) \(B(t)=\dfrac{B_0x_0}{x_0+vt}\)`,
+hint:String.raw`Write the flux as a function of time first; every part follows from \(\mathcal E=-d\Phi_B/dt\).`},
+
+{ref:"Derivation F2",title:"Induced E inside and outside a solenoid",size:"Derivation",
+q:String.raw`<p>A long solenoid of radius \(R\) has a uniform field \(B(t)\) along its axis, growing at the rate \(dB/dt\).</p><ol class="parts"><li>Use Faraday's law to derive the induced electric field at distance \(r\) from the axis, inside and outside.</li><li>Explain why this field cannot be written as \(-\nabla V\).</li><li>For \(R=3.00\,\text{cm}\) and \(dB/dt=0.0500\,\text{T/s}\), find \(E\) at \(r=2.00\,\text{cm}\) and \(r=6.00\,\text{cm}\).</li></ol>`,
+steps:[String.raw`<p><b>Law and symmetry.</b> Faraday in field form: \(\oint\vec E\cdot d\vec l=-\dfrac{d\Phi_B}{dt}\). The setup is symmetric about the axis, so \(\vec E\) circles the axis with a size that depends only on \(r\). Use a circle of radius \(r\): \(\oint\vec E\cdot d\vec l=E\,2\pi r\).</p>`,
+String.raw`<p><b>(a) Inside and outside.</b> Inside, the flux through the circle is \(\pi r^2B\); outside, only the solenoid's cross-section has field, so it is \(\pi R^2B\):
+\[E=\frac r2\frac{dB}{dt}\ (r\lt R),\qquad E=\frac{R^2}{2r}\frac{dB}{dt}\ (r\gt R)\]
+Both give \(\tfrac R2\dfrac{dB}{dt}\) at \(r=R\). The direction opposes the change (Lenz): if \(\vec B\) points out of the page and grows, \(\vec E\) circles clockwise.</p>`,
+String.raw`<p><b>(b) Not conservative.</b> The line integral of \(\vec E\) around a closed circle is not zero (it equals the emf). For a field \(-\nabla V\) every closed loop integral would be zero, so no potential exists. The field lines are closed circles with no charges at their ends.</p>`,
+String.raw`<p><b>(c) Numbers.</b> \(r=2.00\,\text{cm}\): \(E=\tfrac{0.0200}{2}(0.0500)=5.00\times10^{-4}\,\text{V/m}\). \(r=6.00\,\text{cm}\): \(E=\dfrac{(0.0300)^2}{2(0.0600)}(0.0500)=3.75\times10^{-4}\,\text{V/m}\). There is an electric field outside even though \(B=0\) there.</p>`],
+ans:String.raw`(a) \(E=\dfrac r2\dfrac{dB}{dt}\) inside, \(\dfrac{R^2}{2r}\dfrac{dB}{dt}\) outside, circling the axis; (b) \(\oint\vec E\cdot d\vec l\neq0\); (c) \(5.00\times10^{-4}\,\text{V/m}\) and \(3.75\times10^{-4}\,\text{V/m}\)`,
+hint:String.raw`Same idea as Ampère's law for a thick wire: a circle, \(E\) constant on it, then count the flux inside.`},
+
+{ref:"Derivation F3",title:"Self-inductance of a solenoid and a toroid",size:"Derivation",
+q:String.raw`<ol class="parts"><li>Derive \(L\) for a long solenoid of \(N\) turns, length \(\ell\), cross-section \(A\).</li><li>Derive \(L\) for a toroid of \(N\) turns with a rectangular cross-section: inner radius \(a\), outer radius \(b\), height \(h\). Show it reduces to the solenoid formula when \(b-a\) is small.</li><li>Evaluate (b) for \(N=500\), \(a=5.00\,\text{cm}\), \(b=8.00\,\text{cm}\), \(h=2.00\,\text{cm}\).</li></ol>`,
+steps:[String.raw`<p><b>Definition.</b> \(L=\dfrac{N\Phi_B}{I}\), where \(\Phi_B\) is the flux through one turn. Recipe: assume a current \(I\), find \(B\) (Ampère), find the flux per turn, multiply by \(N\), divide by \(I\).</p>`,
+String.raw`<p><b>(a) Solenoid.</b> \(B=\mu_0\dfrac N\ell I\), so \(\Phi_B=BA\) and
+\[L=\frac{N}{I}\cdot\frac{\mu_0NIA}{\ell}=\frac{\mu_0N^2A}{\ell}\]</p>`,
+String.raw`<p><b>(b) Toroid.</b> Inside, \(B=\dfrac{\mu_0NI}{2\pi r}\) varies with \(r\), so integrate over the cross-section in strips of area \(h\,dr\):
+\[\Phi_B=\int_a^b\frac{\mu_0NI}{2\pi r}h\,dr=\frac{\mu_0NIh}{2\pi}\ln\frac ba\ \Rightarrow\ L=\frac{\mu_0N^2h}{2\pi}\ln\frac ba\]
+If \(b-a\ll a\), \(\ln(b/a)\approx(b-a)/a\), so \(L\approx\dfrac{\mu_0N^2(b-a)h}{2\pi a}=\dfrac{\mu_0N^2A}{\ell}\) with \(A=(b-a)h\) and \(\ell=2\pi a\): a solenoid bent into a ring.</p>`,
+String.raw`<p><b>(c) Numbers.</b> \(L=\dfrac{(4\pi\times10^{-7})(500)^2(0.0200)}{2\pi}\ln1.60=4.70\times10^{-4}\,\text{H}=0.470\,\text{mH}\).</p>`],
+ans:String.raw`(a) \(\mu_0N^2A/\ell\); (b) \(\dfrac{\mu_0N^2h}{2\pi}\ln\dfrac ba\to\dfrac{\mu_0N^2A}{\ell}\); (c) \(4.70\times10^{-4}\,\text{H}\)`,
+hint:String.raw`\(L=N\Phi_B/I\); in the toroid \(B\) depends on \(r\), so the flux is an integral.`},
+
+{ref:"Derivation F4",title:"Magnetic energy and u = B²/2μ₀",size:"Derivation",
+q:String.raw`<ol class="parts"><li>Show that the work needed to build up a current \(I\) in an inductor \(L\) is \(\tfrac12LI^2\).</li><li>For a long solenoid, show that this is \(\dfrac{B^2}{2\mu_0}\) times the volume inside.</li><li>Check with the toroid of F3: integrate \(B^2/2\mu_0\) over its volume and compare with \(\tfrac12LI^2\).</li><li>Find the energy density of a \(1.00\,\text{T}\) field.</li></ol>`,
+steps:[String.raw`<p><b>(a) Work against the back emf.</b> While the current grows, the inductor has voltage \(L\,di/dt\) opposing it, so the source delivers power \(P=Li\dfrac{di}{dt}\) into it. Then
+\[U=\int_0^I Li\,di=\frac12LI^2\]
+It is stored, not lost: it comes back when the current falls.</p>`,
+String.raw`<p><b>(b) Solenoid.</b> With \(L=\mu_0N^2A/\ell\) and \(B=\mu_0NI/\ell\), so \(I=B\ell/\mu_0N\):
+\[U=\frac12\frac{\mu_0N^2A}{\ell}\cdot\frac{B^2\ell^2}{\mu_0^2N^2}=\frac{B^2}{2\mu_0}(A\ell)\]
+\(A\ell\) is the volume with field in it, so \(u=\dfrac{B^2}{2\mu_0}\), the magnetic partner of \(u=\tfrac12\epsilon_0E^2\).</p>`,
+String.raw`<p><b>(c) Toroid.</b> A shell of radius \(r\) has volume \(2\pi rh\,dr\):
+\[U=\int_a^b\frac{1}{2\mu_0}\left(\frac{\mu_0NI}{2\pi r}\right)^22\pi rh\,dr=\frac{\mu_0N^2I^2h}{4\pi}\ln\frac ba\]
+which is \(\tfrac12LI^2\) with \(L=\dfrac{\mu_0N^2h}{2\pi}\ln\dfrac ba\). Both pictures agree.</p>`,
+String.raw`<p><b>(d) Number.</b> \(u=\dfrac{(1.00)^2}{2(4\pi\times10^{-7})}=3.98\times10^5\,\text{J/m}^3\).</p>`],
+ans:String.raw`(a) \(U=\tfrac12LI^2\); (b) \(u=B^2/2\mu_0\); (c) \(\dfrac{\mu_0N^2I^2h}{4\pi}\ln\dfrac ba=\tfrac12LI^2\); (d) \(3.98\times10^5\,\text{J/m}^3\)`,
+hint:String.raw`Power into an inductor is \(i\) times \(L\,di/dt\).`},
+
+{ref:"Derivation F5",title:"An RL circuit from its loop equation",size:"Derivation",
+q:String.raw`<p>An ideal battery \(\mathcal E\), a resistor \(R\) and an inductor \(L\) are connected in series at \(t=0\).</p><ol class="parts"><li>Write the loop equation and solve it for \(i(t)\). What is the time constant, and how long to reach half the final current?</li><li>After a long time the battery is replaced by a wire. Find \(i(t)\).</li><li>Show that the heat produced in \(R\) during the decay equals the energy that was in the inductor.</li></ol>`,
+steps:[String.raw`<p><b>(a) Loop rule.</b> Going around with the current, the inductor drop is \(L\,di/dt\): \(\mathcal E-iR-L\dfrac{di}{dt}=0\). Separate:
+\[\frac{di}{\mathcal E/R-i}=\frac RL\,dt\ \Rightarrow\ i(t)=\frac{\mathcal E}{R}\left(1-e^{-t/\tau}\right),\quad\tau=\frac LR\]
+using \(i(0)=0\) (an inductor's current can't jump).</p>`,
+String.raw`<p><b>Half the final current.</b> \(1-e^{-t/\tau}=\tfrac12\Rightarrow t=\tau\ln2=0.693\,L/R\). At \(t=0\) all of \(\mathcal E\) is across \(L\); at long times the inductor is just a wire and \(i=\mathcal E/R\).</p>`,
+String.raw`<p><b>(b) Decay.</b> Now \(-iR-L\,di/dt=0\), so \(di/i=-dt/\tau\) and \(i(t)=I_0e^{-t/\tau}\) with \(I_0=\mathcal E/R\). The inductor keeps the current going, in the same direction, while it gives up its energy.</p>`,
+String.raw`<p><b>(c) Energy.</b> \[\int_0^\infty i^2R\,dt=I_0^2R\int_0^\infty e^{-2Rt/L}dt=I_0^2R\frac{L}{2R}=\frac12LI_0^2\]
+Exactly the stored energy, as conservation demands.</p>`],
+ans:String.raw`(a) \(i=(\mathcal E/R)(1-e^{-Rt/L})\), \(\tau=L/R\), half at \(\tau\ln2\); (b) \(i=I_0e^{-Rt/L}\); (c) \(\int i^2R\,dt=\tfrac12LI_0^2\)`,
+hint:String.raw`It is the RC derivation (90.8, D11) with \(q\to i\), \(1/C\to R\), \(R\to L\).`},
+
+{ref:"Derivation F6",title:"LC oscillation and the damped RLC circuit",size:"Derivation",
+q:String.raw`<ol class="parts"><li>A charged capacitor \(C\) is connected to an inductor \(L\). Write the total energy, use its conservation to get a differential equation for \(q(t)\), and find the angular frequency.</li><li>A resistor \(R\) is added in series. Use the rate of energy loss to get the new differential equation, and show that for small \(R\) the charge oscillates with \(\omega'=\sqrt{\dfrac1{LC}-\dfrac{R^2}{4L^2}}\) inside a decaying envelope.</li><li>For what \(R\) does the oscillation disappear?</li></ol>`,
+steps:[String.raw`<p><b>(a) Energy.</b> \(U=\dfrac{q^2}{2C}+\dfrac12Li^2\) with \(i=dq/dt\). With no resistance \(dU/dt=0\):
+\[\frac qC\frac{dq}{dt}+Li\frac{di}{dt}=i\left(\frac qC+L\frac{d^2q}{dt^2}\right)=0\ \Rightarrow\ \frac{d^2q}{dt^2}=-\frac{1}{LC}q\]
+the equation of a mass on a spring. So \(q=Q\cos(\omega t+\phi)\) with \(\omega=1/\sqrt{LC}\). Energy sloshes between \(C\) (charge) and \(L\) (current), like potential and kinetic energy.</p>`,
+String.raw`<p><b>(b) Energy now leaks out.</b> \(dU/dt=-i^2R\), so \(i\left(\dfrac qC+L\ddot q\right)=-i^2R\), which gives
+\[L\frac{d^2q}{dt^2}+R\frac{dq}{dt}+\frac qC=0\]
+(the same as Kirchhoff's loop rule around the circuit).</p>`,
+String.raw`<p><b>Solve.</b> Try \(q=e^{st}\): \(Ls^2+Rs+1/C=0\), so \(s=-\dfrac R{2L}\pm\sqrt{\dfrac{R^2}{4L^2}-\dfrac1{LC}}\). For small \(R\) the root is complex, \(s=-\dfrac R{2L}\pm i\omega'\), and the real solution is
+\[q(t)=Qe^{-Rt/2L}\cos(\omega't+\phi),\qquad\omega'=\sqrt{\frac1{LC}-\frac{R^2}{4L^2}}\]
+Check: \(R\to0\) gives back \(\omega=1/\sqrt{LC}\).</p>`,
+String.raw`<p><b>(c) Critical damping.</b> Oscillation stops when \(\omega'=0\): \(R^2=4L/C\), i.e. \(R=2\sqrt{L/C}\). Larger \(R\) (overdamped) gives a slow decay with no swings.</p>`],
+ans:String.raw`(a) \(\ddot q=-q/LC\), \(\omega=1/\sqrt{LC}\); (b) \(L\ddot q+R\dot q+q/C=0\), \(q=Qe^{-Rt/2L}\cos(\omega't+\phi)\), \(\omega'=\sqrt{1/LC-R^2/4L^2}\); (c) \(R=2\sqrt{L/C}\)`,
+hint:String.raw`Differentiate the total energy and factor out \(i\).`},
+
+{ref:"Derivation F7",title:"The driven series RLC circuit",size:"Derivation",
+q:String.raw`<p>A source \(v=V\cos(\omega t+\phi)\) drives \(R\), \(L\) and \(C\) in series, with current \(i=I\cos\omega t\).</p><ol class="parts"><li>Use a phasor diagram to derive \(V=IZ\) with \(Z=\sqrt{R^2+(X_L-X_C)^2}\) and \(\tan\phi=(X_L-X_C)/R\).</li><li>Describe the three cases \(X_L\gt X_C\), \(X_L=X_C\), \(X_L\lt X_C\): the sign of \(\phi\), what the circuit acts like, and a sketch of \(i(t)\) against \(v(t)\).</li><li>Show the current amplitude is largest at \(\omega_0=1/\sqrt{LC}\).</li></ol>`,
+steps:[String.raw`<p><b>Each element's voltage.</b> The same current flows through all three. \(v_R=IR\cos\omega t\): in phase with \(i\). \(v_L=L\,di/dt=IX_L\cos(\omega t+90^\circ)\), \(X_L=\omega L\): leads \(i\) by \(90^\circ\). \(v_C=q/C=IX_C\cos(\omega t-90^\circ)\), \(X_C=1/\omega C\): lags \(i\) by \(90^\circ\).</p>`,
+String.raw`<p><b>(a) Add the phasors.</b> Draw the current phasor along the horizontal. \(V_R=IR\) lies along it, \(V_L=IX_L\) points up and \(V_C=IX_C\) points down. The source phasor is their vector sum: horizontal part \(IR\), vertical part \(I(X_L-X_C)\). So
+\[V=I\sqrt{R^2+(X_L-X_C)^2}=IZ,\qquad\tan\phi=\frac{X_L-X_C}{R}\]</p>`,
+String.raw`<p><b>(b) Three cases.</b> \(X_L\gt X_C\) (above resonance): \(\phi\gt0\), the source voltage leads the current, the circuit is inductive; on a sketch the current curve reaches its peak a time \(\phi/\omega\) after the voltage peak. \(X_L=X_C\): \(\phi=0\), \(Z=R\), current and voltage peak together, the reactances cancel. \(X_L\lt X_C\) (below resonance): \(\phi\lt0\), the current leads the voltage, the circuit is capacitive; the current peaks first.</p>`,
+String.raw`<p><b>(c) Resonance.</b> \(I=V/Z\) is largest when \(Z\) is smallest. \(R\) is fixed, so minimise \((X_L-X_C)^2\): it is zero when \(\omega L=1/\omega C\), so \(\omega_0=1/\sqrt{LC}\) and \(I_{\max}=V/R\). This is the same \(\omega\) as free LC oscillation (F6): driving at the natural frequency gives the biggest response.</p>`],
+ans:String.raw`(a) \(Z=\sqrt{R^2+(X_L-X_C)^2}\), \(\tan\phi=(X_L-X_C)/R\); (b) \(\phi\gt0\) inductive, voltage leads; \(\phi=0\), \(Z=R\); \(\phi\lt0\) capacitive, current leads; (c) \(\omega_0=1/\sqrt{LC}\), \(I=V/R\)`,
+hint:String.raw`ELI the ICE man: in an inductor (L) voltage E leads I; in a capacitor (C) I leads E.`},
+
+{ref:"Derivation F8",title:"AC power: only the resistor takes energy",size:"Derivation",
+q:String.raw`<p>In the series RLC circuit of F7, \(i=I\cos\omega t\).</p><ol class="parts"><li>Show that the rms value of a sinusoid is its amplitude over \(\sqrt2\).</li><li>Find the average power into \(R\), into \(L\) and into \(C\).</li><li>Show that the average power from the source is \(P_{\text{av}}=I_{\text{rms}}V_{\text{rms}}\cos\phi=I_{\text{rms}}^2R\).</li></ol>`,
+steps:[String.raw`<p><b>(a) rms.</b> \(I_{\text{rms}}=\sqrt{\langle i^2\rangle}\). Over a cycle \(\langle\cos^2\omega t\rangle=\tfrac12\) (since \(\cos^2=\tfrac12(1+\cos2\omega t)\) and the second term averages to zero), so \(I_{\text{rms}}=I/\sqrt2\), and likewise \(V_{\text{rms}}=V/\sqrt2\).</p>`,
+String.raw`<p><b>(b) Element by element.</b> Resistor: \(p=i^2R=I^2R\cos^2\omega t\), average \(\tfrac12I^2R=I_{\text{rms}}^2R\). Inductor: \(p=iv_L=I\cos\omega t\cdot(-IX_L\sin\omega t)=-\tfrac12I^2X_L\sin2\omega t\), average 0. Capacitor: \(p=+\tfrac12I^2X_C\sin2\omega t\), average 0. \(L\) and \(C\) store energy for a quarter cycle and give it back the next.</p>`,
+String.raw`<p><b>(c) From the source.</b> \(p=vi=VI\cos(\omega t+\phi)\cos\omega t=VI\left[\cos^2\omega t\cos\phi-\cos\omega t\sin\omega t\sin\phi\right]\). The second term averages to zero, so
+\[P_{\text{av}}=\tfrac12VI\cos\phi=V_{\text{rms}}I_{\text{rms}}\cos\phi\]
+From the phasor triangle \(\cos\phi=R/Z\) and \(V_{\text{rms}}=I_{\text{rms}}Z\), so \(P_{\text{av}}=I_{\text{rms}}Z\cdot I_{\text{rms}}\cdot\dfrac RZ=I_{\text{rms}}^2R\): all of it ends up in the resistor, matching (b).</p>`],
+ans:String.raw`(a) \(I_{\text{rms}}=I/\sqrt2\); (b) \(I_{\text{rms}}^2R\), 0, 0; (c) \(P_{\text{av}}=V_{\text{rms}}I_{\text{rms}}\cos\phi=I_{\text{rms}}^2R\) since \(\cos\phi=R/Z\)`,
+hint:String.raw`\(\langle\cos^2\rangle=\tfrac12\) and \(\langle\sin\cos\rangle=0\) over a full cycle.`},
+
+{ref:"Derivation F9",title:"Transformer ratios",size:"Derivation",
+q:String.raw`<p>An ideal transformer has \(N_1\) primary turns and \(N_2\) secondary turns on a shared iron core.</p><ol class="parts"><li>Use Faraday's law to show \(V_2/V_1=N_2/N_1\).</li><li>Use energy conservation to find \(I_2/I_1\).</li><li>A resistor \(R\) is connected to the secondary. Show that the primary circuit sees a resistance \(R(N_1/N_2)^2\).</li><li>A 120 V supply feeds a \(10:1\) step-down transformer with a \(6.00\,\Omega\) load. Find \(V_2\), \(I_2\), \(I_1\) and the effective resistance.</li></ol>`,
+steps:[String.raw`<p><b>(a) Same flux per turn.</b> The core guides all the flux, so each turn of either coil has the same \(\Phi_B(t)\). Faraday: \(\mathcal E_1=-N_1\dfrac{d\Phi_B}{dt}\), \(\mathcal E_2=-N_2\dfrac{d\Phi_B}{dt}\). With no winding resistance the terminal voltages equal the emfs, so \(\dfrac{V_2}{V_1}=\dfrac{N_2}{N_1}\).</p>`,
+String.raw`<p><b>(b) Power in equals power out.</b> An ideal transformer loses nothing: \(V_1I_1=V_2I_2\), so \(\dfrac{I_2}{I_1}=\dfrac{V_1}{V_2}=\dfrac{N_1}{N_2}\). Stepping voltage up steps current down.</p>`,
+String.raw`<p><b>(c) Reflected resistance.</b> \(I_2=V_2/R\). Then \(R_{\text{eff}}=\dfrac{V_1}{I_1}=\dfrac{V_2N_1/N_2}{I_2N_2/N_1}=R\left(\dfrac{N_1}{N_2}\right)^2\).</p>`,
+String.raw`<p><b>(d) Numbers.</b> \(V_2=12.0\,\text{V}\), \(I_2=12.0/6.00=2.00\,\text{A}\), \(I_1=2.00/10=0.200\,\text{A}\), \(R_{\text{eff}}=6.00\times100=600\,\Omega\) (check: \(120/0.200=600\,\Omega\)).</p>`],
+ans:String.raw`(a) \(V_2/V_1=N_2/N_1\); (b) \(I_2/I_1=N_1/N_2\); (c) \(R(N_1/N_2)^2\); (d) \(12.0\,\text{V}\), \(2.00\,\text{A}\), \(0.200\,\text{A}\), \(600\,\Omega\)`,
+hint:String.raw`Both coils link the same flux; only the number of turns differs.`},
+
+{ref:"Derivation F10",title:"State and explain Maxwell's equations",size:"Derivation",
+q:String.raw`<ol class="parts"><li>Write Gauss's law for \(\vec E\), Gauss's law for \(\vec B\), Faraday's law and the Ampère-Maxwell law in integral form, and say in one sentence what each means.</li><li>Why is \(\oint\vec B\cdot d\vec A=0\) for every closed surface?</li><li>What is displacement current, and why was it needed?</li><li>A parallel-plate capacitor with circular plates of radius \(R\) is charging with current \(i_C\). Show the displacement current between the plates equals \(i_C\), and find \(B\) at distance \(r\lt R\) from the axis between the plates.</li></ol>`,
+steps:[String.raw`<p><b>(a) The four equations.</b>
+\[\begin{aligned}&\oint\vec E\cdot d\vec A=\frac{Q_{\text{encl}}}{\epsilon_0}\\&\oint\vec B\cdot d\vec A=0\\&\oint\vec E\cdot d\vec l=-\frac{d\Phi_B}{dt}\\&\oint\vec B\cdot d\vec l=\mu_0\left(i_C+\epsilon_0\frac{d\Phi_E}{dt}\right)\end{aligned}\]
+Charges are the sources of \(\vec E\). There are no magnetic charges. A changing magnetic flux makes a circulating \(\vec E\) (an emf). Currents and a changing electric flux make a circulating \(\vec B\).</p>`,
+String.raw`<p><b>(b) No monopoles.</b> Every magnetic field line closes on itself (out of the north end of a magnet, back in at the south end and through the inside), so every line that enters a closed surface also leaves it. Cutting a magnet only makes two smaller dipoles; no isolated north or south pole has ever been found.</p>`,
+String.raw`<p><b>(c) Displacement current.</b> \(i_D=\epsilon_0\,d\Phi_E/dt\). Without it, Ampère's law fails for a charging capacitor: a loop around the wire gives \(\mu_0i_C\) if you use a flat surface the wire pierces, but 0 if you use a bulging surface that passes between the plates, where no charge flows. Adding \(i_D\) makes both surfaces give the same answer, and it is what lets a changing \(\vec E\) create \(\vec B\), which is why light exists (F11).</p>`,
+String.raw`<p><b>(d) Capacitor.</b> Between the plates \(E=q/\epsilon_0A\), so \(\Phi_E=q/\epsilon_0\) and \(i_D=\epsilon_0\dfrac{d}{dt}\dfrac{q}{\epsilon_0}=\dfrac{dq}{dt}=i_C\). For a circle of radius \(r\lt R\), only the fraction \(r^2/R^2\) of \(i_D\) passes through it:
+\[B\,2\pi r=\mu_0i_C\frac{r^2}{R^2}\ \Rightarrow\ B=\frac{\mu_0i_Cr}{2\pi R^2}\]
+the same form as inside a thick wire.</p>`],
+ans:String.raw`(a) the four laws above; (b) magnetic field lines always close, no monopoles; (c) \(i_D=\epsilon_0\,d\Phi_E/dt\), needed so Ampère's law is consistent for a charging capacitor; (d) \(i_D=i_C\), \(B=\mu_0i_Cr/2\pi R^2\)`,
+hint:String.raw`For each law: what is the source, and what does it make?`},
+
+{ref:"Derivation F11",title:"The wave equation and c = 1/√(ε₀μ₀)",size:"Derivation",
+q:String.raw`<p>In empty space a plane wave travels along \(x\), with \(\vec E=E_y(x,t)\hat\jmath\) and \(\vec B=B_z(x,t)\hat k\).</p><ol class="parts"><li>Apply Faraday's law to a thin rectangle in the \(xy\)-plane and the Ampère-Maxwell law to a thin rectangle in the \(xz\)-plane to get two first-order equations.</li><li>Combine them into a wave equation and read off the speed.</li><li>For \(E_y=E_{\max}\cos(kx-\omega t)\), show \(E_{\max}=cB_{\max}\). Evaluate \(c\).</li></ol>`,
+steps:[String.raw`<p><b>(a) Faraday on a rectangle in the \(xy\)-plane</b> (width \(\Delta x\), height \(a\), normal \(+z\)). Only the two vertical sides contribute: \(\oint\vec E\cdot d\vec l=[E_y(x+\Delta x)-E_y(x)]a\). The flux is \(B_za\Delta x\). Faraday gives \(\dfrac{\partial E_y}{\partial x}\Delta x\,a=-\dfrac{\partial B_z}{\partial t}a\Delta x\):
+\[\frac{\partial E_y}{\partial x}=-\frac{\partial B_z}{\partial t}\]</p>`,
+String.raw`<p><b>Ampère-Maxwell on a rectangle in the \(xz\)-plane</b> (normal \(+y\), no conduction current). Going around it, \(\oint\vec B\cdot d\vec l=-[B_z(x+\Delta x)-B_z(x)]a\), and the electric flux is \(E_ya\Delta x\):
+\[-\frac{\partial B_z}{\partial x}=\epsilon_0\mu_0\frac{\partial E_y}{\partial t}\]</p>`,
+String.raw`<p><b>(b) Combine.</b> Differentiate the first with respect to \(x\) and the second with respect to \(t\), and eliminate \(B_z\):
+\[\frac{\partial^2E_y}{\partial x^2}=\epsilon_0\mu_0\frac{\partial^2E_y}{\partial t^2}\]
+This is the wave equation \(\partial_x^2y=\dfrac1{v^2}\partial_t^2y\), so the wave speed is \(v=\dfrac1{\sqrt{\epsilon_0\mu_0}}\).</p>`,
+String.raw`<p><b>(c) Amplitudes.</b> Put \(E_y=E_{\max}\cos(kx-\omega t)\), \(B_z=B_{\max}\cos(kx-\omega t)\) into the Faraday equation: \(-kE_{\max}\sin=-\omega B_{\max}\sin\), so \(E_{\max}=\dfrac\omega kB_{\max}=cB_{\max}\). Numerically
+\[c=\frac1{\sqrt{(8.85\times10^{-12})(4\pi\times10^{-7})}}=3.00\times10^8\,\text{m/s}\]
+the measured speed of light: this is how Maxwell concluded that light is an electromagnetic wave.</p>`],
+ans:String.raw`(a) \(\partial_xE_y=-\partial_tB_z\), \(-\partial_xB_z=\epsilon_0\mu_0\partial_tE_y\); (b) \(\partial_x^2E_y=\epsilon_0\mu_0\partial_t^2E_y\), \(v=1/\sqrt{\epsilon_0\mu_0}\); (c) \(E=cB\), \(c=3.00\times10^8\,\text{m/s}\)`,
+hint:String.raw`On each thin rectangle only the two short sides perpendicular to \(x\) contribute to the line integral.`},
+
+{ref:"Derivation F12",title:"Poynting vector, intensity and radiation pressure",size:"Derivation",
+q:String.raw`<p>A sinusoidal plane wave has amplitudes \(E_{\max}\) and \(B_{\max}=E_{\max}/c\).</p><ol class="parts"><li>Show the electric and magnetic energy densities are equal, and the total is \(u=\epsilon_0E^2\).</li><li>By counting the energy that crosses an area in time \(dt\), show the energy flow per area is \(S=EB/\mu_0\), and the intensity is \(I=\tfrac12\epsilon_0cE_{\max}^2\).</li><li>Using momentum \(=\) energy\(/c\), show the radiation pressure is \(I/c\) on an absorber and \(2I/c\) on a mirror.</li><li>For sunlight of \(1.40\,\text{kW/m}^2\), find \(E_{\max}\), \(B_{\max}\) and the pressure on a black surface.</li></ol>`,
+steps:[String.raw`<p><b>(a) Equal halves.</b> \(u_B=\dfrac{B^2}{2\mu_0}=\dfrac{E^2}{2\mu_0c^2}=\dfrac12\epsilon_0E^2=u_E\) because \(c^2=1/\epsilon_0\mu_0\). So \(u=\epsilon_0E^2\).</p>`,
+String.raw`<p><b>(b) Energy flow.</b> In time \(dt\) the wave moves \(c\,dt\), so the energy crossing area \(A\) is the energy in a box of volume \(Ac\,dt\): \(dU=\epsilon_0E^2Ac\,dt\). Per area per time:
+\[S=\epsilon_0cE^2=\epsilon_0cE\,(cB)=\frac{EB}{\mu_0}\]
+In vector form \(\vec S=\dfrac1{\mu_0}\vec E\times\vec B\), along the direction of travel. Averaging \(\cos^2\) over time gives \(\tfrac12\): \(I=\tfrac12\epsilon_0cE_{\max}^2=\dfrac{E_{\max}B_{\max}}{2\mu_0}\).</p>`,
+String.raw`<p><b>(c) Pressure.</b> The wave carries momentum \(dp=dU/c\). An absorber takes it all: force per area \(=\dfrac{1}{A}\dfrac{dp}{dt}=\dfrac{I}{c}\). A mirror reverses it, so the change is twice as large: \(2I/c\).</p>`,
+String.raw`<p><b>(d) Numbers.</b> \(E_{\max}=\sqrt{\dfrac{2I}{\epsilon_0c}}=\sqrt{\dfrac{2(1400)}{(8.85\times10^{-12})(3.00\times10^8)}}=1.03\times10^3\,\text{V/m}\), \(B_{\max}=E_{\max}/c=3.42\,\mu\text{T}\), \(p=I/c=4.67\times10^{-6}\,\text{Pa}\).</p>`],
+ans:String.raw`(a) \(u_E=u_B\), \(u=\epsilon_0E^2\); (b) \(S=EB/\mu_0\), \(I=\tfrac12\epsilon_0cE_{\max}^2\); (c) \(I/c\) and \(2I/c\); (d) \(1.03\times10^3\,\text{V/m}\), \(3.42\,\mu\text{T}\), \(4.67\times10^{-6}\,\text{Pa}\)`,
+hint:String.raw`All the energy within \(c\,dt\) of the surface gets through it in \(dt\).`},
+
+{ref:"Derivation F13",title:"Critical angle and Brewster angle",size:"Derivation",
+q:String.raw`<ol class="parts"><li>Light goes from a medium \(n_a\) into a medium \(n_b\lt n_a\). Use Snell's law to derive the critical angle for total internal reflection.</li><li>At Brewster's angle the reflected and refracted rays are perpendicular. Derive \(\tan\theta_p=n_b/n_a\), and explain why the reflected light is then completely polarized.</li><li>For glass with \(n=1.52\) and air, find the critical angle, and Brewster's angle from air into glass and from glass into air.</li></ol>`,
+steps:[String.raw`<p><b>(a) Snell's law.</b> \(n_a\sin\theta_a=n_b\sin\theta_b\), angles from the normal. Since \(n_b\lt n_a\), the refracted ray bends away from the normal, \(\theta_b\gt\theta_a\). It reaches \(90^\circ\) (grazing) when \(n_a\sin\theta_{\text{crit}}=n_b\):
+\[\sin\theta_{\text{crit}}=\frac{n_b}{n_a}\]
+For larger angles Snell would need \(\sin\theta_b\gt1\): no refracted ray, all the light reflects.</p>`,
+String.raw`<p><b>(b) Brewster.</b> Perpendicular rays mean \(\theta_p+\theta_b=90^\circ\), so \(\sin\theta_b=\cos\theta_p\). Snell becomes \(n_a\sin\theta_p=n_b\cos\theta_p\):
+\[\tan\theta_p=\frac{n_b}{n_a}\]
+Why polarized: the refracted wave drives the electrons in medium \(b\), and they re-radiate the reflected wave. For the polarization in the plane of incidence the electrons oscillate along a line that points along the reflected ray, and an oscillating dipole sends no light along its own axis. So only the polarization perpendicular to the plane of incidence is reflected.</p>`,
+String.raw`<p><b>(c) Numbers.</b> \(\theta_{\text{crit}}=\arcsin(1/1.52)=41.1^\circ\). Air into glass: \(\theta_p=\arctan1.52=56.7^\circ\). Glass into air: \(\theta_p=\arctan(1/1.52)=33.3^\circ\), and \(56.7^\circ+33.3^\circ=90^\circ\). Note that \(\theta_p\) exists in both directions, while TIR needs \(n_a\gt n_b\).</p>`],
+ans:String.raw`(a) \(\sin\theta_{\text{crit}}=n_b/n_a\); (b) \(\tan\theta_p=n_b/n_a\); the in-plane polarization's dipoles point along the reflected ray and can't radiate there; (c) \(41.1^\circ\), \(56.7^\circ\), \(33.3^\circ\)`,
+hint:String.raw`For Brewster, replace \(\sin\theta_b\) by \(\cos\theta_p\).`},
+
+{ref:"Derivation F14",title:"Double slit: positions and intensity",size:"Derivation",
+q:String.raw`<p>Two narrow slits a distance \(d\) apart are lit by monochromatic light of wavelength \(\lambda\). A screen is a distance \(R\gg d\) away.</p><ol class="parts"><li>Derive the conditions for bright and dark fringes, and the fringe positions on the screen for small angles.</li><li>Each slit alone gives a field amplitude \(E_0\) at the screen. Use phasors to show \(I=I_0\cos^2(\phi/2)\) with \(\phi=\dfrac{2\pi d\sin\theta}{\lambda}\).</li></ol>`,
+steps:[String.raw`<p><b>Path difference.</b> For a far screen the two rays are nearly parallel, and the one from the lower slit travels farther by \(d\sin\theta\) (draw the perpendicular from the upper slit to the lower ray).</p>`,
+String.raw`<p><b>(a) Conditions.</b> Bright when the waves arrive in step: \(d\sin\theta=m\lambda\). Dark when they arrive half a cycle apart: \(d\sin\theta=(m+\tfrac12)\lambda\), \(m=0,\pm1,\pm2,\dots\). For small angles \(\sin\theta\approx\tan\theta=y/R\), so bright fringes sit at \(y_m=\dfrac{m\lambda R}{d}\), equally spaced by \(\lambda R/d\).</p>`,
+String.raw`<p><b>(b) Phasors.</b> The path difference is a phase difference \(\phi=2\pi\dfrac{d\sin\theta}{\lambda}\). Add two phasors of length \(E_0\) at angle \(\phi\): they form an isosceles triangle, and the resultant is
+\[E_P=2E_0\left|\cos\frac\phi2\right|\]
+(or: \(E_0\cos\omega t+E_0\cos(\omega t+\phi)=2E_0\cos\tfrac\phi2\cos(\omega t+\tfrac\phi2)\)).</p>`,
+String.raw`<p><b>Intensity.</b> \(I\propto E_P^2\), so \(I=I_0\cos^2\dfrac\phi2\) with \(I_0=4\times\) one slit's intensity at the bright centres. Its maxima at \(\phi=2\pi m\) and zeros at \(\phi=(2m+1)\pi\) agree with (a). The average over the pattern is \(I_0/2\), twice one slit's: interference moves energy around, it doesn't create it.</p>`],
+ans:String.raw`(a) bright \(d\sin\theta=m\lambda\), dark \(d\sin\theta=(m+\tfrac12)\lambda\), \(y_m=m\lambda R/d\); (b) \(I=I_0\cos^2(\phi/2)\), \(\phi=2\pi d\sin\theta/\lambda\)`,
+hint:String.raw`Turn the path difference into a phase: \(2\pi\) per wavelength.`},
+
+{ref:"Derivation F15",title:"Single slit: minima and intensity",size:"Derivation",
+q:String.raw`<p>A slit of width \(a\) is lit by light of wavelength \(\lambda\).</p><ol class="parts"><li>By dividing the slit into two halves (then four, six...), derive the positions of the dark fringes.</li><li>Treat the slit as many tiny sources and add their phasors along an arc to show \(I=I_0\left[\dfrac{\sin(\beta/2)}{\beta/2}\right]^2\) with \(\beta=\dfrac{2\pi a\sin\theta}{\lambda}\).</li><li>Estimate the intensity of the first side maximum.</li><li>Write the intensity for two slits of width \(a\) and spacing \(d\).</li></ol>`,
+steps:[String.raw`<p><b>(a) Pairing.</b> Split the slit into a top half and a bottom half. A source in the top half and the one a distance \(a/2\) below it differ in path by \(\tfrac a2\sin\theta\). If that is \(\lambda/2\) every pair cancels, so the first dark fringe is at \(a\sin\theta=\lambda\). Splitting into 4, 6, ... strips the same way gives
+\[a\sin\theta=m\lambda,\quad m=\pm1,\pm2,\dots\]
+(not \(m=0\): the centre is bright.)</p>`,
+String.raw`<p><b>(b) Phasor arc.</b> Cut the slit into many strips. Their tiny phasors have total length \(E_0\) (the amplitude at \(\theta=0\), where they all line up). Across the whole slit the phase changes by \(\beta=2\pi a\sin\theta/\lambda\), so the phasors bend into an arc of a circle with total turning angle \(\beta\). Arc length \(E_0=\rho\beta\) gives the radius \(\rho=E_0/\beta\), and the chord is
+\[E_P=2\rho\sin\frac\beta2=E_0\frac{\sin(\beta/2)}{\beta/2}\ \Rightarrow\ I=I_0\left[\frac{\sin(\beta/2)}{\beta/2}\right]^2\]
+Zeros where \(\beta/2=m\pi\) (\(m\neq0\)), i.e. \(a\sin\theta=m\lambda\): the arc closes into whole circles.</p>`,
+String.raw`<p><b>(c) First side maximum.</b> Roughly halfway between the first two zeros, \(\beta/2\approx3\pi/2\): \(I\approx I_0\left(\dfrac{2}{3\pi}\right)^2=0.0450I_0\). (The exact maximum, at \(\beta/2=4.49\), is \(0.0472I_0\).) The central maximum holds most of the light.</p>`,
+String.raw`<p><b>(d) Two wide slits.</b> Multiply the two patterns: \(I=I_0\cos^2\dfrac\phi2\left[\dfrac{\sin(\beta/2)}{\beta/2}\right]^2\) with \(\phi=2\pi d\sin\theta/\lambda\). A double-slit maximum that lands on a single-slit zero is missing; that happens for orders \(m\) that are multiples of \(d/a\).</p>`],
+ans:String.raw`(a) \(a\sin\theta=m\lambda\), \(m\neq0\); (b) \(I=I_0[\sin(\beta/2)/(\beta/2)]^2\), \(\beta=2\pi a\sin\theta/\lambda\); (c) about \(0.045I_0\) (exactly \(0.047I_0\)); (d) \(I=I_0\cos^2(\phi/2)[\sin(\beta/2)/(\beta/2)]^2\)`,
+hint:String.raw`The phasors form an arc of fixed length \(E_0\); the angle it turns through is \(\beta\).`},
+
+{ref:"Derivation F16",title:"Thin-film conditions",size:"Derivation",
+q:String.raw`<p>Light of vacuum wavelength \(\lambda\) hits a film of thickness \(t\) and index \(n\) at near-normal incidence.</p><ol class="parts"><li>State the rule for the phase shift on reflection, and derive the conditions for bright and dark reflection from a film in air.</li><li>Derive the condition for a film between air and glass with \(1\lt n\lt n_{\text{glass}}\), and the thinnest anti-reflection coating.</li><li>A soap film (\(n=1.33\), \(t=300\,\text{nm}\)) in air: which visible wavelength reflects strongly? A magnesium fluoride coating (\(n=1.38\)) on glass: thinnest thickness for no reflection at \(550\,\text{nm}\)?</li></ol>`,
+steps:[String.raw`<p><b>Two ingredients.</b> The wave reflected from the bottom surface travels an extra \(2t\) in the film, where the wavelength is \(\lambda/n\): that is \(2t/(\lambda/n)=2nt/\lambda\) wavelengths. And a reflection off a medium of higher index adds half a cycle; off a lower index adds nothing.</p>`,
+String.raw`<p><b>(a) Film in air.</b> The top reflection (air to film, higher \(n\)) gets the half cycle, the bottom one (film to air) doesn't. So the half cycle is a built-in mismatch:
+\[\text{bright: }2nt=(m+\tfrac12)\lambda,\qquad\text{dark: }2nt=m\lambda\]
+A very thin film (\(t\to0\)) is dark in reflection, as soap films are just before they pop.</p>`,
+String.raw`<p><b>(b) Coating on glass.</b> Both reflections are off higher indices, so both get a half cycle and they cancel. Then
+\[\text{dark: }2nt=(m+\tfrac12)\lambda,\qquad\text{thinnest: }t=\frac{\lambda}{4n}\]
+the quarter-wave coating.</p>`,
+String.raw`<p><b>(c) Numbers.</b> Soap: \(\lambda=\dfrac{2nt}{m+1/2}=\dfrac{798\,\text{nm}}{m+1/2}\) gives \(1596\), \(532\), \(319\,\text{nm}\): only \(532\,\text{nm}\) (green) is visible. Coating: \(t=\dfrac{550}{4(1.38)}=99.6\,\text{nm}\).</p>`],
+ans:String.raw`(a) in air: bright \(2nt=(m+\tfrac12)\lambda\), dark \(2nt=m\lambda\); (b) on glass: dark \(2nt=(m+\tfrac12)\lambda\), \(t_{\min}=\lambda/4n\); (c) \(532\,\text{nm}\); \(99.6\,\text{nm}\)`,
+hint:String.raw`Count the half-cycle shifts first: zero or two of them means no mismatch; one means a built-in half cycle.`},
+
+{ref:"Derivation F17",title:"Grating resolving power",size:"Derivation",
+q:String.raw`<p>A grating has \(N\) slits with spacing \(d\).</p><ol class="parts"><li>Show that next to the principal maximum of order \(m\) the first zero is at \(d\sin\theta=(m+\tfrac1N)\lambda\).</li><li>Use Rayleigh's criterion to show that the smallest resolvable wavelength difference satisfies \(R=\lambda/\Delta\lambda=Nm\).</li><li>How many lines must be lit to resolve the sodium doublet (\(589.00\) and \(589.59\,\text{nm}\)) in first order? In second order?</li></ol>`,
+steps:[String.raw`<p><b>(a) Phasors of \(N\) slits.</b> Neighbouring slits differ in phase by \(\phi=2\pi d\sin\theta/\lambda\). At a principal maximum \(\phi=2\pi m\) and all \(N\) phasors line up. The resultant first drops to zero when the \(N\) phasors close into a polygon, i.e. when \(N\) times the extra phase is a full turn: \(\phi=2\pi m+\dfrac{2\pi}N\). That gives \(d\sin\theta=\left(m+\dfrac1N\right)\lambda\). So the peaks get narrower as \(N\) grows.</p>`,
+String.raw`<p><b>(b) Rayleigh.</b> Two wavelengths are just resolved when the order-\(m\) maximum of \(\lambda+\Delta\lambda\) falls on the first zero next to the order-\(m\) maximum of \(\lambda\):
+\[m(\lambda+\Delta\lambda)=\left(m+\frac1N\right)\lambda\ \Rightarrow\ \Delta\lambda=\frac{\lambda}{Nm}\]
+so \(R=\dfrac{\lambda}{\Delta\lambda}=Nm\). It depends on the number of lit lines and the order, not on \(d\).</p>`,
+String.raw`<p><b>(c) Sodium.</b> \(R=\dfrac{589.3}{0.59}=999\), so first order needs \(N\ge999\) lines (about a thousand), second order about 500.</p>`],
+ans:String.raw`(a) \(d\sin\theta=(m+1/N)\lambda\); (b) \(R=\lambda/\Delta\lambda=Nm\); (c) about \(1.00\times10^3\) lines in first order, 500 in second`,
+hint:String.raw`The first zero beside a maximum is where the \(N\) phasors just close into a loop.`},
+
+{ref:"Derivation F18",title:"Michelson interferometer: the index of air",size:"Derivation",
+q:String.raw`<p>One arm of a Michelson interferometer contains a cell of length \(L\), first evacuated. Air is let in slowly while you count fringes passing a mark, using light of vacuum wavelength \(\lambda\).</p><ol class="parts"><li>Show that the number of fringes is \(N=\dfrac{2L(n-1)}{\lambda}\).</li><li>With \(L=4.00\,\text{cm}\), \(\lambda=633\,\text{nm}\), you count 37 fringes. Find \(n\) for air.</li><li>Why does moving a mirror by \(\lambda/2\) also shift one fringe?</li></ol>`,
+steps:[String.raw`<p><b>(a) Count wavelengths in the cell.</b> The light crosses the cell twice, a path \(2L\). Empty, that path holds \(2L/\lambda\) wavelengths. With air the wavelength is \(\lambda/n\), so it holds \(2Ln/\lambda\). Each extra wavelength in one arm shifts the pattern by one fringe:
+\[N=\frac{2Ln}{\lambda}-\frac{2L}{\lambda}=\frac{2L(n-1)}{\lambda}\]</p>`,
+String.raw`<p><b>(b) Numbers.</b> \[n-1=\frac{N\lambda}{2L}=\frac{37(633\times10^{-9})}{2(0.0400)}=2.93\times10^{-4}\]
+so \(n=1.000293\). Air's index differs from 1 only in the fourth decimal place, and fringe counting measures it easily.</p>`,
+String.raw`<p><b>(c) Mirror.</b> Moving a mirror by \(\Delta\) changes that arm's path by \(2\Delta\) (there and back). One fringe is one wavelength of path, so \(\Delta=\lambda/2\) per fringe: \(N=2\Delta/\lambda\), the same counting as (a).</p>`],
+ans:String.raw`(a) \(N=2L(n-1)/\lambda\); (b) \(n-1=2.93\times10^{-4}\), \(n=1.000293\); (c) the path changes by \(2\Delta\), one wavelength per fringe`,
+hint:String.raw`The light goes through the cell twice.`},
+
+{ref:"Derivation F19",title:"Time dilation from a light clock, and muons",size:"Derivation",
+q:String.raw`<ol class="parts"><li>State Einstein's two postulates.</li><li>A light clock is a pulse bouncing between two mirrors a distance \(d\) apart. In the clock's rest frame one tick takes \(\Delta t_0\). Derive the tick time \(\Delta t\) in a frame where the clock moves at speed \(v\) parallel to the mirrors.</li><li>Muons (rest-frame mean lifetime \(2.20\,\mu\text{s}\)) are made \(10.0\,\text{km}\) up and fall at \(0.995c\). What fraction reaches the ground? What would it be without time dilation? Explain the same result in the muon's frame.</li></ol>
+<figure class="figure"><svg viewBox="0 0 280 190" role="img" aria-label="A light clock moving to the right: the light pulse follows a zigzag between two horizontal mirrors"><line class="s" x1="40" y1="30" x2="80" y2="30"/><line class="s" x1="40" y1="150" x2="80" y2="150"/><line class="s" x1="120" y1="30" x2="160" y2="30"/><line class="s" x1="120" y1="150" x2="160" y2="150"/><line class="s" x1="200" y1="30" x2="240" y2="30"/><line class="s" x1="200" y1="150" x2="240" y2="150"/><polyline class="a" points="60,150 140,30 220,150"/><line class="m" x1="30" y1="30" x2="30" y2="150"/><text x="16" y="94">d</text><line class="m" x1="60" y1="166" x2="140" y2="166"/><text x="80" y="182">vΔt/2</text><text x="104" y="84">cΔt/2</text></svg><figcaption>Seen from the frame where the clock moves, the pulse runs along the diagonals.</figcaption></figure>`,
+steps:[String.raw`<p><b>(a) Postulates.</b> 1. The laws of physics are the same in every inertial frame. 2. The speed of light in vacuum is the same, \(c\), in every inertial frame, whatever the motion of the source.</p>`,
+String.raw`<p><b>(b) Rest frame.</b> The pulse goes up and down: \(\Delta t_0=2d/c\). <b>Moving frame.</b> During half a tick the clock moves \(v\Delta t/2\) sideways, so the pulse runs along a diagonal of length \(c\Delta t/2\) (same \(c\), by postulate 2). The mirror separation is unchanged, since it is perpendicular to the motion. Pythagoras:
+\[\left(\frac{c\Delta t}{2}\right)^2=d^2+\left(\frac{v\Delta t}{2}\right)^2\ \Rightarrow\ \Delta t=\frac{2d/c}{\sqrt{1-v^2/c^2}}=\gamma\Delta t_0\]
+By postulate 1, every clock in the moving frame (atoms, muons, heartbeats) must run slow the same way.</p>`,
+String.raw`<p><b>(c) Earth frame.</b> \(\gamma=1/\sqrt{1-0.995^2}=10.0\), so the lifetime is \(\gamma\tau_0=22.0\,\mu\text{s}\). The trip takes \(t=\dfrac{1.00\times10^4}{0.995(3.00\times10^8)}=33.5\,\mu\text{s}\). Fraction surviving: \(e^{-t/\gamma\tau_0}=e^{-1.52}=0.218\). Without dilation: \(e^{-33.5/2.20}=e^{-15.2}=2.4\times10^{-7}\), essentially none. Detectors do see about a fifth, which confirms time dilation.</p>`,
+String.raw`<p><b>Muon frame.</b> The muon's clock runs normally, but the \(10.0\,\text{km}\) of atmosphere rushing past is length-contracted to \(10.0/\gamma=0.999\,\text{km}\), which takes \(0.999\times10^3/(0.995c)=3.35\,\mu\text{s}=1.52\tau_0\). Same exponent, same fraction: the two frames agree on what the detector counts.</p>`],
+ans:String.raw`(a) same laws in all inertial frames; same \(c\); (b) \(\Delta t=\gamma\Delta t_0\); (c) \(\gamma=10.0\), fraction \(e^{-1.52}=0.218\) versus \(2.4\times10^{-7}\) without dilation; in the muon frame the height is \(0.999\,\text{km}\)`,
+hint:String.raw`The distance between the mirrors is perpendicular to the motion, so both frames agree on it.`},
+
+{ref:"Derivation F20",title:"Velocity addition from the Lorentz transformation",size:"Derivation",
+q:String.raw`<p>Frame S′ moves at speed \(u\) along \(+x\) relative to S.</p><ol class="parts"><li>Write the Lorentz transformation for \(x'\) and \(t'\).</li><li>Derive the velocity \(v_x'\) of an object in S′ in terms of its velocity \(v_x\) in S, and the inverse.</li><li>Show that something moving at \(c\) in one frame moves at \(c\) in the other.</li><li>A ship moves at \(0.600c\) relative to Earth and fires a probe forward at \(0.800c\) relative to the ship. Find the probe's speed relative to Earth.</li></ol>`,
+steps:[String.raw`<p><b>(a) The transformation.</b> With \(\gamma=1/\sqrt{1-u^2/c^2}\):
+\[x'=\gamma(x-ut),\qquad t'=\gamma\left(t-\frac{ux}{c^2}\right)\]
+and \(y'=y\), \(z'=z\). For \(u\ll c\) this becomes the Galilean \(x'=x-ut\), \(t'=t\).</p>`,
+String.raw`<p><b>(b) Take differentials and divide.</b> \(dx'=\gamma(dx-u\,dt)\), \(dt'=\gamma\left(dt-\dfrac{u\,dx}{c^2}\right)\). Divide top and bottom by \(dt\):
+\[v_x'=\frac{dx'}{dt'}=\frac{v_x-u}{1-uv_x/c^2}\]
+Solving for \(v_x\) (or swapping \(u\to-u\)): \(v_x=\dfrac{v_x'+u}{1+uv_x'/c^2}\).</p>`,
+String.raw`<p><b>(c) Light stays at \(c\).</b> With \(v_x'=c\): \(v_x=\dfrac{c+u}{1+u/c}=\dfrac{c+u}{(c+u)/c}=c\), as postulate 2 demands.</p>`,
+String.raw`<p><b>(d) Probe.</b> \(v=\dfrac{0.800c+0.600c}{1+(0.600)(0.800)}=\dfrac{1.400c}{1.480}=0.946c\), not \(1.40c\).</p>`],
+ans:String.raw`(a) \(x'=\gamma(x-ut)\), \(t'=\gamma(t-ux/c^2)\); (b) \(v_x'=\dfrac{v_x-u}{1-uv_x/c^2}\), \(v_x=\dfrac{v_x'+u}{1+uv_x'/c^2}\); (c) \(v_x=c\); (d) \(0.946c\)`,
+hint:String.raw`Differentiate both transformation equations, then form \(dx'/dt'\).`},
+
+{ref:"Derivation F21",title:"E² = (pc)² + (mc²)²",size:"Derivation",
+q:String.raw`<p>A particle of mass \(m\) has \(E=\gamma mc^2\) and \(\vec p=\gamma m\vec v\).</p><ol class="parts"><li>Show that \(E^2=(pc)^2+(mc^2)^2\).</li><li>Show that for \(v\ll c\) the kinetic energy \(K=E-mc^2\) becomes \(p^2/2m\), and that a massless particle has \(E=pc\).</li><li>An electron (\(mc^2=0.511\,\text{MeV}\)) has \(K=1.00\,\text{MeV}\). Find \(E\), \(pc\) and \(v/c\).</li></ol>`,
+steps:[String.raw`<p><b>(a) Eliminate \(v\).</b>
+\[E^2-(pc)^2=\gamma^2m^2c^4-\gamma^2m^2v^2c^2=\gamma^2m^2c^4\left(1-\frac{v^2}{c^2}\right)=m^2c^4\]
+since \(\gamma^2(1-v^2/c^2)=1\). So \(E^2=(pc)^2+(mc^2)^2\), the same in every frame: \(mc^2\) is the energy in the rest frame.</p>`,
+String.raw`<p><b>(b) Limits.</b> For \(pc\ll mc^2\): \(E=mc^2\sqrt{1+(p/mc)^2}\approx mc^2\left(1+\dfrac{p^2}{2m^2c^2}\right)\), so \(K\approx\dfrac{p^2}{2m}=\tfrac12mv^2\), the Newtonian result. For \(m=0\): \(E=pc\), as for photons. Also \(v/c=pc/E\) from the two definitions.</p>`,
+String.raw`<p><b>(c) Electron.</b> \(E=K+mc^2=1.511\,\text{MeV}\). \(pc=\sqrt{1.511^2-0.511^2}=1.42\,\text{MeV}\). \(v/c=pc/E=0.941\).</p>`],
+ans:String.raw`(a) \(E^2-(pc)^2=\gamma^2m^2c^4(1-v^2/c^2)=(mc^2)^2\); (b) \(K\approx p^2/2m\); \(E=pc\); (c) \(E=1.51\,\text{MeV}\), \(pc=1.42\,\text{MeV}\), \(v=0.941c\)`,
+hint:String.raw`Write \(E^2-(pc)^2\) and factor out \(\gamma^2m^2c^4\).`},
+
+{ref:"Derivation F22",title:"Hadamard twice, and making a Bell state",size:"Derivation",
+q:String.raw`<p>\(H=\dfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\), and CNOT flips the second (target) qubit when the first (control) is \(|1\rangle\).</p><ol class="parts"><li>Show that \(H^2=I\), and explain what this means for \(H|0\rangle=|+\rangle\).</li><li>Find \(\text{CNOT}\,|+\rangle|0\rangle\).</li><li>Show that the result cannot be written as a product of two one-qubit states, and describe what measuring both qubits gives.</li></ol>`,
+steps:[String.raw`<p><b>(a) Multiply.</b>
+\[H^2=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}1&1\\1&-1\end{pmatrix}=\frac12\begin{pmatrix}2&0\\0&2\end{pmatrix}=I\]
+So \(H\) is its own inverse: \(H|+\rangle=H(H|0\rangle)=|0\rangle\). Applying \(H\) again undoes the superposition; the two paths to \(|1\rangle\) interfere destructively.</p>`,
+String.raw`<p><b>(b) Apply CNOT term by term.</b> \(|+\rangle|0\rangle=\tfrac1{\sqrt2}(|00\rangle+|10\rangle)\). CNOT leaves \(|00\rangle\) alone and turns \(|10\rangle\) into \(|11\rangle\) (it is linear, so it acts on each term):
+\[\text{CNOT}\,|+\rangle|0\rangle=\frac1{\sqrt2}(|00\rangle+|11\rangle)=|\Phi^+\rangle\]</p>`,
+String.raw`<p><b>(c) Not a product.</b> Suppose \((a|0\rangle+b|1\rangle)(c|0\rangle+d|1\rangle)=ac|00\rangle+ad|01\rangle+bc|10\rangle+bd|11\rangle\). Matching: \(ac=bd=\tfrac1{\sqrt2}\) and \(ad=bc=0\). But \(ad=0\) means \(a=0\) or \(d=0\), which makes \(ac=0\) or \(bd=0\): a contradiction. So the state is entangled. (Quick test: for amplitudes \(\alpha_{00},\alpha_{01},\alpha_{10},\alpha_{11}\), a product state has \(\alpha_{00}\alpha_{11}-\alpha_{01}\alpha_{10}=0\); here it is \(\tfrac12\).)</p>`,
+String.raw`<p><b>Measurement.</b> You get \(00\) or \(11\), each with probability \(\tfrac12\), never \(01\) or \(10\). Each qubit alone looks like a fair coin, but the two always agree: measuring one fixes the other.</p>`],
+ans:String.raw`(a) \(H^2=I\), so \(H|+\rangle=|0\rangle\); (b) \(\tfrac1{\sqrt2}(|00\rangle+|11\rangle)\); (c) no \(a,b,c,d\) fit (\(\alpha_{00}\alpha_{11}-\alpha_{01}\alpha_{10}=\tfrac12\neq0\)); results \(00\) or \(11\) with probability \(\tfrac12\) each, always equal`,
+hint:String.raw`Write \(|+\rangle|0\rangle\) as a sum of basis states before applying CNOT.`}
 ]}
+
 }});
 })();

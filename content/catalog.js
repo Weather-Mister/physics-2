@@ -125,7 +125,7 @@ window.CATALOG = {
           ["38.4", "Two qubits and entanglement"],
           ["38.5", "Quantum circuits and a first algorithm"] ] } ] },
     { id: "ex", name: "Exam practice", color: "ex",
-      blurb: "How the exams work, and six timed mock papers.",
+      blurb: "How the exams work, six timed mock papers, and the derivations exams ask for.",
       chapters: [
         { n: 90, label: "Exam practice", title: "Mock exams", sections: [
           ["90.1", "How the exams work"],
@@ -134,6 +134,8 @@ window.CATALOG = {
           ["90.4", "Mock final A (ch 29 to 37 and quantum)"],
           ["90.5", "Mock final B (ch 29 to 37 and quantum)"],
           ["90.6", "Mock midterm C (ch 21 to 28)"],
-          ["90.7", "Mock final C (ch 29 to 37 and quantum)"] ] } ] }
+          ["90.7", "Mock final C (ch 29 to 37 and quantum)"],
+          ["90.8", "Derivations for the midterm (ch 21 to 28)"],
+          ["90.9", "Derivations for the final (ch 29 to 37)"] ] } ] }
   ]
 };
