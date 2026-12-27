@@ -161,3 +161,6 @@ html[data-theme="dark"] .w .wbtn.on{color:#0b1018}
 .fsTabs button{font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:inherit;cursor:pointer}
 .fsTabs button[aria-pressed="true"]{background:var(--u);border-color:var(--u);color:#fff}
 #formulaBody h2.fsCh{margin:26px 0 4px;font-size:19px;border-bottom:1px solid var(--rule);padding-bottom:4px}
+
+/* Typeset math inside a figure caption: keep KaTeX's own sizing for its root signs and arrows (the figure rules above are for the drawing only). */
+.figure .katex svg{width:100%;height:inherit;max-width:none}
