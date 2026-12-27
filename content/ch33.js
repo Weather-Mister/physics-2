@@ -191,7 +191,7 @@ body:String.raw`
 <line class="a" x1="30" y1="120" x2="200" y2="120"/><path class="af" d="M80 120 L72 124 L72 116Z"/><path class="af" d="M165 120 L157 124 L157 116Z"/>
 <line class="a" x1="200" y1="120" x2="200" y2="195"/><path class="af" d="M200 185 L196 177 L204 177Z"/>
 <line class="m" x1="175" y1="145" x2="225" y2="95"/>
-<text x="226" y="128">45° to the normal</text><text x="125" y="58">45°</text><text x="215" y="185">turned 90°</text>
+<text x="226" y="128">45° to the normal</text><text x="122" y="80" font-size="12">45°</text><text x="215" y="185">turned 90°</text>
 </svg><figcaption>Needs \(\theta_\text{crit}< 45^\circ\), i.e. \(n>\sqrt2\approx1.41\). Binoculars use pairs of such prisms.</figcaption></figure>
 <div class="key"><span class="lab">Exam pattern</span><p>"Does TIR happen?" Compare the angle of incidence (from the normal) with \(\theta_\text{crit}\) for <i>that</i> pair of materials. Putting a prism (or a bare glass rod) in water instead of air raises \(\theta_\text{crit}\), and TIR can stop. A clad fibre is not affected this way: its walls see only the cladding.</p></div>`,
 formulas:[["Critical angle","\\(\\sin\\theta_{\\text{crit}}=n_b/n_a\\ (n_a>n_b)\\)"],["TIR condition","\\(\\theta_a>\\theta_{\\text{crit}}\\)"],["Fibre acceptance (in air)","\\(\\sin\\theta_{\\max}=\\sqrt{n_1^2-n_2^2}\\)"]],

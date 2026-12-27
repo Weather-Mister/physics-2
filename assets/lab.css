@@ -164,3 +164,11 @@ html[data-theme="dark"] .w .wbtn.on{color:#0b1018}
 
 /* Typeset math inside a figure caption: keep KaTeX's own sizing for its root signs and arrows (the figure rules above are for the drawing only). */
 .figure .katex svg{width:100%;height:inherit;max-width:none}
+/* The phone rule img,svg{max-width:100%} shrank KaTeX accent arrows (\vec) to zero width. */
+.katex svg{max-width:none}
+
+.timerPill{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9000;background:#1f2a40;color:#fff;font:700 13px/1 var(--ui);padding:9px 13px;border-radius:999px;box-shadow:0 6px 18px rgba(20,29,55,.25);pointer-events:none}
+html[data-theme="dark"] .timerPill{background:#cbd4e3;color:#141b27}
+html[data-theme="dark"] .partTab.on .n,html[data-theme="dark"] .partTab.on .tick{color:#4a5568}
+.mobileDrawerHead{flex-wrap:wrap!important;row-gap:6px!important}
+.mobileDrawerActions{flex-wrap:wrap!important;justify-content:flex-end!important;gap:6px!important}

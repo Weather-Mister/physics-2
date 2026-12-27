@@ -975,6 +975,24 @@ R.timer = (el, o) => {
   show(); if (st.end) run();
 };
 
+/* a small clock that stays on screen while a mock-exam timer runs, so the time left shows on every question */
+(function(){
+  const names = { 'mid-a':'Midterm A', 'mid-b':'Midterm B', 'mid-c':'Midterm C', 'fin-a':'Final A', 'fin-b':'Final B', 'fin-c':'Final C' };
+  let pill = null;
+  function tick(){
+    let best = null;
+    try { for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (!k || k.indexOf('phys2.timer.') !== 0) continue;
+      const st = JSON.parse(localStorage.getItem(k) || '{}'); if (st.end && st.end > Date.now() && (!best || st.end < best.end)) best = { end: st.end, k: k.slice(12) }; } } catch(e){}
+    const onPage = document.querySelector('.timerBox');
+    if (!best || (onPage && onPage.getBoundingClientRect().bottom > 0 && onPage.getBoundingClientRect().top < innerHeight)){ if (pill) pill.hidden = true; return; }
+    if (!pill){ pill = document.createElement('div'); pill.className = 'timerPill'; pill.setAttribute('role', 'timer'); document.body.appendChild(pill); }
+    const L = Math.max(0, Math.round((best.end - Date.now()) / 1000)), h = Math.floor(L / 3600), m = Math.floor(L % 3600 / 60), sec = L % 60;
+    pill.textContent = `${names[best.k] || 'Mock exam'} · ${h ? h + ':' + String(m).padStart(2, '0') : m}:${String(sec).padStart(2, '0')} left`;
+    pill.hidden = false;
+  }
+  setInterval(tick, 1000);
+})();
+
 /* the canvases read colours from CSS, so redraw them when dark mode is switched */
 function themeWatch(el, f){ const mo = new MutationObserver(() => { if (!document.body.contains(el)){ mo.disconnect(); return; } f(); }); mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); }
 
