@@ -172,3 +172,4 @@ html[data-theme="dark"] .timerPill{background:#cbd4e3;color:#141b27}
 html[data-theme="dark"] .partTab.on .n,html[data-theme="dark"] .partTab.on .tick{color:#4a5568}
 .mobileDrawerHead{flex-wrap:wrap!important;row-gap:6px!important}
 .mobileDrawerActions{flex-wrap:wrap!important;justify-content:flex-end!important;gap:6px!important}
+.mathGlue{white-space:nowrap}

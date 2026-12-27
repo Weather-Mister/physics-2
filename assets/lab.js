@@ -8,7 +8,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 /* chapters that have content files; others show as coming soon */
 const READY = new Set([21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,90]);
 const UNITCOL = { mid: '#2f6b9a', fin: '#6f4cb5', ex: '#b8405a' };
-const VER = '1798390000';
+const VER = '1798400000';
 const chName = c => c.label || c.warm || ('Chapter ' + c.n);
 const secName = id => CH[SEC[id].ch].label ? SEC[id].title : id + ' ' + SEC[id].title;
 
@@ -41,6 +41,21 @@ function typeset(el){
   if (!el) return;
   if (!window.renderMathInElement){ setTimeout(() => typeset(el), 120); return; }
   try { renderMathInElement(el, { delimiters: [{left:'\\[', right:'\\]', display:true}, {left:'\\(', right:'\\)', display:false}], throwOnError:false, strict:'ignore', macros: MACROS }); } catch(e){ console.warn(e); }
+  glueMath(el);
+}
+/* keep the punctuation right after an inline formula on the same line as the formula */
+function glueMath(el){
+  el.querySelectorAll('.katex').forEach(k0 => {
+    if (k0.closest('.katex-display')) return;
+    let k = k0; const p = k.parentNode;
+    if (p && p.tagName === 'SPAN' && !p.className && p.childNodes.length === 1) k = p;
+    if (k.parentNode && k.parentNode.classList && k.parentNode.classList.contains('mathGlue')) return;
+    const t = k.nextSibling; if (!t || t.nodeType !== 3) return;
+    const m = t.nodeValue.match(/^[,.;:!?)\u2019\u201d]+/); if (!m) return;
+    const w = document.createElement('span'); w.className = 'mathGlue';
+    k.parentNode.insertBefore(w, k); w.appendChild(k);
+    w.appendChild(document.createTextNode(m[0])); t.nodeValue = t.nodeValue.slice(m[0].length);
+  });
 }
 window.EM_typeset = typeset;
 const isExam = p => !!(p && p.exam);
