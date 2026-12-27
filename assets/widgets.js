@@ -19,7 +19,7 @@ function canvas(el, h){
   return { c, ctx, fit };
 }
 function ctl(el, html){ const d = document.createElement('div'); d.className = 'wc'; d.innerHTML = html; el.appendChild(d); return d; }
-function note(el, t){ const d = document.createElement('div'); d.className = 'wn'; d.textContent = t; el.appendChild(d); return d; }
+function note(el, t){ const d = document.createElement('div'); d.className = 'wn'; if (/<sub>/.test(t)) d.innerHTML = t; else d.textContent = t; el.appendChild(d); return d; }
 function out(el){ const d = document.createElement('div'); d.className = 'wn wout'; el.appendChild(d); return d; }
 function title(el, t){ const d = document.createElement('div'); d.className = 'wt'; d.textContent = t || ''; if (!t) d.style.display = 'none'; el.appendChild(d); return d; }
 function onResize(el, f){ let t; const h = () => { if (!document.body.contains(el)){ removeEventListener('resize', h); return; } clearTimeout(t); t = setTimeout(f, 120); }; addEventListener('resize', h); }
@@ -35,7 +35,34 @@ const font = el => css(el, '--ui') || 'system-ui,sans-serif';
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const line = (g, x1, y1, x2, y2) => { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
 const head = (g, x, y, a, L) => { g.beginPath(); g.moveTo(x, y); g.lineTo(x - L * Math.cos(a - .45), y - L * Math.sin(a - .45)); g.lineTo(x - L * Math.cos(a + .45), y - L * Math.sin(a + .45)); g.closePath(); g.fill(); };
-const text = (g, el, s, x, y, col, o = {}) => { g.fillStyle = col; g.font = (o.b ? '700 ' : '') + (o.s || 12) + 'px ' + font(el); g.textAlign = o.a || 'left'; g.textBaseline = o.bl || 'alphabetic'; g.fillText(s, x, y); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; };
+/* canvas text. "V_C" or "R_{crit}" draws the part after _ as a subscript; o.a align, o.bl baseline, o.s size, o.b bold,
+   o.bg draws a plate of that colour behind it (for labels on busy areas). Returns the box [x, y, w, h] for layout checks. */
+const runs = s => String(s).split(/_(\{[^}]*\}|[A-Za-z0-9]+)/).map((p, i) => [i % 2 ? p.replace(/^\{|\}$/g, '') : p, i % 2 === 1]).filter(r => r[0]);
+const text = (g, el, s, x, y, col, o = {}) => {
+  const sz = o.s || 12, ss = Math.round(sz * .75), F = n => (o.b ? '700 ' : '') + n + 'px ' + font(el), R = runs(s), bl = o.bl || 'alphabetic';
+  let W = 0; R.forEach(r => { g.font = F(r[1] ? ss : sz); r.push(g.measureText(r[0]).width); W += r[2]; });
+  const x0 = o.a === 'center' ? x - W / 2 : o.a === 'right' ? x - W : x, top = bl === 'middle' ? y - sz * .55 : bl === 'top' ? y : bl === 'bottom' ? y - sz : y - sz * .78, bh = sz + (R.some(r => r[1]) ? sz * .25 : 0);
+  const box = [x0 - 3, top - 1.5, W + 6, bh + 3];
+  if (o.dry) return box;
+  const ga = g.globalAlpha;
+  if (o.bg){ g.fillStyle = o.bg; g.globalAlpha = .88; g.fillRect(box[0], box[1], box[2], box[3]); g.globalAlpha = ga; }
+  g.fillStyle = col; g.textAlign = 'left'; g.textBaseline = bl; let xx = x0;
+  R.forEach(([t, sub, wd]) => { g.font = F(sub ? ss : sz); g.fillText(t, xx, sub ? y + sz * .28 : y); xx += wd; });
+  g.textBaseline = 'alphabetic'; return box; };
+/* keeps the boxes of labels already drawn; pick() returns the first candidate [x, y, opts] whose box is free and on the canvas */
+const hit = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
+function placer(g, el, w, h){ const used = [];
+  return { add(b){ used.push(b); return b; }, free: b => b[0] >= 0 && b[1] >= 0 && b[0] + b[2] <= w && b[1] + b[3] <= h && !used.some(u => hit(u, b)),
+    pick(s, cands, col, o = {}){ for (const [x, y, oo] of cands){ const q = Object.assign({}, o, oo), b = text(g, el, s, x, y, col, Object.assign({ dry: 1 }, q)); if (this.free(b)) return this.add(text(g, el, s, x, y, col, q)); }
+      /* nowhere is free: take the candidate that overlaps the fewest labels */
+      const n = c => { const b = text(g, el, s, c[0], c[1], col, Object.assign({ dry: 1 }, o, c[2])); return used.filter(u => hit(u, b)).length + (this.free(b) ? 0 : .5); };
+      const [x, y, oo] = cands.reduce((a, c) => n(c) < n(a) ? c : a); return this.add(text(g, el, s, x, y, col, Object.assign({}, o, oo))); } }; }
+/* the × marks of a field into the page, centred so that none is cut at an edge; boxes in skip stay clear */
+function crosses(g, C, x0, y0, x1, y1, st, al, skip = []){
+  const nx = Math.floor((x1 - x0 - 8) / st) + 1, ny = Math.floor((y1 - y0 - 8) / st) + 1, ox = x0 + (x1 - x0 - (nx - 1) * st) / 2, oy = y0 + (y1 - y0 - (ny - 1) * st) / 2;
+  g.strokeStyle = C.mute; g.globalAlpha = al; g.lineWidth = 1.1;
+  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++){ const x = ox + i * st, y = oy + j * st; if (skip.some(b => hit(b, [x - 5, y - 5, 10, 10]))) continue; line(g, x - 3.5, y - 3.5, x + 3.5, y + 3.5); line(g, x - 3.5, y + 3.5, x + 3.5, y - 3.5); }
+  g.globalAlpha = 1; }
 const pos = (c, e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 const show = (n, on) => { if (n) n.style.display = on ? '' : 'none'; };
 const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
@@ -47,7 +74,7 @@ const num = v => Math.abs(v) < 1e-9 ? '0' : neg(String(+v.toPrecision(4)));
 const nice = (span, n) => { const raw = span / n, p = 10 ** Math.floor(Math.log10(raw)), f = raw / p; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p; };
 const piLab = v => { const k = Math.round(v / Math.PI); return k === 0 ? '0' : k === 1 ? 'π' : k === -1 ? '−π' : neg(k) + 'π'; };
 /* a slider: <label>name <input data-k> <output data-k></label>; wire() keeps the outputs up to date and calls f(key) on input */
-const rg = (k, lab, min, max, step, v) => `<label>${lab} <input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${v}" aria-label="${lab.replace(/<[^>]+>/g, '')}"> <output data-k="${k}"></output></label>`;
+const rg = (k, lab, min, max, step, v) => `<label><span>${lab}</span> <input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${v}" aria-label="${lab.replace(/<[^>]+>/g, '')}"> <output data-k="${k}"></output></label>`;
 function wire(cc, fmt, f){
   const I = {}, sh = k => { const o2 = cc.querySelector(`output[data-k="${k}"]`); if (o2) o2.textContent = fmt[k] ? fmt[k](+I[k].value) : I[k].value; };
   cc.querySelectorAll('input[type=range][data-k]').forEach(i => { const k = i.dataset.k; I[k] = i; sh(k); i.addEventListener('input', () => { sh(k); f(k); }); });
@@ -55,16 +82,18 @@ function wire(cc, fmt, f){
 }
 /* plot frame with a light grid; returns the maps X, Y, the inverse ix and the plot edges */
 function frame(g, el, C, w, h, xr, yr, o = {}){
-  const L = o.l ?? 46, Rm = o.r ?? 12, y0 = o.y || 0, ph = o.h || h, T = y0 + (o.t ?? 10), B = y0 + ph - (o.b ?? 24);
+  /* the y title sits above the plot (o.yin: inside it, on a plate); the x title sits at the right end of the tick row */
+  const L = o.l ?? 46, Rm = o.r ?? 12, y0 = o.y || 0, ph = o.h || h, T = y0 + (o.t ?? (o.yl && !o.yin ? 24 : 10)), B = y0 + ph - (o.b ?? 24);
   const X = x => L + (x - xr[0]) / (xr[1] - xr[0]) * (w - Rm - L), Y = y => B - (y - yr[0]) / (yr[1] - yr[0]) * (B - T);
   const grid = (lo, hi, st, f) => { if (!(st > 0)) return; for (let k = Math.ceil(lo / st - 1e-9); k * st <= hi + 1e-9; k++) f(k * st); };
+  const xtW = o.xt && !o.nox ? text(g, el, o.xt, 0, 0, C.ink, { b: 1, dry: 1 })[2] : 0;
   g.font = '11px ' + font(el); g.lineWidth = 1; g.setLineDash([]); g.globalAlpha = 1;
-  g.textAlign = 'right'; grid(yr[0], yr[1], o.ys || nice(yr[1] - yr[0], o.yn || 4), v => { const py = Y(v); g.strokeStyle = C.line; line(g, L, py, w - Rm, py); g.fillStyle = C.mute; g.fillText((o.yf || num)(v), L - 5, py + 4); });
-  g.textAlign = 'center'; grid(xr[0], xr[1], o.xs || nice(xr[1] - xr[0], o.xn || 6), v => { const px = X(v); g.strokeStyle = C.line; line(g, px, T, px, B); if (!o.nox){ g.fillStyle = C.mute; g.fillText((o.xf || num)(v), px, B + 14); } });
+  g.textAlign = 'right'; grid(yr[0], yr[1], o.ys || nice(yr[1] - yr[0], o.yn || 4), v => { const py = Y(v); g.strokeStyle = C.line; line(g, L, py, w - Rm, py); g.fillStyle = C.mute; g.fillText((o.yf || num)(v), L - 5, Math.abs(py - B) < 1 && !o.nox ? py - 1 : py + 4); });
+  g.textAlign = 'center'; grid(xr[0], xr[1], o.xs || nice(xr[1] - xr[0], o.xn || 6), v => { const px = X(v); g.strokeStyle = C.line; line(g, px, T, px, B); if (!o.nox){ const s = (o.xf || num)(v); if (px + g.measureText(s).width / 2 < w - Rm - xtW - 6){ g.fillStyle = C.mute; g.fillText(s, px, B + 14); } } });
   g.strokeStyle = C.mute; line(g, L, T, L, B); const zy = yr[0] <= 0 && yr[1] >= 0 ? Y(0) : B; line(g, L, zy, w - Rm, zy);
-  g.textAlign = 'left'; g.fillStyle = C.ink; g.font = '600 12px ' + font(el);
-  if (o.yl) g.fillText(o.yl, L + 6, T + 12);
-  if (o.xt){ g.textAlign = 'right'; g.fillText(o.xt, w - Rm - 2, (o.nox ? B : zy) - 6); g.textAlign = 'left'; }
+  g.textAlign = 'left';
+  if (o.yl) o.yin ? text(g, el, o.yl, L + 6, T + 13, C.ink, { b: 1, bg: C.zone }) : text(g, el, o.yl, L + 4, T - 8, C.ink, { b: 1 });
+  if (o.xt) o.nox ? text(g, el, o.xt, w - Rm - 2, zy - 6, C.ink, { b: 1, a: 'right', bg: C.zone }) : text(g, el, o.xt, w - Rm, B + 15, C.ink, { b: 1, a: 'right' });
   return { X, Y, L, R: w - Rm, T, B, ix: px => xr[0] + (px - L) / (w - Rm - L) * (xr[1] - xr[0]) };
 }
 const clip = (g, P, f) => { g.save(); g.beginPath(); g.rect(P.L, P.T - 3, P.R - P.L, P.B - P.T + 6); g.clip(); f(); g.restore(); };
@@ -188,12 +217,12 @@ R.rc = (el, o) => {
   const cc = ctl(el, `<select data-s="k" aria-label="Circuit"><option value="rc">R-C circuit</option><option value="rl">R-L circuit</option></select><select data-s="m" aria-label="What happens"><option value="charge"></option><option value="decay"></option></select>` +
     rg('R', 'R', 1, 100, 1, 10) + rg('Rl', 'R', 1, 100, 1, 10) + rg('C', 'C', 1, 100, 1, 10) + rg('L', 'L', 10, 1000, 10, 100) + rg('E', 'ℰ', 1, 24, 1, 12));
   const ks = cc.querySelector('[data-s=k]'), ms = cc.querySelector('[data-s=m]'); ks.value = kind; ms.value = o.mode === 'decay' ? 'decay' : 'charge';
-  const S = wire(cc, { R: v => v + ' kΩ', Rl: v => v + ' Ω', C: v => v + ' μF', L: v => v + ' mH', E: v => v + ' V' }, () => draw());
+  const S = wire(cc, { R: v => v + ' kΩ', Rl: v => v + ' Ω', C: v => v + ' μF', L: v => eng(v * 1e-3, 'H'), E: v => v + ' V' }, () => draw());
   note(el, 'Drag or hover across the plot to read the values at any moment. Time is measured in units of τ, so the curves keep their shape: the sliders change τ itself and the scale. After one τ a growing curve is 63% of the way there; a decaying one is down to 37%.');
   const res = out(el); let tc = 1, P1 = null;
   const setup = () => { kind = ks.value; const rc = kind === 'rc'; show(S.lab('R'), rc); show(S.lab('C'), rc); show(S.lab('Rl'), !rc); show(S.lab('L'), !rc);
     ms.options[0].text = rc ? 'Charging (switch to ℰ)' : 'Current growing (switch closed)'; ms.options[1].text = rc ? 'Discharging (ℰ removed)' : 'Current decaying (ℰ shorted out)'; if (!o.title) tt.textContent = TT[kind]; };
-  const tf = s => s >= 1 ? sig(s) + ' s' : s >= 1e-3 ? sig(s * 1e3) + ' ms' : sig(s * 1e6) + ' μs';
+  const tf = s => eng(s, 's');
   const draw = () => {
     const [w, h] = fit(), C = colors(el), g = ctx, rc = kind === 'rc', ch = ms.value === 'charge', E = S.v('E');
     const Rv = rc ? S.v('R') * 1e3 : S.v('Rl'), Cv = S.v('C') * 1e-6, Lv = S.v('L') * 1e-3, tau = rc ? Rv * Cv : Lv / Rv, I0 = E / Rv;
@@ -211,15 +240,15 @@ R.rc = (el, o) => {
     g.strokeStyle = C.mute; g.setLineDash([5, 4]); g.lineWidth = 1.2; line(g, P1.X(1), P1.T, P1.X(1), P2.B);
     const lvl = ch ? .632 : .368; line(g, P1.L, P1.Y(lvl * tM), P1.X(1), P1.Y(lvl * tM)); g.setLineDash([]);
     text(g, el, ch ? '63%' : '37%', P1.L + 4, P1.Y(lvl * tM) - 4, C.mute, { s: 11 });
-    text(g, el, 'τ = ' + tf(tau), P1.X(1) + 5, P1.T + 26, C.mute, { s: 11 });
+    text(g, el, 'τ = ' + tf(tau), P1.X(1) + 5, P1.T + 14, C.mute, { s: 11, bg: C.zone });
     clip(g, P1, () => curve(g, P1, topF, 0, 5, cT, 2.6)); clip(g, P2, () => curve(g, P2, botF, 0, 5, cB, 2.6));
     /* the cursor */
     const x = P1.X(tc); g.strokeStyle = C.ink; g.globalAlpha = .45; g.lineWidth = 1; line(g, x, P1.T, x, P2.B); g.globalAlpha = 1;
     dot(g, x, P1.Y(topF(tc)), 5, cT); dot(g, x, P2.Y(botF(tc)), 5, cB);
     const t = tc * tau, a = topF(tc), b = botF(tc);
     res.innerHTML = `τ = ${rc ? 'RC' : 'L/R'} = <b>${tf(tau)}</b>. At t = <b>${tf(t)}</b> (${tc.toFixed(2)} τ): ` + (rc
-      ? `V<sub>C</sub> = <b>${sig(a)} V</b>, q = CV<sub>C</sub> = ${sig(Cv * a * 1e6)} μC, i = <b>${sig(b)} ${iu}</b>, energy in C = ½CV<sub>C</sub>² = ${sig(.5 * Cv * a * a * 1e3)} mJ.`
-      : `i = <b>${sig(a)} ${iu}</b>, v<sub>L</sub> = L di/dt = <b>${sig(b)} V</b>, energy in L = ½Li² = ${sig(.5 * Lv * (a / is) ** 2 * 1e3)} mJ.`)
+      ? `V<sub>C</sub> = <b>${sig(a)} V</b>, q = CV<sub>C</sub> = ${eng(Cv * a, 'C')}, i = <b>${sig(b)} ${iu}</b>, energy in C = ½CV<sub>C</sub>² = ${eng(.5 * Cv * a * a, 'J')}.`
+      : `i = <b>${sig(a)} ${iu}</b>, v<sub>L</sub> = L di/dt = <b>${sig(b)} V</b>, energy in L = ½Li² = ${eng(.5 * Lv * (a / is) ** 2, 'J')}.`)
       + (ch ? ` Final value: ${rc ? `V<sub>C</sub> = ℰ = ${E} V` : `i = ℰ/R = ${sig(I0 * is)} ${iu}`}.` : ` It started at ${rc ? `V<sub>C</sub> = ${E} V` : `i = ${sig(I0 * is)} ${iu}`}.`);
   };
   scrub(c, ([px]) => { if (!P1) return; tc = clamp(P1.ix(px), 0, 5); draw(); });
@@ -243,7 +272,7 @@ R.lcr = (el, o) => {
   const cc = ctl(el, `<select aria-label="Circuit"><option value="lc">L-C circuit (R = 0)</option><option value="damped">L-R-C circuit (damped)</option></select>` + rg('L', 'L', 1, 100, 1, o.L || 10) + rg('C', 'C', 1, 100, 1, o.C || 10) + rg('R', 'R', 0, 200, .1, o.R ?? 20) + '<button type="button" class="wbtn" data-a="crit">Set R = R<sub>crit</sub></button>');
   const ks = cc.querySelector('select'), cb = cc.querySelector('[data-a=crit]'); ks.value = o.kind === 'damped' ? 'damped' : 'lc';
   const S = wire(cc, { L: v => v + ' mH', C: v => v + ' μF', R: v => v.toFixed(1) + ' Ω' }, () => draw());
-  note(el, 'The capacitor starts charged to 10 V with no current. Top: the charge q(t). Bottom: where the energy is, electric in C (blue) and magnetic in L (orange). Drag or hover to read values. In the damped circuit, slide R past R_crit and the oscillation stops.');
+  note(el, 'The capacitor starts charged to 10 V with no current. Top: the charge q(t). Bottom: where the energy is, electric in C (blue) and magnetic in L (orange). Drag or hover to read values. In the damped circuit, slide R past R<sub>crit</sub> and the oscillation stops.');
   const res = out(el); let tc = .25, P1 = null, span = 1;
   const setup = () => { const d = ks.value === 'damped'; show(S.lab('R'), d); show(cb, d); if (!o.title) tt.textContent = TT[ks.value]; };
   const draw = () => {
@@ -251,7 +280,7 @@ R.lcr = (el, o) => {
     const M = lrc(Lv, Cv, Rv), T0 = TAU / M.w0, Q0 = Cv * 10; span = 4 * T0 * 1e3; // in ms
     const q = tm => M.q(tm / 1e3), UE = tm => q(tm) ** 2, UB = tm => (M.i(tm / 1e3) / M.w0) ** 2; // fractions of U0 = Q²/2C
     const hh = Math.floor(h * .55);
-    P1 = frame(g, el, C, w, h, [0, span], [-1.15, 1.15], { y: 0, h: hh, b: 6, nox: 1, yl: 'q / Q', ys: .5 });
+    P1 = frame(g, el, C, w, h, [0, span], [-1.12, 1.12], { y: 0, h: hh, b: 6, nox: 1, yl: 'q / Q', ys: .5 });
     const P2 = frame(g, el, C, w, h, [0, span], [0, 1.1], { y: hh + 2, h: h - hh - 2, yl: 'energy / U₀', ys: .5, xt: 't (ms)' });
     if (M.reg === 'under' && M.a > 0) clip(g, P1, () => { curve(g, P1, tm => Math.exp(-M.a * tm / 1e3), 0, span, C.mute, 1.2, [5, 4]); curve(g, P1, tm => -Math.exp(-M.a * tm / 1e3), 0, span, C.mute, 1.2, [5, 4]); });
     clip(g, P1, () => curve(g, P1, q, 0, span, C.co, 2.6, null, 600));
@@ -259,13 +288,15 @@ R.lcr = (el, o) => {
     const N = 400, band = (lo, hi, col) => { g.fillStyle = col; g.globalAlpha = .35; g.beginPath(); for (let k = 0; k <= N; k++){ const tm = span * k / N; g.lineTo(P2.X(tm), P2.Y(hi(tm))); } for (let k = N; k >= 0; k--){ const tm = span * k / N; g.lineTo(P2.X(tm), P2.Y(lo(tm))); } g.closePath(); g.fill(); g.globalAlpha = 1; };
     band(() => 0, UE, C.co); band(UE, tm => UE(tm) + UB(tm), C.acc);
     curve(g, P2, UE, 0, span, C.co, 1.6, null, 600); curve(g, P2, tm => UE(tm) + UB(tm), 0, span, C.ink, 1.4, d ? null : [4, 3], 600);
-    text(g, el, 'U_E', P2.R - 40, P2.B - 24, C.co, { b: 1, s: 11 }); text(g, el, 'U_B', P2.R - 40, P2.T + 24, C.acc, { b: 1, s: 11 });
+    /* legend in the strip above the energy plot */
+    const lg = (s, x, col) => { const b = text(g, el, s, x, P2.T - 8, col, { b: 1, s: 12, a: 'right' }); g.fillStyle = col; g.globalAlpha = .5; g.fillRect(b[0] - 13, P2.T - 17, 10, 10); g.globalAlpha = 1; return b[0] - 18; };
+    lg('U_E (in C)', lg('U_B (in L)', P2.R, C.acc), C.co);
     const tm = tc * span, x = P1.X(tm); g.strokeStyle = C.ink; g.globalAlpha = .45; g.lineWidth = 1; line(g, x, P1.T, x, P2.B); g.globalAlpha = 1;
     dot(g, x, P1.Y(q(tm)), 5, C.co);
     const Rc = 2 * Math.sqrt(Lv / Cv), crit = d && Math.abs(Rv - Rc) / Rc < .02, reg = !d ? 'No resistance, so it oscillates forever' : crit ? '<b>critically damped</b> (R ≈ R<sub>crit</sub>): back to zero as fast as possible, with no overshoot' : M.reg === 'under' ? '<b>underdamped</b> (R &lt; R<sub>crit</sub>): it oscillates while the amplitude dies away' : '<b>overdamped</b> (R &gt; R<sub>crit</sub>): it creeps back to zero without oscillating';
     const Ttxt = crit ? 'no oscillation, so no period' : M.reg === 'under' ? (d && Rv > 0 ? `ω′ = √(1/LC − R²/4L²) = <b>${sig(M.wd)} rad/s</b>, period T′ = 2π/ω′ = <b>${sig(TAU / M.wd * 1e3)} ms</b>` : `period T = 2π√(LC) = <b>${sig(T0 * 1e3)} ms</b>, f = ${sig(1 / T0)} Hz`) : 'no period';
     res.innerHTML = `ω₀ = 1/√(LC) = <b>${sig(M.w0)} rad/s</b>; ${Ttxt}. ` + (d ? `α = R/2L = ${sig(M.a)} s⁻¹, R<sub>crit</sub> = 2√(L/C) = <b>${sig(Rc)} Ω</b>: ${reg}. ` : reg + '. ') +
-      `At t = ${sig(tm)} ms: q = ${sig(q(tm) * Q0 * 1e6)} μC (Q = ${sig(Q0 * 1e6)} μC), i = ${sig(M.i(tm / 1e3) * Q0 * 1e3)} mA, U<sub>E</sub> = ${(UE(tm) * 100).toFixed(0)}% and U<sub>B</sub> = ${(UB(tm) * 100).toFixed(0)}% of the starting energy U₀ = Q²/2C = ${sig(Q0 * Q0 / 2 / Cv * 1e3)} mJ.`;
+      `At t = ${sig(tm)} ms: q = ${eng(q(tm) * Q0, 'C')} (Q = ${eng(Q0, 'C')}), i = ${eng(M.i(tm / 1e3) * Q0, 'A')}, U<sub>E</sub> = ${(UE(tm) * 100).toFixed(0)}% and U<sub>B</sub> = ${(UB(tm) * 100).toFixed(0)}% of the starting energy U₀ = Q²/2C = ${eng(Q0 * Q0 / 2 / Cv, 'J')}.`;
   };
   scrub(c, ([px]) => { if (!P1) return; tc = clamp(P1.ix(px) / span, 0, 1); draw(); });
   ks.addEventListener('input', () => { setup(); draw(); });
@@ -291,8 +322,8 @@ R.resonance = (el, o) => {
       curve(g, P, I, 1, 12000, C.co, 2.6, null, 800);
       g.strokeStyle = C.warn; g.setLineDash([5, 4]); g.lineWidth = 1.3; line(g, P.X(w0), P.T, P.X(w0), P.B); g.setLineDash([]);
       g.strokeStyle = C.acc; g.lineWidth = 2; const yh = P.Y(Im / Math.SQRT2); line(g, P.X(w1), yh, P.X(w2), yh); line(g, P.X(w1), yh - 5, P.X(w1), yh + 5); line(g, P.X(w2), yh - 5, P.X(w2), yh + 5); });
-    text(g, el, 'ω₀', P.X(w0) + 5, P.T + 26, C.warn, { b: 1 });
-    if (P.X(w2) - P.X(w1) > 40) text(g, el, 'Δω', (P.X(w1) + P.X(w2)) / 2, P.Y(Im / Math.SQRT2) - 7, C.acc, { a: 'center', b: 1, s: 11 });
+    text(g, el, 'ω₀', P.X(w0) + 5, P.T + 14, C.warn, { b: 1, bg: C.zone });
+    if (P.X(w2) - P.X(w1) > 40) text(g, el, 'Δω', (P.X(w1) + P.X(w2)) / 2, P.Y(Im / Math.SQRT2) + 15, C.acc, { a: 'center', b: 1, s: 11, bg: C.zone });
     let hv = '';
     if (wc){ const x = P.X(wc), Iw = I(wc), ph = Math.atan2(wc * Lv - 1 / (wc * Cv), Rv) / DEG; g.strokeStyle = C.ink; g.globalAlpha = .45; g.lineWidth = 1; line(g, x, P.T, x, P.B); g.globalAlpha = 1; dot(g, x, clamp(P.Y(Iw), P.T, P.B), 5, C.ink);
       hv = ` At ω = ${sig(wc)} rad/s: I = <b>${sig(Iw)} A</b>, Z = ${sig(V / Iw)} Ω, phase angle φ = ${neg(ph.toFixed(1))}° (${ph > .5 ? 'inductive' : ph < -.5 ? 'capacitive' : 'at resonance'}).`; }
@@ -308,7 +339,7 @@ R.phasor = (el, o) => {
   const { c, ctx, fit } = canvas(el, w => w >= 560 ? 300 : 560); c.style.touchAction = 'pan-y';
   const cc = ctl(el, rg('f', 'f', 50, 1500, 10, o.f || 400) + rg('R', 'R', 5, 200, 1, o.R || 50) + rg('L', 'L', 1, 50, 1, o.L || 10) + rg('C', 'C', 1, 50, 1, o.C || 10) + '<button type="button" class="wbtn" data-a="p">Pause</button>');
   const S = wire(cc, { f: v => v + ' Hz', R: v => v + ' Ω', L: v => v + ' mH', C: v => v + ' μF' }, () => draw());
-  note(el, 'Source amplitude V = 10 V. The current i is the reference. The actual value of each voltage is the projection of its phasor on the horizontal axis, which is what the traces show. V_L leads i by 90°, V_C lags it by 90°, and V is their vector sum. The rotation is slowed right down.');
+  note(el, 'Source amplitude V = 10 V. The current i is the reference. The actual value of each voltage is the projection of its phasor on the horizontal axis, which is what the traces show. V<sub>L</sub> leads i by 90°, V<sub>C</sub> lags it by 90°, and V is their vector sum. The rotation is slowed right down.');
   const res = out(el); let th = 0;
   const A = anim(el, dt => { th = (th + dt * TAU * .25) % (2 * TAU); draw(); });
   const draw = () => {
@@ -319,13 +350,13 @@ R.phasor = (el, o) => {
     g.strokeStyle = C.line; g.lineWidth = 1; g.beginPath(); g.arc(cx, cy, rad, 0, TAU); g.stroke(); line(g, cx, cy - rad - 8, cx, cy + rad + 8);
     g.strokeStyle = C.mute; line(g, cx - rad - 12, cy, cx + rad + 12, cy);
     const P = (amp, a) => [cx + amp * k * Math.cos(a), cy - amp * k * Math.sin(a)];
-    const vec = (amp, a, col, lw, lab) => { const t = P(amp, a); if (amp * k > 3) arrow(g, cx, cy, t[0], t[1], col, lw); text(g, el, lab, t[0] + 9 * Math.cos(a), t[1] - 9 * Math.sin(a) + 4, col, { b: 1, a: Math.cos(a) < -.3 ? 'right' : Math.cos(a) > .3 ? 'left' : 'center' }); return t; };
+    const vec = (amp, a, col, lw, lab) => { const t = P(amp, a); if (amp * k > 3) arrow(g, cx, cy, t[0], t[1], col, lw); text(g, el, lab, t[0] + 10 * Math.cos(a), t[1] - 10 * Math.sin(a) + 4, col, { b: 1, a: Math.cos(a) < -.3 ? 'right' : Math.cos(a) > .3 ? 'left' : 'center', bg: C.zone }); return t; };
     /* tip-to-tail: from the tip of V_R, the phasor V_L − V_C reaches the tip of V */
     const tR = P(VR, th), tS = P(V, th + ph); g.globalAlpha = .5; g.setLineDash([4, 3]); g.strokeStyle = C.ink; g.lineWidth = 1.2; line(g, tR[0], tR[1], tS[0], tS[1]); g.setLineDash([]); g.globalAlpha = 1;
     vec(VL, th + Math.PI / 2, C.acc, 2.4, 'V_L'); vec(VC, th - Math.PI / 2, C.co, 2.4, 'V_C'); vec(VR, th, C.grn, 2.4, 'V_R');
     const tV = vec(V, th + ph, C.warn, 3.2, 'V');
     g.strokeStyle = C.warn; g.globalAlpha = .6; g.setLineDash([3, 3]); g.lineWidth = 1; line(g, tV[0], tV[1], tV[0], cy); g.setLineDash([]); g.globalAlpha = 1; dot(g, tV[0], cy, 4, C.warn);
-    const ti = P(mx * .45, th); arrow(g, cx, cy, ti[0], ti[1], C.ink, 1.5); text(g, el, 'i', ti[0] + 6 * Math.cos(th + .6), ti[1] - 6 * Math.sin(th + .6) + 4, C.ink, { b: 1 });
+    const ti = P(mx * .45, th); arrow(g, cx, cy, ti[0], ti[1], C.ink, 1.5); text(g, el, 'i', ti[0] + 6 * Math.cos(th + .6), ti[1] - 6 * Math.sin(th + .6) + 4, C.ink, { b: 1, bg: C.zone });
     /* traces against ωt over two cycles; the cursor marks the present phase */
     const T = wide ? frame(g, el, C, w, h, [0, 2 * TAU], [-mx * 1.1, mx * 1.1], { l: SZ + 40, xs: Math.PI, xf: piLab, xt: 'ωt', yl: 'v (V)' })
       : frame(g, el, C, w, h, [0, 2 * TAU], [-mx * 1.1, mx * 1.1], { y: SZ, h: h - SZ, xs: Math.PI, xf: piLab, xt: 'ωt', yl: 'v (V)' });
@@ -333,7 +364,7 @@ R.phasor = (el, o) => {
     const xc = T.X(th); g.strokeStyle = C.ink; g.globalAlpha = .45; g.lineWidth = 1; line(g, xc, T.T, xc, T.B); g.globalAlpha = 1;
     [[VR, 0, C.grn], [VL, Math.PI / 2, C.acc], [VC, -Math.PI / 2, C.co], [V, ph, C.warn]].forEach(([a, d, col]) => dot(g, xc, T.Y(a * Math.cos(th + d)), 4, col));
     const pd = ph / DEG, rel = Math.abs(pd) < .5 ? 'V and i are in phase: this is resonance, X<sub>L</sub> = X<sub>C</sub>' : pd > 0 ? `V <b>leads</b> i by ${pd.toFixed(1)}° (X<sub>L</sub> &gt; X<sub>C</sub>, inductive)` : `V <b>lags</b> i by ${(-pd).toFixed(1)}° (X<sub>C</sub> &gt; X<sub>L</sub>, capacitive)`;
-    res.innerHTML = `X<sub>L</sub> = ωL = <b>${sig(XL)} Ω</b>, X<sub>C</sub> = 1/ωC = <b>${sig(XC)} Ω</b>, Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²) = <b>${sig(Z)} Ω</b>, φ = arctan((X<sub>L</sub> − X<sub>C</sub>)/R) = <b>${neg(pd.toFixed(1))}°</b>: ${rel}. I = V/Z = ${sig(I * 1e3)} mA; amplitudes V<sub>R</sub> = ${sig(VR)} V, V<sub>L</sub> = ${sig(VL)} V, V<sub>C</sub> = ${sig(VC)} V. Resonance at f₀ = ${sig(1 / (TAU * Math.sqrt(Lv * Cv)))} Hz.`;
+    res.innerHTML = `X<sub>L</sub> = ωL = <b>${sig(XL)} Ω</b>, X<sub>C</sub> = 1/ωC = <b>${sig(XC)} Ω</b>, Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²) = <b>${sig(Z)} Ω</b>, φ = arctan((X<sub>L</sub> − X<sub>C</sub>)/R) = <b>${neg(pd.toFixed(1))}°</b>: ${rel}. I = V/Z = ${eng(I, 'A')}; amplitudes V<sub>R</sub> = ${sig(VR)} V, V<sub>L</sub> = ${sig(VL)} V, V<sub>C</sub> = ${sig(VC)} V. Resonance at f₀ = ${sig(1 / (TAU * Math.sqrt(Lv * Cv)))} Hz.`;
   };
   playBtn(cc.querySelector('[data-a=p]'), A, draw);
   live(el, draw); A.kick();
@@ -356,22 +387,22 @@ R.bpath = (el, o) => {
     const r = m * v / (e * B), T = TAU * m / (e * B), Tref = TAU * mp / (e * .5), pc = h / 26, rp = r * 100 * pc; // pc = px per cm
     Tvis = clamp(2.5 * T / Tref, .8, 40);
     /* positive charges start at the bottom of the circle, negative ones at the top, both moving to the right */
-    const cx = rp <= h / 2 - 18 ? w / 2 : Math.max(40, w * .2), cy = q > 0 ? Math.min(h / 2, h - 18 - rp) : Math.max(h / 2, 18 + rp), a0 = q > 0 ? -Math.PI / 2 : Math.PI / 2;
+    /* keep the path between the label strip at the top (30 px) and the scale bar at the bottom (34 px) */
+    const cx = 2 * rp <= h - 64 ? w / 2 : Math.max(40, w * .2), cy = q > 0 ? Math.min(h / 2, h - 34 - rp) : Math.max(h / 2, 30 + rp), a0 = q > 0 ? -Math.PI / 2 : Math.PI / 2;
     let aN = a0 + q * ang; const X0 = cx + rp * Math.cos(aN), Y0 = cy - rp * Math.sin(aN);
     if (X0 < -40 || X0 > w + 40 || Y0 < -40 || Y0 > h + 40){ ang = 0; swept = 0; aN = a0; } // off screen: send in a new particle
-    g.strokeStyle = C.mute; g.globalAlpha = .4; g.lineWidth = 1.2;
-    for (let x = 16; x < w; x += 30) for (let y = 16; y < h; y += 30){ line(g, x - 3.5, y - 3.5, x + 3.5, y + 3.5); line(g, x - 3.5, y + 3.5, x + 3.5, y - 3.5); }
-    g.globalAlpha = 1; text(g, el, 'B into the page', 8, 14, C.mute, { s: 11, b: 1 });
+    const tB = text(g, el, 'B into the page', 8, 15, C.mute, { s: 11, b: 1, dry: 1 }), sb = [6, h - 32, 5 * pc + 14, 28];
+    crosses(g, C, 0, 0, w, h, 30, .4, [tB, sb]); text(g, el, 'B into the page', 8, 15, C.mute, { s: 11, b: 1 });
     /* the orbit: faint full circle, solid path so far */
     g.strokeStyle = C.co; g.globalAlpha = .3; g.setLineDash([5, 5]); g.lineWidth = 1.2; g.beginPath(); g.arc(cx, cy, rp, 0, TAU); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
     g.strokeStyle = C.co; g.lineWidth = 2.4; g.beginPath(); if (swept >= TAU) g.arc(cx, cy, rp, 0, TAU); else if (swept > 0) g.arc(cx, cy, rp, -a0, -(a0 + q * swept), q > 0); g.stroke();
     const X = cx + rp * Math.cos(aN), Y = cy - rp * Math.sin(aN), tv = [-q * Math.sin(aN), -q * Math.cos(aN)], fc = [-Math.cos(aN), Math.sin(aN)];
-    arrow(g, X, Y, X + tv[0] * 42, Y + tv[1] * 42, C.acc, 2.6); text(g, el, 'v', X + tv[0] * 52, Y + tv[1] * 52 + 4, C.acc, { b: 1, a: 'center' });
-    arrow(g, X, Y, X + fc[0] * 34, Y + fc[1] * 34, C.warn, 2.6); text(g, el, 'F', X + fc[0] * 45, Y + fc[1] * 45 + 4, C.warn, { b: 1, a: 'center' });
+    arrow(g, X, Y, X + tv[0] * 42, Y + tv[1] * 42, C.acc, 2.6); arrow(g, X, Y, X + fc[0] * 34, Y + fc[1] * 34, C.warn, 2.6);
+    text(g, el, 'v', X + tv[0] * 53, Y + tv[1] * 53, C.acc, { b: 1, a: 'center', bl: 'middle', bg: C.zone }); text(g, el, 'F', X + fc[0] * 45, Y + fc[1] * 45, C.warn, { b: 1, a: 'center', bl: 'middle', bg: C.zone });
     dot(g, X, Y, 7, q > 0 ? C.warn : C.co); text(g, el, q > 0 ? '+' : '−', X, Y + 1, '#fff', { a: 'center', bl: 'middle', b: 1, s: 12 });
     g.strokeStyle = C.ink; g.lineWidth = 2; line(g, 12, h - 12, 12 + 5 * pc, h - 12); line(g, 12, h - 16, 12, h - 8); line(g, 12 + 5 * pc, h - 16, 12 + 5 * pc, h - 8); text(g, el, '5 cm', 12 + 2.5 * pc, h - 18, C.ink, { a: 'center', s: 11 });
     const KE = .5 * m * v * v / e / 1e3;
-    res.innerHTML = `r = mv/|q|B = <b>${r >= 1 ? sig(r) + ' m' : sig(r * 100) + ' cm'}</b>, period T = 2πm/|q|B = <b>${sig(T * 1e9)} ns</b> (f = ${sig(1 / T / 1e6)} MHz, ω = |q|B/m = ${sci(TAU / T)} rad/s). |F| = |q|vB = ${sci(e * v * B)} N; kinetic energy ½mv² = ${sig(KE)} keV. ${q > 0 ? 'A positive charge goes round counterclockwise' : 'A negative charge goes round clockwise'}${2 * rp > h ? '; this circle is bigger than the window, so you only see an arc' : ''}.`;
+    res.innerHTML = `r = mv/|q|B = <b>${r >= 1 ? sig(r) + ' m' : sig(r * 100) + ' cm'}</b>, period T = 2πm/|q|B = <b>${eng(T, 's')}</b> (f = ${eng(1 / T, 'Hz')}, ω = |q|B/m = ${sci(TAU / T)} rad/s). |F| = |q|vB = ${sci(e * v * B)} N; kinetic energy ½mv² = ${sig(KE)} keV. ${q > 0 ? 'A positive charge goes round counterclockwise' : 'A negative charge goes round clockwise'}${2 * rp > h ? '; this circle is bigger than the window, so you only see an arc' : ''}.`;
   };
   sg.addEventListener('input', reset); playBtn(cc.querySelector('[data-a=p]'), A, draw);
   live(el, draw); A.kick();
@@ -388,7 +419,7 @@ R.ewave = (el, o) => {
   const A = anim(el, dt => { shift += 70 * dt; draw(); });
   const band = l => l < 380 ? 'ultraviolet' : l < 450 ? 'visible, violet' : l < 495 ? 'visible, blue' : l < 570 ? 'visible, green' : l < 590 ? 'visible, yellow' : l < 620 ? 'visible, orange' : l <= 750 ? 'visible, red' : 'infrared';
   const draw = () => {
-    const [w, h] = fit(), C = colors(el), g = ctx, lam = S.v('lam'), x0 = 64, x1 = w - 24, cy = h * .48, Ay = h * .3, Az = h * .3, zv = [-.62, .42];
+    const [w, h] = fit(), C = colors(el), g = ctx, lam = S.v('lam'), Ay = h * .3, Az = Math.min(h * .3, w * .15), zv = [-.62, .42], x0 = Math.round(.62 * 1.25 * Az + 14), x1 = Math.round(w - .62 * Az - 18), cy = h * .48;
     const lp = lam / 3000 * (x1 - x0), k = TAU / lp, E = x => Math.sin(k * (x - x0 - shift));
     const Pz = (x, z) => [x + z * zv[0] * Az, cy + z * zv[1] * Az];
     /* the x-y and x-z planes */
@@ -400,7 +431,7 @@ R.ewave = (el, o) => {
     g.strokeStyle = C.ink; g.lineWidth = 1.5; line(g, x0 - 20, cy, x1 + 4, cy); g.fillStyle = C.ink; head(g, x1 + 12, cy, 0, 9);
     wave(C.warn, (x, s) => [x, cy - s * E(x) * Ay]);
     arrow(g, x0, cy, x0, cy - Ay - 18, C.ink, 1.5); const zt = Pz(x0, 1.25); arrow(g, x0, cy, zt[0], zt[1], C.ink, 1.5);
-    text(g, el, 'y (E)', x0 + 6, cy - Ay - 10, C.warn, { b: 1 }); text(g, el, 'z (B)', Math.max(zt[0], 24), zt[1] + 16, C.co, { b: 1, a: 'center' }); text(g, el, 'x', x1 + 2, cy - 10, C.ink, { b: 1 });
+    text(g, el, 'y (E)', x0 + 6, cy - Ay - 10, C.warn, { b: 1 }); text(g, el, 'z (B)', Math.max(zt[0], 24), zt[1] + 16, C.co, { b: 1, a: 'center' }); text(g, el, 'x', x1 + 4, cy - 12, C.ink, { b: 1, bg: C.zone });
     const ly = h - 22; g.strokeStyle = C.mute; g.lineWidth = 1.2; line(g, x1 - lp, ly, x1, ly); line(g, x1 - lp, ly - 4, x1 - lp, ly + 4); line(g, x1, ly - 4, x1, ly + 4); text(g, el, 'λ = ' + lam + ' nm', x1, h - 6, C.mute, { a: 'right', s: 11 });
     const cl = 2.998e8, L = lam * 1e-9, f = cl / L;
     res.innerHTML = `λ = <b>${lam} nm</b> (${band(lam)}), f = c/λ = <b>${sig(f / 1e12)} THz</b>, period T = ${sig(1 / f * 1e15)} fs, k = 2π/λ = ${sci(TAU / L)} rad/m, ω = 2πf = ${sci(TAU * f)} rad/s. For E<sub>max</sub> = 100 V/m, B<sub>max</sub> = E<sub>max</sub>/c = ${sci(100 / cl)} T.`;
@@ -418,7 +449,7 @@ R.snell = (el, o) => {
   const cc = ctl(el, sel(NP, 0) + rg('t', 'θ<sub>a</sub>', 0, 89, .5, o.theta ?? 40) + rg('n1', 'n<sub>a</sub>', 1, 2.5, .01, o.n1 || 1) + rg('n2', 'n<sub>b</sub>', 1, 2.5, .01, o.n2 || 1.5));
   const ps = cc.querySelector('select');
   const S = wire(cc, { t: v => v.toFixed(1) + '°', n1: v => v.toFixed(2), n2: v => v.toFixed(2) }, () => { ps.value = '0'; draw(); });
-  note(el, 'Light comes from the top medium (n_a) and meets the bottom one (n_b). Angles are measured from the normal. Going into a medium with a larger n bends the ray toward the normal. Going from a larger n to a smaller n, past the critical angle nothing gets through.');
+  note(el, 'Light comes from the top medium (n<sub>a</sub>) and meets the bottom one (n<sub>b</sub>). Angles are measured from the normal. Going into a medium with a larger n bends the ray toward the normal. Going from a larger n to a smaller n, past the critical angle nothing gets through.');
   const res = out(el);
   const draw = () => {
     const [w, h] = fit(), C = colors(el), g = ctx, n1 = S.v('n1'), n2 = S.v('n2'), t1 = S.v('t') * DEG, cx = w / 2, cy = h / 2, L = Math.min(w / 2 - 10, h / 2) * .95;
@@ -433,9 +464,9 @@ R.snell = (el, o) => {
     ray(cx, cy, cx + L * Math.sin(t1), cy - L * c1, C.acc, 1 + 2 * Rf, .25 + .75 * Rf);
     if (!tir) ray(cx, cy, cx + L * Math.sin(t2), cy + L * Math.cos(t2), C.acc, 1 + 2 * (1 - Rf), .25 + .75 * (1 - Rf));
     const arc = (a0, a1, r, col, lab) => { g.strokeStyle = col; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, r, a0, a1, a1 < a0); g.stroke(); const m = (a0 + a1) / 2; text(g, el, lab, cx + (r + 14) * Math.cos(m), cy + (r + 14) * Math.sin(m) + 4, col, { a: 'center', b: 1, s: 12 }); };
-    if (t1 > .05){ arc(-Math.PI / 2, -Math.PI / 2 - t1, 42, C.ink, 'θa'); arc(-Math.PI / 2, -Math.PI / 2 + t1, 34, C.mute, 'θr'); }
-    if (!tir && t2 > .05) arc(Math.PI / 2, Math.PI / 2 - t2, 42, C.ink, 'θb');
-    if (tir) text(g, el, 'Total internal reflection', cx + 12, cy + 26, C.warn, { b: 1, s: 14 });
+    if (t1 > .05){ arc(-Math.PI / 2, -Math.PI / 2 - t1, 42, C.ink, 'θ_a'); arc(-Math.PI / 2, -Math.PI / 2 + t1, 34, C.mute, 'θ_r'); }
+    if (!tir && t2 > .05) arc(Math.PI / 2, Math.PI / 2 - t2, 42, C.ink, 'θ_b');
+    if (tir){ const tt = 'Total internal reflection', o2 = { b: 1, s: 14 }; if (cx + 12 + text(g, el, tt, 0, 0, C.warn, Object.assign({ dry: 1 }, o2))[2] < w - 6) text(g, el, tt, cx + 12, cy + 26, C.warn, o2); else { text(g, el, 'Total internal', cx + 12, cy + 26, C.warn, o2); text(g, el, 'reflection', cx + 12, cy + 44, C.warn, o2); } }
     const tcTxt = n1 > n2 ? ` Critical angle θ<sub>crit</sub> = arcsin(n<sub>b</sub>/n<sub>a</sub>) = <b>${(Math.asin(n2 / n1) / DEG).toFixed(1)}°</b>.` : ' No critical angle here, because n<sub>a</sub> ≤ n<sub>b</sub>.';
     res.innerHTML = (tir ? `θ<sub>a</sub> = ${(t1 / DEG).toFixed(1)}° is past the critical angle: n<sub>a</sub> sin θ<sub>a</sub> = ${(n1 * Math.sin(t1)).toFixed(3)} &gt; n<sub>b</sub>, so there is no refracted ray. <b>Total internal reflection</b>: all the light is reflected.`
       : `n<sub>a</sub> sin θ<sub>a</sub> = n<sub>b</sub> sin θ<sub>b</sub>: ${n1.toFixed(2)} × sin ${(t1 / DEG).toFixed(1)}° = ${n2.toFixed(2)} × sin θ<sub>b</sub>, so θ<sub>b</sub> = <b>${(t2 / DEG).toFixed(1)}°</b>. Reflected at θ<sub>r</sub> = θ<sub>a</sub>; about ${(Rf * 100).toFixed(1)}% of unpolarized light is reflected.`) + tcTxt;
@@ -460,20 +491,20 @@ R.malus = (el, o) => {
     show(S.lab('al'), mid); mb.textContent = mid ? 'Remove the middle polarizer' : 'Add a middle polarizer'; mb.setAttribute('aria-pressed', mid ? 'true' : 'false'); mb.classList.toggle('on', mid);
     const [w, h] = fit(), C = colors(el), g = ctx, th = S.v('th') * DEG, al = mid ? S.v('al') * DEG : 0;
     const I1 = .5, Im = mid ? I1 * Math.cos(al) ** 2 : I1, I2 = Im * Math.cos(th - al) ** 2;
-    const yb = 78, ry = 52, rx = 16, xs = 22, xP = w * .3, xM = w * .52, xA = w * .74, xe = w - 16;
+    const two = w < 520, yb = two ? 88 : 78, ry = 52, rx = 16, xs = 22, xP = w * .3, xM = w * .52, xA = w * .74, xe = w - 16; // narrow: labels on two lines
     const seg = [[xs, xP, 1, null, 'I₀'], [xP, mid ? xM : xA, I1, 0, 'I₁']].concat(mid ? [[xM, xA, Im, al, 'I₂']] : [], [[xA, xe, I2, th, mid ? 'I₃' : 'I₂']]);
     const pol = (x, y, b, len, col) => { const dx = Math.sin(b) * .42 * len, dy = -Math.cos(b) * len; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 2; line(g, x - dx, y - dy, x + dx, y + dy); head(g, x + dx, y + dy, Math.atan2(dy, dx), 7); head(g, x - dx, y - dy, Math.atan2(-dy, -dx), 7); };
     seg.forEach(([a, b, I, ang]) => { g.fillStyle = C.acc; g.globalAlpha = .12 + .7 * I; g.fillRect(a, yb - 8, b - a, 16); g.globalAlpha = 1;
       const m = (a + b) / 2; if (ang === null) [0, 45, 90, 135].forEach(d => pol(m, yb, d * DEG, 24, C.ink)); else if (I > .004) pol(m, yb, ang, 30 * Math.sqrt(I / .5), C.ink); });
     const disc = (x, ang, lab) => { g.fillStyle = C.co; g.globalAlpha = .1; g.beginPath(); g.ellipse(x, yb, rx, ry, 0, 0, TAU); g.fill(); g.globalAlpha = 1; g.strokeStyle = C.ink; g.lineWidth = 1.5; g.beginPath(); g.ellipse(x, yb, rx, ry, 0, 0, TAU); g.stroke();
-      g.strokeStyle = C.warn; g.lineWidth = 3; line(g, x - Math.sin(ang) * rx * .95, yb + Math.cos(ang) * ry * .95, x + Math.sin(ang) * rx * .95, yb - Math.cos(ang) * ry * .95); text(g, el, lab, x, yb - ry - 8, C.ink, { a: 'center', b: 1, s: 11 }); };
+      g.strokeStyle = C.warn; g.lineWidth = 3; line(g, x - Math.sin(ang) * rx * .95, yb + Math.cos(ang) * ry * .95, x + Math.sin(ang) * rx * .95, yb - Math.cos(ang) * ry * .95); const [l1, l2] = lab.split(' · '); if (two){ text(g, el, l1, x, yb - ry - 20, C.ink, { a: 'center', b: 1, s: 11 }); text(g, el, l2, x, yb - ry - 7, C.ink, { a: 'center', b: 1, s: 11 }); } else text(g, el, lab, x, yb - ry - 8, C.ink, { a: 'center', b: 1, s: 11 }); };
     disc(xP, 0, 'polarizer 1 · 0°'); if (mid) disc(xM, al, `middle · ${S.v('al')}°`); disc(xA, th, `analyzer · ${S.v('th')}°`);
     text(g, el, 'unpolarized', (xs + xP) / 2, yb + 30, C.mute, { a: 'center', s: 11 });
     /* intensity bars under each stretch of beam */
-    const bt = yb + ry + 24, bb = h - 22, bh = bb - bt;
+    const bt = yb + ry + 24, bb = h - (two ? 34 : 22), bh = bb - bt;
     g.strokeStyle = C.mute; g.lineWidth = 1; line(g, 10, bb, w - 10, bb);
     seg.forEach(([a, b, I, , lab]) => { const m = (a + b) / 2, bw = Math.min(40, (b - a) * .5); g.fillStyle = C.acc; g.fillRect(m - bw / 2, bb - bh * I, bw, bh * I); g.strokeStyle = C.ink; g.globalAlpha = .4; g.lineWidth = 1; g.strokeRect(m - bw / 2, bt, bw, bh); g.globalAlpha = 1;
-      text(g, el, lab + ' = ' + (I === 1 ? 'I₀' : I.toFixed(3) + ' I₀'), m, bb + 15, C.ink, { a: 'center', s: 11, b: 1 }); });
+      const vt = I === 1 ? 'I₀' : I.toFixed(3) + ' I₀'; if (two){ text(g, el, lab + ' =', m, bb + 15, C.ink, { a: 'center', s: 11, b: 1 }); text(g, el, vt, m, bb + 28, C.ink, { a: 'center', s: 11, b: 1 }); } else text(g, el, lab + ' = ' + vt, m, bb + 15, C.ink, { a: 'center', s: 11, b: 1 }); });
     const d = S.v('th') - S.v('al');
     res.innerHTML = 'After polarizer 1: I₁ = I₀/2 = 0.500 I₀ (half of unpolarized light always gets through). ' + (mid
       ? `After the middle one: I₂ = I₁ cos²α = 0.5 cos²${S.v('al')}° = ${Im.toFixed(3)} I₀. After the analyzer: I₃ = I₂ cos²(θ − α) = ${Im.toFixed(3)} × cos²${neg(d)}° = <b>${I2.toFixed(3)} I₀</b>.`
@@ -499,7 +530,7 @@ R.lens = (el, o) => {
     const inf = s === f, sp = inf ? Infinity : s * f / (s - f), m = inf ? Infinity : -sp / s, ym = -f / (s - f);
     const xImg = mir ? -sp : sp; // where the image sits on the page (the mirror sends light back to the left)
     g.strokeStyle = C.mute; g.lineWidth = 1; line(g, 0, cy, w, cy);
-    (mir ? [[-f, 'F'], [-2 * f, 'C']] : [[-f, 'F₁'], [f, 'F₂']]).forEach(([x, l]) => { if (Math.abs(x) > XR) return; dot(g, X(x), cy, 3.5, C.ink); text(g, el, l, X(x), cy + 17, C.ink, { a: 'center', s: 11, b: 1 }); });
+    const pts = (mir ? [[-f, 'F'], [-2 * f, 'C']] : [[-f, 'F₁'], [f, 'F₂']]).filter(([x]) => Math.abs(x) <= XR); pts.forEach(([x]) => dot(g, X(x), cy, 3.5, C.ink));
     /* the lens symbol (arrowheads out: converging, in: diverging) or the mirror */
     const hh = 2.6 * sy; g.strokeStyle = C.co; g.fillStyle = C.co; g.lineWidth = 2.5;
     if (!mir){ line(g, cx, cy - hh, cx, cy + hh); head(g, cx, cy - hh, f > 0 ? -Math.PI / 2 : Math.PI / 2, 10); head(g, cx, cy + hh, f > 0 ? Math.PI / 2 : -Math.PI / 2, 10); }
@@ -510,8 +541,15 @@ R.lens = (el, o) => {
     g.strokeStyle = C.acc; g.lineWidth = 1.8; rays.forEach(([yh, sl]) => { line(g, X(-s), Y(1), X(0), Y(yh)); line(g, X(0), Y(yh), X(edge), Y(yh + sl * edge)); });
     const virt = !inf && sp < 0;
     if (virt){ g.strokeStyle = C.acc; g.globalAlpha = .6; g.setLineDash([5, 4]); g.lineWidth = 1.3; rays.forEach(([yh]) => line(g, X(0), Y(yh), X(xImg), Y(m))); g.setLineDash([]); g.globalAlpha = 1; }
-    arrow(g, X(-s), cy, X(-s), Y(1), C.ink, 3); text(g, el, 'object', X(-s), cy + 17, C.ink, { a: 'center', s: 11 });
-    if (!inf && Math.abs(xImg) < XR * 1.6){ g.setLineDash(virt ? [6, 4] : []); arrow(g, X(xImg), cy, X(xImg), clamp(Y(m), -2000, 2000), C.warn, 3); g.setLineDash([]); text(g, el, virt ? 'virtual image' : 'real image', X(xImg), m > 0 ? cy + 17 : cy - 8, C.warn, { a: 'center', s: 11, b: 1 }); }
+    arrow(g, X(-s), cy, X(-s), Y(1), C.ink, 3);
+    const showImg = !inf && Math.abs(xImg) < XR * 1.6;
+    if (showImg){ g.setLineDash(virt ? [6, 4] : []); arrow(g, X(xImg), cy, X(xImg), clamp(Y(m), -2000, 2000), C.warn, 3); g.setLineDash([]); }
+    /* labels on the axis: the point labels first, then object and image, each moved to a free row if its place is taken */
+    const PL = placer(g, el, w, h), lo = { a: 'center', s: 11, b: 1, bg: C.zone }, rows = up => up ? [cy - 8, cy - 23, cy - 38] : [cy + 17, cy + 32, cy + 47];
+    PL.add([X(-s) - 2, Y(1) - 2, 4, cy - Y(1) + 4]); if (showImg) PL.add([X(xImg) - 2, Math.min(cy, Y(m)), 4, Math.abs(cy - Y(m))]);
+    pts.forEach(([x, l]) => PL.pick(l, [[X(x), cy + 17], [X(x), cy - 8], [X(x), cy + 31]], C.ink, lo));
+    PL.pick('object', rows(false).map(y => [X(-s), y]), C.ink, Object.assign({}, lo, { b: 0 }));
+    if (showImg){ const up = m < 0; PL.pick(virt ? 'virtual image' : 'real image', rows(up).concat(rows(!up)).map(y => [X(xImg), y]), C.warn, lo); }
     const kind = mir ? (f > 0 ? 'Concave mirror' : 'Convex mirror') : (f > 0 ? 'Converging lens' : 'Diverging lens');
     res.innerHTML = inf ? `${kind}, f = ${f} cm, s = ${s} cm: the object is at the focal point, so the rays leave parallel and the image is at infinity.`
       : `${kind}: 1/s′ = 1/f − 1/s = 1/${f < 0 ? '(' + neg(f) + ')' : f} − 1/${s}, so s′ = <b>${sig(sp)} cm</b>, and m = −s′/s = <b>${sig(m)}</b>. The image is <b>${sp > 0 ? 'real' : 'virtual'}</b> (${sp > 0 ? (mir ? 'in front of the mirror' : 'on the far side of the lens') : (mir ? 'behind the mirror' : 'on the same side as the object')}), <b>${m > 0 ? 'upright' : 'inverted'}</b> and ${Math.abs(m) > 1.005 ? 'enlarged' : Math.abs(m) < .995 ? 'reduced' : 'the same size'}${Math.abs(xImg) > XR ? '; it is off the edge of the picture' : ''}.`;
@@ -539,7 +577,7 @@ R.slits = (el, o) => {
     const env = u => { const b = Math.PI * a * u; return Math.abs(b) < 1e-9 ? 1 : (Math.sin(b) / b) ** 2; };
     const arr = u => { if (N === 1) return 1; const p = TAU * d * u, sh = Math.sin(p / 2); return Math.abs(sh) < 1e-9 ? 1 : (Math.sin(N * p / 2) / (N * sh)) ** 2; };
     const I = u => env(u) * arr(u);
-    P = frame(g, el, C, w, h, [-1, 1], [0, 1.08], { t: 46, xs: .25, ys: .5, xt: 'sin θ', yl: 'I / I₀' });
+    P = frame(g, el, C, w, h, [-1, 1], [0, 1.08], { t: 46, xs: .25, ys: .5, xt: 'sin θ', yl: 'I / I₀', yin: 1 });
     /* the screen strip */
     for (let px = Math.floor(P.L); px < P.R; px++){ g.fillStyle = C.warn; g.globalAlpha = Math.pow(clamp(I(P.ix(px + .5)), 0, 1), .6); g.fillRect(px, 6, 1.2, 22); }
     g.globalAlpha = 1; g.strokeStyle = C.line; g.lineWidth = 1; g.strokeRect(P.L, 6, P.R - P.L, 22);
@@ -581,11 +619,11 @@ R.gamma = (el, o) => {
     const P = frame(g, el, C, w, h, [0, 1], [0, 24], { xs: .1, ys: 4, xt: 'v/c', yl: 'γ' });
     clip(g, P, () => { curve(g, P, x => 1 / Math.sqrt(1 - x * x), 0, .9995, C.co, 2.6, null, 800); g.strokeStyle = C.mute; g.setLineDash([4, 4]); g.lineWidth = 1; line(g, P.X(1), P.T, P.X(1), P.B); g.setLineDash([]); });
     g.strokeStyle = C.warn; g.setLineDash([4, 3]); g.lineWidth = 1.2; line(g, P.X(b), P.B, P.X(b), P.Y(G)); line(g, P.L, P.Y(G), P.X(b), P.Y(G)); g.setLineDash([]);
-    dot(g, P.X(b), P.Y(G), 6, C.warn); text(g, el, 'γ = ' + G.toFixed(3), P.X(b) - 8, P.Y(G) - 10, C.warn, { a: 'right', b: 1 });
+    dot(g, P.X(b), P.Y(G), 6, C.warn); text(g, el, 'γ = ' + G.toFixed(3), P.X(b) - 9, P.Y(G) - 10, C.warn, { a: 'right', b: 1, bg: C.zone });
     /* a 1 m rod at rest and the same rod moving past */
-    const x0 = P.L + 14, y0 = P.T + 32, L0 = Math.min(150, (P.R - P.L) * .35);
-    text(g, el, '1 m rod at rest', x0, y0 - 6, C.mute, { s: 11 }); g.fillStyle = C.ink; g.globalAlpha = .55; g.fillRect(x0, y0, L0, 7); g.globalAlpha = 1;
-    text(g, el, 'the same rod moving past you', x0, y0 + 28, C.mute, { s: 11 }); g.fillStyle = C.acc; g.fillRect(x0, y0 + 34, L0 / G, 7);
+    const x0 = P.L + 14, y0 = P.T + Math.max(30, (P.B - P.T) * .28), L0 = Math.min(150, (P.R - P.L) * .35);
+    text(g, el, '1 m rod at rest', x0, y0 - 6, C.mute, { s: 11, bg: C.zone }); g.fillStyle = C.ink; g.globalAlpha = .55; g.fillRect(x0, y0, L0, 7); g.globalAlpha = 1;
+    text(g, el, 'the same rod moving past you', x0, y0 + 28, C.mute, { s: 11, bg: C.zone }); g.fillStyle = C.acc; g.fillRect(x0, y0 + 34, L0 / G, 7);
     const KE = (G - 1) * .511, KN = .5 * .511 * b * b;
     res.innerHTML = `v = ${bf(S.v('u'))}c = ${sci(b * 2.998e8)} m/s, γ = 1/√(1 − v²/c²) = <b>${G.toFixed(4)}</b>. A clock that ticks 1 s in its own frame takes <b>${sig(G, 4)} s</b> by your clocks (Δt = γΔt₀). A 1 m rod moving lengthwise measures <b>${sig(1 / G, 4)} m</b> (L = L₀/γ). An electron at this speed has kinetic energy K = (γ − 1)mc² = <b>${sig(KE)} MeV</b>; Newton's ½mv² would say ${sig(KN)} MeV.`;
   };
@@ -619,12 +657,12 @@ R.qubit = (el, o) => {
     const ring = (f, col, lw, al) => { g.strokeStyle = col; g.lineWidth = lw; for (let k = 0; k < 96; k++){ const p = pj(f(k / 96 * TAU)), q = pj(f((k + 1) / 96 * TAU)); g.globalAlpha = p[2] < 0 ? al * .45 : al; g.setLineDash(p[2] < 0 ? [3, 3] : []); line(g, p[0], p[1], q[0], q[1]); } g.setLineDash([]); g.globalAlpha = 1; };
     ring(t => [Math.cos(t), Math.sin(t), 0], C.mute, 1.2, .9); // equator
     ring(t => [Math.sin(t) * Math.cos(ph), Math.sin(t) * Math.sin(ph), Math.cos(t)], C.co, 1, .35); // meridian through the state
-    const ax = (v, l) => { const p = pj(v), q = pj(v.map(x => -x)); g.strokeStyle = C.mute; g.globalAlpha = .6; g.setLineDash([2, 3]); g.lineWidth = 1; line(g, q[0], q[1], p[0], p[1]); g.setLineDash([]); g.globalAlpha = 1; const e = pj(v.map(x => x * 1.2)); text(g, el, l, e[0], e[1] + 4, C.mute, { a: 'center', b: 1, s: 12 }); };
+    const ax = (v, l) => { const p = pj(v), q = pj(v.map(x => -x)); g.strokeStyle = C.mute; g.globalAlpha = .6; g.setLineDash([2, 3]); g.lineWidth = 1; line(g, q[0], q[1], p[0], p[1]); g.setLineDash([]); g.globalAlpha = 1; const e = pj(v.map(x => x * 1.2)); if (l) text(g, el, l, e[0], e[1] + 4, C.mute, { a: 'center', b: 1, s: 12, bg: C.zone }); };
     ax([1, 0, 0], '|+⟩'); ax([0, 1, 0], '|+i⟩'); ax([0, 0, 1], '');
     const e0 = pj([0, 0, 1.13]), e1 = pj([0, 0, -1.13]); text(g, el, '|0⟩', e0[0], e0[1], C.ink, { a: 'center', b: 1, s: 13 }); text(g, el, '|1⟩', e1[0], e1[1] + 10, C.ink, { a: 'center', b: 1, s: 13 });
     const v = [Math.sin(th) * Math.cos(ph), Math.sin(th) * Math.sin(ph), Math.cos(th)], tip = pj(v), foot = pj([v[0], v[1], 0]), o0 = pj([0, 0, 0]);
     g.strokeStyle = C.acc; g.globalAlpha = .6; g.setLineDash([3, 3]); g.lineWidth = 1.2; line(g, tip[0], tip[1], foot[0], foot[1]); line(g, o0[0], o0[1], foot[0], foot[1]); g.setLineDash([]); g.globalAlpha = 1;
-    arrow(g, o0[0], o0[1], tip[0], tip[1], C.acc, 3); dot(g, tip[0], tip[1], 5, C.acc); text(g, el, '|ψ⟩', tip[0] + 8, tip[1] - 6, C.acc, { b: 1, s: 13 });
+    arrow(g, o0[0], o0[1], tip[0], tip[1], C.acc, 3); dot(g, tip[0], tip[1], 5, C.acc); text(g, el, '|ψ⟩', tip[0] + 8, tip[1] - 6, C.acc, { b: 1, s: 13, bg: C.zone });
     /* probability bars, with counts from the last 100 measurements beside them */
     const p0 = Math.cos(th / 2) ** 2, p1 = 1 - p0;
     const bx0 = wide ? SZ + 30 : 40, bx1 = w - 16, by0 = wide ? 44 : SZ + 34, by1 = h - 30, bh = by1 - by0, colw = (bx1 - bx0) / 2, bw = Math.min(46, colw * .32);
@@ -633,7 +671,7 @@ R.qubit = (el, o) => {
       g.fillStyle = col; g.fillRect(mx - bw - 3, by1 - bh * p, bw, bh * p); text(g, el, (p * 100).toFixed(1) + '%', mx - bw / 2 - 3, by1 - bh * p - 6, col, { a: 'center', b: 1, s: 12 });
       if (counts){ const n = counts[i]; g.strokeStyle = col; g.lineWidth = 2; g.strokeRect(mx + 3, by1 - bh * n / 100, bw, bh * n / 100); text(g, el, String(n), mx + 3 + bw / 2, by1 - bh * n / 100 - 6, C.ink, { a: 'center', b: 1, s: 12 }); }
       text(g, el, l, mx, by1 + 18, C.ink, { a: 'center', b: 1, s: 13 }); });
-    text(g, el, counts ? 'filled: probability · outlined: counts out of 100' : 'probabilities', bx0, by0 - 26, C.mute, { s: 11 });
+    if (counts){ const t1 = 'filled: probability · outlined: counts out of 100'; if (text(g, el, t1, 0, 0, C.mute, { s: 11, dry: 1 })[2] < w - bx0 - 4) text(g, el, t1, bx0, by0 - 26, C.mute, { s: 11 }); else { text(g, el, 'filled: probability', bx0, by0 - 32, C.mute, { s: 11 }); text(g, el, 'outlined: counts out of 100', bx0, by0 - 18, C.mute, { s: 11 }); } } else text(g, el, 'probabilities', bx0, by0 - 26, C.mute, { s: 11 });
     const r3 = x => neg((Math.abs(x) < 5e-4 ? 0 : x).toFixed(3)), r2 = x => neg((Math.abs(x) < 5e-3 ? 0 : x).toFixed(2)), [a, b] = amps();
     const cpx = z => Math.abs(z[1]) < 5e-4 ? r3(z[0]) : Math.abs(z[0]) < 5e-4 ? r3(z[1]) + 'i' : `(${r3(z[0])} ${z[1] < 0 ? '−' : '+'} ${Math.abs(z[1]).toFixed(3)}i)`;
     const t1 = cpx(b), sg1 = t1[0] === '−' ? ' − ' : ' + ', b1 = t1[0] === '−' ? t1.slice(1) : t1;
@@ -673,11 +711,13 @@ R.gauss = (el, o) => {
   const ks = cc.querySelector('select');
   const S = wire(cc, { r: v => v.toFixed(2) + ' R' }, () => draw());
   note(el, 'Drag on the picture or along the graph to change r. The dashed green circle is the Gaussian surface: a sphere, or for the line a coaxial cylinder seen end-on. The orange arrows on it show E there. Units: R = 1 and k = 1/4πε₀ = 1, with total charge Q = 1 for the spheres and charge per length λ = 1 for the line.');
-  const res = out(el); let G = null;
+  const res = out(el); let G = null, frz = 0;
   const plus = (g, x, y, s, col) => { g.strokeStyle = col; g.lineWidth = 1.6; line(g, x - s, y, x + s, y); line(g, x, y - s, x, y + s); };
   const draw = () => {
     const [w, h] = fit(), C = colors(el), g = ctx, wide = w >= 560, kd = GK[+ks.value].k, r = S.v('r'), E = gaussE(kd, r), qe = gaussQ(kd, r), isL = kd === 'line', ym = kd === 'point' || isL ? 4 : 1.25;
-    const SZ = wide ? Math.min(h, w * .44) : Math.min(w, 290), cx = wide ? SZ / 2 : w / 2, cy = wide ? h / 2 : SZ / 2, sc = (SZ / 2 - 12) / 3;
+    const SZ = wide ? Math.min(h, w * .44) : Math.min(w, 290), cx = wide ? SZ / 2 : w / 2, cy = wide ? h / 2 : SZ / 2;
+    /* the picture zooms out as r grows, so that a small surface still fills it; while the picture is dragged the zoom holds still */
+    const al = clamp(E / ym * 34, 7, 34), view = frz || Math.max(1.6, r * (SZ / 2 - 12) / (SZ / 2 - 6 - al)), sc = (SZ / 2 - 12) / view;
     /* the charge distribution */
     if (kd === 'solid'){ g.fillStyle = C.warn; g.globalAlpha = .14; g.beginPath(); g.arc(cx, cy, sc, 0, TAU); g.fill(); g.globalAlpha = .3; g.beginPath(); g.arc(cx, cy, Math.min(r, 1) * sc, 0, TAU); g.fill(); g.globalAlpha = 1;
       g.strokeStyle = C.warn; g.lineWidth = 1.5; g.beginPath(); g.arc(cx, cy, sc, 0, TAU); g.stroke();
@@ -689,11 +729,11 @@ R.gauss = (el, o) => {
     /* the Gaussian surface, a radius label and E on the surface */
     const rp = r * sc; g.strokeStyle = C.grn; g.lineWidth = 2.2; g.setLineDash([6, 4]); g.beginPath(); g.arc(cx, cy, rp, 0, TAU); g.stroke(); g.setLineDash([]);
     const la = -Math.PI / 5; g.strokeStyle = C.grn; g.lineWidth = 1.2; line(g, cx, cy, cx + rp * Math.cos(la), cy + rp * Math.sin(la)); text(g, el, 'r', cx + rp * .55 * Math.cos(la) + 4, cy + rp * .55 * Math.sin(la) + 14, C.grn, { b: 1 });
-    if (E > 1e-9){ const al = clamp(E / ym * 34, 7, 34); for (let i = 0; i < 8; i++){ const a = (i + .5) * TAU / 8, ux = Math.cos(a), uy = -Math.sin(a); arrow(g, cx + rp * ux, cy + rp * uy, cx + (rp + al) * ux, cy + (rp + al) * uy, C.acc, 2); } }
+    if (E > 1e-9){ for (let i = 0; i < 8; i++){ const a = (i + .5) * TAU / 8, ux = Math.cos(a), uy = -Math.sin(a); arrow(g, cx + rp * ux, cy + rp * uy, cx + (rp + al) * ux, cy + (rp + al) * uy, C.acc, 2); } }
     /* E(r) */
     const yl = isL ? 'E (kλ/R)' : 'E (kQ/R²)';
     const P = wide ? frame(g, el, C, w, h, [0, 3], [0, ym], { l: SZ + 40, xs: .5, xt: 'r/R', yl }) : frame(g, el, C, w, h, [0, 3], [0, ym], { y: SZ, h: h - SZ, xs: .5, xt: 'r/R', yl });
-    G = { wide, SZ, cx, cy, sc, P };
+    G = { wide, SZ, cx, cy, sc, P, view };
     clip(g, P, () => {
       if (kd === 'solid' || kd === 'cond'){ curve(g, P, x => 1 / (x * x), .05, 3, C.mute, 1.2, [5, 4]); g.strokeStyle = C.mute; g.setLineDash([3, 3]); g.lineWidth = 1; line(g, P.X(1), P.T, P.X(1), P.B); g.setLineDash([]); }
       if (kd === 'cond'){ curve(g, P, () => 0, 0, 1, C.co, 2.6, null, 4); g.strokeStyle = C.co; g.setLineDash([3, 3]); g.lineWidth = 1.5; line(g, P.X(1), P.Y(0), P.X(1), P.Y(1)); g.setLineDash([]); curve(g, P, x => 1 / (x * x), 1, 3, C.co, 2.6, null, 400); }
@@ -713,7 +753,8 @@ R.gauss = (el, o) => {
     }
     res.innerHTML = s;
   };
-  drag(c, ([px, py]) => { if (!G) return; const inPic = G.wide ? px < G.SZ + 20 : py < G.SZ; const r = inPic ? Math.hypot(px - G.cx, py - G.cy) / G.sc : G.P.ix(px); S.set('r', clamp(Math.round(r * 100) / 100, .05, 3)); draw(); });
+  drag(c, ([px, py]) => { if (!G) return; const inPic = G.wide ? px < G.SZ + 20 : py < G.SZ; if (inPic && !frz) frz = G.view; const r = inPic ? Math.hypot(px - G.cx, py - G.cy) / G.sc : G.P.ix(px); S.set('r', clamp(Math.round(r * 100) / 100, .05, 3)); draw(); });
+  ['pointerup', 'pointercancel'].forEach(t => c.addEventListener(t, () => { if (frz){ frz = 0; draw(); } }));
   ks.addEventListener('input', draw);
   live(el, draw);
 };
@@ -721,7 +762,7 @@ R.gauss = (el, o) => {
 /* ---------- 15. parallel-plate capacitor: spacing, dielectric, battery on or off ---------- */
 R.capacitor = (el, o) => {
   title(el, o.title || 'Parallel-plate capacitor: spacing, dielectric, battery');
-  const { c, ctx, fit } = canvas(el, w => w >= 560 ? 280 : 500); c.style.touchAction = 'pan-y';
+  const { c, ctx, fit } = canvas(el, w => w >= 560 ? 280 : 450); c.style.touchAction = 'pan-y';
   const d0 = clamp(+o.d || 2, .5, 5), V0 = +o.V || 12, Acm = +o.A || 100, A = Acm * 1e-4, e0 = 8.85e-12;
   const cc = ctl(el, '<select aria-label="What is held fixed"><option value="v">Connected to the battery (V fixed)</option><option value="q">Isolated (Q fixed)</option></select>' + rg('d', 'spacing d', .5, 5, .1, d0) + rg('K', 'dielectric K', 1, 10, .1, clamp(+o.K || 1, 1, 10)) + '<button type="button" class="wbtn" data-a="r">Back to the start</button>');
   const ms = cc.querySelector('select'); ms.value = o.mode === 'isolated' || o.mode === 'q' ? 'q' : 'v';
@@ -736,31 +777,40 @@ R.capacitor = (el, o) => {
     const Cn = K * e0 * A / d, Q = conn ? Cn * V0 : Q0, V = Q / Cn, E = V / d, U = .5 * Q * V;
     const rat = [['C', Cn / C0], ['Q', Q / Q0], ['V', V / V0], ['E', E / E0], ['U', U / U0]];
     /* left or top: the capacitor */
-    const pw = wide ? w * .46 : w, ph = wide ? h : 230, half = Math.min(pw - 130, 230) / 2, mx = Math.max(pw / 2 + 14, 96 + half), my = ph / 2, gap = Math.max(10, dm / 5 * (ph - 76)), yT = my - gap / 2, yB = my + gap / 2;
-    if (K > 1.001){ g.fillStyle = C.co; g.globalAlpha = .08 + .3 * (K - 1) / 9; g.fillRect(mx - half, yT, 2 * half, gap); g.globalAlpha = 1; if (gap >= 18) text(g, el, 'K = ' + K.toFixed(1), mx + half - 6, my + 4, C.co, { a: 'right', b: 1, s: 11 }); }
-    const nE = clamp(Math.round(5 * E / E0), 1, 18); g.globalAlpha = .75;
-    for (let i = 0; i < nE; i++){ const x = mx - half + (i + .5) * 2 * half / nE; if (gap >= 16) arrow(g, x, yT + 3, x, yB - 3, C.acc, 1.4); else { g.strokeStyle = C.acc; g.lineWidth = 1.4; line(g, x, yT, x, yB); } }
+    const pw = wide ? w * .46 : w, ph = wide ? h : 196, half = Math.min(pw - 130, 230) / 2, mx = Math.max(pw / 2 + 14, 96 + half), my = ph / 2, gap = Math.max(10, dm / 5 * (ph - 70)), yT = my - gap / 2, yB = my + gap / 2;
+    const nQ = clamp(Math.round(6 * Q / Q0), 1, 24), nE = clamp(Math.round(5 * E / E0), 1, 18), xs = (n, i) => mx - half + (i + .5) * 2 * half / n;
+    if (K > 1.001){ g.fillStyle = C.co; g.globalAlpha = .08 + .3 * (K - 1) / 9; g.fillRect(mx - half, yT, 2 * half, gap); g.globalAlpha = 1; }
+    /* bound charges on the dielectric's faces; with them on show the field arrows are shortened to run between the two rows */
+    const nb = K > 1.001 && gap >= 22 ? Math.round(nQ * (1 - 1 / K)) : 0, short = nb > 0 && gap >= 40;
+    g.globalAlpha = .75;
+    for (let i = 0; i < nE; i++){ const x = xs(nE, i); if (short) arrow(g, x, yT + 14, x, yB - 14, C.acc, 1.4); else if (gap >= 16) arrow(g, x, yT + 3, x, yB - 3, C.acc, 1.4); else { g.strokeStyle = C.acc; g.lineWidth = 1.4; line(g, x, yT, x, yB); } }
     g.globalAlpha = 1;
-    if (K > 1.001 && gap >= 22){ const nb = Math.round(clamp(Math.round(6 * Q / Q0), 1, 24) * (1 - 1 / K)); for (let i = 0; i < nb; i++){ const x = mx - half + (i + .5) * 2 * half / Math.max(nb, 1); text(g, el, '−', x, yT + 11, C.co, { a: 'center', s: 11, b: 1 }); text(g, el, '+', x, yB - 4, C.warn, { a: 'center', s: 11, b: 1 }); } }
+    if (nb){ /* when the arrows run the full gap, a sign that would sit on an arrow is left out */
+      const ax = Array.from({ length: nE }, (_, i) => xs(nE, i)), pts = Array.from({ length: nb }, (_, i) => xs(nb, i)).filter(x => short || ax.every(q => Math.abs(q - x) > 7));
+      pts.forEach(x => { text(g, el, '−', x, yT + 11, C.co, { a: 'center', s: 11, b: 1 }); text(g, el, '+', x, yB - 4, C.warn, { a: 'center', s: 11, b: 1 }); }); }
+    if (K > 1.001 && gap >= 15){ /* the K label goes in a space between two field arrows, the rightmost one wide enough */
+      const sp = nE > 1 ? 2 * half / nE : half, kx = nE > 1 ? mx - half + (nE - 1) * sp : mx + half / 2, ko = { a: 'center', bl: 'middle', b: 1, s: 11, bg: C.zone }, lab = ['K = ' + K.toFixed(1), 'K=' + K.toFixed(1)].find(t => text(g, el, t, 0, 0, C.ink, Object.assign({ dry: 1 }, ko))[2] < sp - 4);
+      if (lab) text(g, el, lab, kx, my, C.ink, ko); else text(g, el, 'K = ' + K.toFixed(1), mx + half - 6, my, C.ink, Object.assign(ko, { a: 'right' })); }
     g.fillStyle = C.ink; g.fillRect(mx - half, yT - 6, 2 * half, 6); g.fillRect(mx - half, yB, 2 * half, 6);
-    const nQ = clamp(Math.round(6 * Q / Q0), 1, 24); for (let i = 0; i < nQ; i++){ const x = mx - half + (i + .5) * 2 * half / nQ; text(g, el, '+', x, yT - 9, C.warn, { a: 'center', b: 1, s: 13 }); text(g, el, '−', x, yB + 19, C.co, { a: 'center', b: 1, s: 13 }); }
+    for (let i = 0; i < nQ; i++){ const x = xs(nQ, i); text(g, el, '+', x, yT - 9, C.warn, { a: 'center', b: 1, s: 13 }); text(g, el, '−', x, yB + 19, C.co, { a: 'center', b: 1, s: 13 }); }
     /* the battery on the left, or the cut leads */
     const bx = mx - half - 34; g.strokeStyle = C.ink; g.lineWidth = 1.6;
     if (conn){ line(g, mx - half, yT - 3, bx, yT - 3); line(g, bx, yT - 3, bx, my - 6); line(g, mx - half, yB + 3, bx, yB + 3); line(g, bx, yB + 3, bx, my + 6); g.lineWidth = 2.5; line(g, bx - 11, my - 6, bx + 11, my - 6); g.lineWidth = 4; line(g, bx - 6, my + 6, bx + 6, my + 6); text(g, el, V0 + ' V', bx - 14, my + 4, C.ink, { a: 'right', b: 1, s: 11 }); }
     else { line(g, mx - half, yT - 3, bx + 10, yT - 3); line(g, mx - half, yB + 3, bx + 10, yB + 3); text(g, el, 'no battery', bx + 8, my + 4, C.mute, { a: 'right', s: 11 }); }
     g.strokeStyle = C.mute; g.lineWidth = 1; const dx = mx + half + 12; line(g, dx, yT, dx, yB); line(g, dx - 4, yT, dx + 4, yT); line(g, dx - 4, yB, dx + 4, yB); text(g, el, 'd', dx + 5, my + 4, C.mute, { b: 1, s: 11 });
     /* right or bottom: ratio bars on a log scale */
-    const x0 = wide ? pw + 30 : 44, x1 = w - 8, y0 = wide ? 22 : ph + 22, y1 = h - 26, Y = lg => y0 + (span - lg) / (2 * span) * (y1 - y0), cw = (x1 - x0) / 5;
+    /* room above the bars for an upward label, below them for a downward one and then the letters */
+    const x0 = wide ? pw + 30 : 44, x1 = w - 8, y0 = wide ? 20 : ph + 18, y1 = h - 38, Y = lg => y0 + (span - lg) / (2 * span) * (y1 - y0), cw = (x1 - x0) / 5;
     g.font = '11px ' + font(el); g.textAlign = 'right';
     for (let e = -2; e <= 2; e++){ if (Math.abs(e) > span + 1e-9) continue; g.strokeStyle = e ? C.line : C.mute; g.lineWidth = e ? 1 : 1.5; line(g, x0, Y(e), x1, Y(e)); g.fillStyle = C.mute; g.fillText('×' + [0.01, 0.1, 1, 10, 100][e + 2], x0 - 4, Y(e) + 4); }
     g.textAlign = 'left';
     rat.forEach(([n, r], i) => { const lg = Math.log10(r), xm = x0 + cw * (i + .5), bw = Math.min(34, cw * .55), up = lg > .001, dn = lg < -.001;
       g.fillStyle = up ? C.acc : dn ? C.co : C.mute; if (up || dn) g.fillRect(xm - bw / 2, Math.min(Y(0), Y(lg)), bw, Math.abs(Y(lg) - Y(0))); else g.fillRect(xm - bw / 2, Y(0) - 1.5, bw, 3);
-      text(g, el, ratio(r), xm, dn ? Y(lg) + 13 : Y(lg) - 5, C.ink, { a: 'center', b: 1, s: 11 }); text(g, el, n, xm, y1 + 17, C.ink, { a: 'center', b: 1, s: 13 }); });
-    const dU = U - U0, Wb = conn ? V0 * (Q - Q0) : 0, Wx = dU - Wb, nJ = v => sig(v * 1e9) + ' nJ';
-    res.innerHTML = `C = Kε₀A/d = <b>${sig(Cn * 1e12)} pF</b>, Q = <b>${sig(Q * 1e9)} nC</b>, V = <b>${sig(V)} V</b>, E = V/d = <b>${sig(E / 1e3)} kV/m</b>, U = ½QV = <b>${nJ(U)}</b>. ` +
+      text(g, el, ratio(r), xm, dn ? Y(lg) + 14 : Y(lg) - 5, C.ink, { a: 'center', b: 1, s: 11 }); text(g, el, n, xm, h - 7, C.ink, { a: 'center', b: 1, s: 13 }); });
+    const dU = U - U0, Wb = conn ? V0 * (Q - Q0) : 0, Wx = dU - Wb, nJ = v => eng(v, 'J');
+    res.innerHTML = `C = Kε₀A/d = <b>${eng(Cn, 'F')}</b>, Q = <b>${eng(Q, 'C')}</b>, V = <b>${sig(V)} V</b>, E = V/d = <b>${eng(E, 'V/m')}</b>, U = ½QV = <b>${nJ(U)}</b>. ` +
       (conn ? `The battery holds V at ${V0} V, so Q = CV follows C, E = V/d depends only on d, and U = ½CV² follows C.` : `With no battery, Q cannot change, so V = Q/C goes the opposite way to C, E = Q/(Kε₀A) drops only with K, and U = Q²/2C goes the opposite way to C.`) +
-      (K > 1.001 ? ` Induced charge on each face of the dielectric: Q(1 − 1/K) = ${sig(Q * (1 - 1 / K) * 1e9)} nC.` : '') +
+      (K > 1.001 ? ` Induced charge on each face of the dielectric: Q(1 − 1/K) = ${eng(Q * (1 - 1 / K), 'C')}.` : '') +
       (Math.abs(dU) > 1e-3 * U0 ? ` Energy since the start: ΔU = ${nJ(dU)}${conn ? `, the battery supplied VΔQ = ${nJ(Wb)}` : ''}, so whoever moved the plates or the slab did work ${conn ? 'ΔU − VΔQ' : 'ΔU'} = <b>${nJ(Wx)}</b> (${Wx > 0 ? 'positive: work against the electric forces' : 'negative: the electric forces did the work, pulling the plates together or the slab in'}).` : '');
   };
   cc.querySelector('[data-a=r]').onclick = () => { S.set('d', d0); S.set('K', 1); draw(); };
@@ -795,10 +845,10 @@ R.resistor = (el, o) => {
     text(g, el, `L = ${L.toFixed(1)} m`, xl, yw + tk / 2 + 15, C.ink, { s: 11, b: 1 }); text(g, el, `A = ${Amm.toFixed(2)} mm² (diameter ${D.toFixed(2)} mm)`, xl, yw + tk / 2 + 29, C.mute, { s: 11 });
     /* R(T) for this wire */
     const Rm = R0 * (1 + m.a * 230), [f, u] = Rm < 1e-3 ? [1e6, 'μΩ'] : Rm < 1 ? [1e3, 'mΩ'] : [1, 'Ω'];
-    const P2 = frame(g, el, C, w, h, [-50, 250], [0, Rm * f * 1.15], { y: 118, h: h - 118, xs: 50, xt: 'T (°C)', yl: `R (${u})` });
+    const P2 = frame(g, el, C, w, h, [-50, 250], [0, Rm * f * 1.15], { y: 112, h: h - 112, xs: 50, r: 18, xt: 'T (°C)', yl: `R (${u})` });
     clip(g, P2, () => { curve(g, P2, t => R0 * (1 + m.a * (t - 20)) * f, -50, 250, C.co, 2.4, null, 50);
-      g.strokeStyle = C.mute; g.setLineDash([3, 3]); g.lineWidth = 1; line(g, P2.X(20), P2.T, P2.X(20), P2.B); g.strokeStyle = C.warn; g.setLineDash([4, 3]); line(g, P2.X(T), P2.B, P2.X(T), P2.Y(Rv * f)); line(g, P2.L, P2.Y(Rv * f), P2.X(T), P2.Y(Rv * f)); g.setLineDash([]); dot(g, P2.X(T), P2.Y(Rv * f), 5, C.warn); });
-    text(g, el, '20 °C', P2.X(20) + 4, P2.B - 6, C.mute, { s: 10 });
+      g.strokeStyle = C.mute; g.setLineDash([3, 3]); g.lineWidth = 1; line(g, P2.X(20), P2.T, P2.X(20), P2.B); g.strokeStyle = C.warn; g.setLineDash([4, 3]); line(g, P2.X(T), P2.B, P2.X(T), P2.Y(Rv * f)); line(g, P2.L, P2.Y(Rv * f), P2.X(T), P2.Y(Rv * f)); g.setLineDash([]); });
+    dot(g, P2.X(T), P2.Y(Rv * f), 5, C.warn); text(g, el, '20 °C', P2.X(20) + 4, P2.B - 6, C.mute, { s: 10, bg: C.zone });
     res.innerHTML = `ρ = ρ₀[1 + α(T − 20 °C)] = ${sci(m.rho)} × [1 + ${m.a} × (${neg(T)} − 20)] = <b>${sci(rhoT)} Ω·m</b>. R = ρL/A = <b>${eng(Rv, 'Ω')}</b> (${eng(R0, 'Ω')} at 20 °C, ${neg(((Rv / R0 - 1) * 100).toFixed(1))}% different). ` +
       (V > 0 ? `I = V/R = <b>${eng(I, 'A')}</b>, P = VI = I²R = <b>${eng(P, 'W')}</b>. Inside the wire E = V/L = ${eng(Ef, 'V/m')} and J = I/A = ${sci(J)} A/m², and E/J = ρ, as it must be.` : 'With V = 0 there is no current.') +
       (I > 100 ? ' A real source could not push this much current: its internal resistance (25.4) would limit it, and the wire would overheat.' : '');
@@ -832,13 +882,19 @@ R.wires = (el, o) => {
       for (let px = 17; px < w; px += 34) for (let py = 17; py < h; py += 34){ const [x, y] = toW(px, py); if (Wr.some(([xi, yi]) => Math.hypot(x - xi, y - yi) * sx < 20)) continue; const [a, b] = Bf(x, y), m = Math.hypot(a, b); if (m < 1e-12) continue; const ux = a / m, uy = -b / m; line(g, px - ux * 7, py - uy * 7, px + ux * 7, py + uy * 7); head(g, px + ux * 7, py + uy * 7, Math.atan2(uy, ux), 4); }
       g.globalAlpha = 1; }
     /* the place where the two fields cancel, on the line through the wires */
-    let nul = null; if (I1 && I2 && I1 + I2 !== 0){ const xn = (I1 * d / 2 - I2 * d / 2) / (I1 + I2); if (xn > bx.x0 && xn < bx.x1){ nul = xn; const [px, py] = toP(xn, 0); g.strokeStyle = C.grn; g.lineWidth = 2; g.beginPath(); g.arc(px, py, 5, 0, TAU); g.stroke(); text(g, el, 'B = 0', px, py - 10, C.grn, { a: 'center', b: 1, s: 11 }); } }
-    /* the wires and the forces on them */
-    const F = mu * I1 * I2 / (TAU * d / 100), sep = d * sx;
-    Wr.forEach(([xi, yi, I], k) => { const [px, py] = toP(xi, yi); g.fillStyle = C.zone; g.beginPath(); g.arc(px, py, 12, 0, TAU); g.fill(); g.strokeStyle = C.ink; g.lineWidth = 2; g.stroke();
+    let nul = null, nulIn = false; if (I1 && I2 && I1 + I2 !== 0){ nul = (I1 * d / 2 - I2 * d / 2) / (I1 + I2); nulIn = nul > bx.x0 + .3 && nul < bx.x1 - .3; }
+    /* the wires and the forces on them; every label is placed clear of the others, on a plate over the field lines */
+    const F = mu * I1 * I2 / (TAU * d / 100), sep = d * sx, PL = placer(g, el, w, h), lo = { b: 1, s: 11, bg: C.zone };
+    const WP = Wr.map(([xi, yi]) => toP(xi, yi)); WP.forEach(([px, py]) => PL.add([px - 14, py - 14, 28, 28]));
+    Wr.forEach(([xi, yi, I], k) => { const [px, py] = WP[k]; g.fillStyle = C.zone; g.beginPath(); g.arc(px, py, 12, 0, TAU); g.fill(); g.strokeStyle = C.ink; g.lineWidth = 2; g.stroke();
       if (I > 0) dot(g, px, py, 3.5, C.ink); else if (I < 0){ g.lineWidth = 2; line(g, px - 6, py - 6, px + 6, py + 6); line(g, px - 6, py + 6, px + 6, py - 6); }
-      text(g, el, `I${k ? '₂' : '₁'} = ${neg(I)} A`, px, py + 30, C.ink, { a: 'center', b: 1, s: 11 });
-      if (F){ const toward = k ? -1 : 1, dir = F > 0 ? toward : -toward, L = Math.max(14, Math.min(30, F > 0 ? sep / 2 - 4 : 30)); arrow(g, px, py - 22, px + dir * L, py - 22, C.warn, 2.6); text(g, el, 'F', px + dir * (L + 8), py - 18, C.warn, { a: 'center', b: 1, s: 12 }); } });
+      if (F){ const toward = k ? -1 : 1, dir = F > 0 ? toward : -toward, L = Math.max(14, Math.min(30, F > 0 ? sep / 2 - 6 : 30)); arrow(g, px, py - 22, px + dir * L, py - 22, C.warn, 2.6); PL.add([Math.min(px, px + dir * L) - 2, py - 28, L + 4, 12]);
+        PL.pick('F', [[px + dir * (L + 11), py - 22], [px + dir * L / 2, py - 36], [px - dir * 12, py - 22]], C.warn, { a: 'center', bl: 'middle', b: 1, s: 12, bg: C.zone }); } });
+    /* current labels: under each wire, nudged outward when the wires are close */
+    Wr.forEach(([, , I], k) => { const [px, py] = WP[k], s = `I${k ? '₂' : '₁'} = ${neg(I)} A`, out = k ? 1 : -1;
+      PL.pick(s, [[px, py + 30, { a: 'center' }], [px + out * 6, py + 30, { a: k ? 'left' : 'right' }], [px, py + 46, { a: 'center' }], [px, py + 62, { a: 'center' }]], C.ink, lo); });
+    if (nulIn){ const [px, py] = toP(nul, 0); g.strokeStyle = C.grn; g.lineWidth = 2; g.beginPath(); g.arc(px, py, 5, 0, TAU); g.stroke(); PL.add([px - 6, py - 6, 12, 12]);
+      PL.pick('B = 0', [[px, py - 12, { a: 'center' }], [px, py + 20, { a: 'center' }], [px + 9, py + 4], [px - 9, py + 4, { a: 'right' }], [px, py - 40, { a: 'center' }]], C.grn, lo); }
     let pr = '';
     if (probe){ const [x, y] = probe, [a, b] = Bf(x, y), m = Math.hypot(a, b), [px, py] = toP(x, y); g.strokeStyle = C.ink; g.lineWidth = 1.5; line(g, px - 6, py, px + 6, py); line(g, px, py - 6, px, py + 6);
       if (m > 1e-12) arrow(g, px, py, px + a / m * 38, py - b / m * 38, C.acc, 3);
@@ -846,7 +902,7 @@ R.wires = (el, o) => {
       pr = ` At (${neg(x.toFixed(1))}, ${neg(y.toFixed(1))}) cm: |B| = <b>${sig(m * 1e6)} μT</b> (orange arrow). On their own, wire 1 would give ${sig(each[0])} μT there and wire 2 ${sig(each[1])} μT; the fields add as vectors.`; }
     const B12 = mu * Math.abs(I1) / (TAU * d / 100);
     res.innerHTML = (F ? `F/L = μ₀I₁I₂/(2πd) = <b>${sig(Math.abs(F) * 1e3)} mN/m</b> on each wire. The currents are ${F > 0 ? 'in the same direction, so the wires <b>attract</b>' : 'in opposite directions, so the wires <b>repel</b>'} (equal and opposite forces, even when the currents differ). Check on wire 2: wire 1's field there is μ₀|I₁|/(2πd) = ${sig(B12 * 1e6)} μT, and F/L = |I₂|B₁.`
-      : 'One current is zero, so there is no force between the wires.') + (nul !== null ? ` The fields cancel at x = ${neg(nul.toFixed(2))} cm (green ring)${Math.abs(nul) < d / 2 ? ', between the wires' : ', outside, on the side of the weaker current'}.` : '') + pr;
+      : 'One current is zero, so there is no force between the wires.') + (nul !== null ? (nulIn ? ` The fields cancel at x = ${neg(nul.toFixed(2))} cm (green ring)${Math.abs(nul) < d / 2 ? ', between the wires' : ', outside, on the side of the weaker current'}.` : ` B = 0 at x = ${neg(sig(nul))} cm, on the side of the weaker current, outside the view.`) : (I1 && I2 ? ' Equal and opposite currents: the fields cancel nowhere at a finite distance.' : '')) + pr;
   };
   c.addEventListener('pointerdown', e => { if (!TW) return; probe = TW(...pos(c, e)); draw(); });
   live(el, draw);
@@ -867,32 +923,33 @@ R.induction = (el, o) => {
     const [w, h] = fit(), C = colors(el), g = ctx, B = S.v('B'), L = S.v('L'), v = S.v('v'), Rv = S.v('R');
     const emf = B * L * v, I = emf / Rv, F = Math.abs(I) * L * B, Pm = F * Math.abs(v), Pe = I * I * Rv, Phi = B * L * x;
     const th = Math.round(h * .56), sc = Math.min((w - 60) / 2.1, th - 70), ox = Math.max(34, (w - 2.1 * sc) / 2 + 12), cy = th / 2 + 4, X = xm => ox + xm * sc, yt = cy - L * sc / 2, yb = cy + L * sc / 2;
-    g.strokeStyle = C.mute; g.globalAlpha = .18 + .3 * B / 2; g.lineWidth = 1.1;
-    for (let px = 14; px < w; px += 28) for (let py = 14; py < th - 6; py += 28){ line(g, px - 3, py - 3, px + 3, py + 3); line(g, px - 3, py + 3, px + 3, py - 3); }
-    g.globalAlpha = 1; text(g, el, 'B into the page', 6, 12, C.mute, { s: 11, b: 1 });
+    /* "B into the page" goes top left, or top right if the v arrow would be there */
+    const s0 = Math.sign(v), vb = [Math.min(X(x), X(x) + s0 * 48) - 4, yt - 30, 56, 22], lb0 = text(g, el, 'B into the page', 6, 13, C.mute, { s: 11, b: 1, dry: 1 }), lb1 = text(g, el, 'B into the page', w - 6, 13, C.mute, { s: 11, b: 1, a: 'right', dry: 1 });
+    const lbR = s0 && hit(vb, lb0) && !hit(vb, lb1), lb = lbR ? lb1 : lb0;
+    crosses(g, C, 0, 0, w, th - 4, 28, .18 + .3 * B / 2, [lb]); text(g, el, 'B into the page', lbR ? w - 6 : 6, 13, C.mute, { s: 11, b: 1, a: lbR ? 'right' : 'left' });
     g.fillStyle = C.co; g.globalAlpha = .13; g.fillRect(X(0), yt, X(x) - X(0), yb - yt); g.globalAlpha = 1;
     g.strokeStyle = C.ink; g.lineWidth = 2.5; line(g, X(0), yt, X(2.1), yt); line(g, X(0), yb, X(2.1), yb);
     /* the resistor: a zigzag joining the rails */
     g.lineWidth = 1.8; g.beginPath(); g.moveTo(X(0), yt); const zz = 8; for (let k = 1; k < zz; k++) g.lineTo(X(0) + (k % 2 ? -7 : 7), yt + (yb - yt) * k / zz); g.lineTo(X(0), yb); g.stroke();
-    text(g, el, 'R', X(0) - 12, cy + 4, C.ink, { a: 'right', b: 1 });
+    text(g, el, 'R', X(0) - 12, cy + 4, C.ink, { a: 'right', b: 1, bg: C.zone });
     /* induced current round the loop (counterclockwise on the page when v > 0) and its own field inside the loop */
     if (Math.abs(I) > 1e-9){ const s = v > 0 ? 1 : -1, xm = (X(0) + X(x)) / 2; g.fillStyle = C.warn; g.strokeStyle = C.warn; g.globalAlpha = .8; g.lineWidth = 1.5 + 2.5 * clamp(Math.log10(1 + Math.abs(I)) / 1.3, 0, 1);
       g.beginPath(); g.moveTo(X(0) + 4, yt + 4); g.lineTo(X(x) - 4, yt + 4); g.lineTo(X(x) - 4, yb - 4); g.lineTo(X(0) + 4, yb - 4); g.stroke(); g.globalAlpha = 1;
       head(g, xm - s * 6, yt + 4, s > 0 ? Math.PI : 0, 9); head(g, xm + s * 6, yb - 4, s > 0 ? 0 : Math.PI, 9); head(g, X(x) - 4, cy - s * 6, s > 0 ? -Math.PI / 2 : Math.PI / 2, 9);
-      text(g, el, 'I', X(x) - 12, cy + 4, C.warn, { a: 'right', b: 1 });
-      if (X(x) - X(0) > 70 && yb - yt > 40){ const bx = xm, by = cy; g.fillStyle = C.zone; g.beginPath(); g.arc(bx, by, 9, 0, TAU); g.fill(); g.strokeStyle = C.warn; g.lineWidth = 1.8; g.stroke(); if (s > 0) dot(g, bx, by, 3, C.warn); else { line(g, bx - 5, by - 5, bx + 5, by + 5); line(g, bx - 5, by + 5, bx + 5, by - 5); } text(g, el, 'induced B', bx, by + 22, C.warn, { a: 'center', s: 10, b: 1 }); } }
+      text(g, el, 'I', X(x) - 12, cy + 4, C.warn, { a: 'right', b: 1, bg: C.zone });
+      if (X(x) - X(0) > 70 && yb - yt > 40){ const bx = xm, by = cy; g.fillStyle = C.zone; g.beginPath(); g.arc(bx, by, 9, 0, TAU); g.fill(); g.strokeStyle = C.warn; g.lineWidth = 1.8; g.stroke(); if (s > 0) dot(g, bx, by, 3, C.warn); else { line(g, bx - 5, by - 5, bx + 5, by + 5); line(g, bx - 5, by + 5, bx + 5, by - 5); } text(g, el, 'induced B', bx, by + 22, C.warn, { a: 'center', s: 10, b: 1, bg: C.zone }); } }
     /* the rod, its velocity, the magnetic drag and the push that keeps v constant */
     g.strokeStyle = C.acc; g.lineWidth = 5; line(g, X(x), yt - 8, X(x), yb + 8);
-    const lab = (str, x0, y0, col, right) => { g.font = '700 11px ' + font(el); const tw = g.measureText(str).width, x1 = right ? x0 - tw : x0, xl = clamp(x1, 3, w - 3 - tw); text(g, el, str, xl, Math.abs(xl - x1) > 1 ? y0 + 15 : y0, col, { b: 1, s: 11 }); };
-    if (Math.abs(v) > 1e-9){ const s = Math.sign(v); arrow(g, X(x), yt - 18, X(x) + s * 34, yt - 18, C.acc, 2.4); text(g, el, 'v', X(x) + s * 42, yt - 14, C.acc, { a: 'center', b: 1 });
+    const lab = (str, x0, y0, col, right) => { g.font = '700 11px ' + font(el); const tw = g.measureText(str).width, x1 = right ? x0 - tw : x0, xl = clamp(x1, 4, w - 4 - tw); text(g, el, str, xl, Math.abs(xl - x1) > 1 ? y0 + 15 : y0, col, { b: 1, s: 11, bg: C.zone }); };
+    if (Math.abs(v) > 1e-9){ const s = Math.sign(v); arrow(g, X(x), yt - 18, X(x) + s * 34, yt - 18, C.acc, 2.4); text(g, el, 'v', X(x) + s * 43, yt - 18, C.acc, { a: 'center', bl: 'middle', b: 1, bg: C.zone });
       arrow(g, X(x), yb + 18, X(x) - s * 34, yb + 18, C.warn, 2.4); lab('F = ILB', X(x) - s * 40, yb + 22, C.warn, s > 0);
       g.setLineDash([4, 3]); arrow(g, X(x), yb + 18, X(x) + s * 34, yb + 18, C.grn, 2); g.setLineDash([]); lab('push', X(x) + s * 40, yb + 22, C.grn, s < 0); }
-    text(g, el, 'L', X(x) + 9, cy + 4, C.acc, { b: 1 });
+    text(g, el, 'L', X(x) + 9, cy + 4, C.acc, { b: 1, bg: C.zone });
     /* flux against time over one sweep */
     const Ts = Math.abs(v) > 1e-9 ? (X1 - X0) / Math.abs(v) : 1, xs = v >= 0 ? X0 : X1, tNow = Math.abs(v) > 1e-9 ? (x - xs) / v : 0, ph = t => B * L * (xs + v * t);
     const P = frame(g, el, C, w, h, [0, Ts], [0, B * L * X1 * 1.12], { y: th + 4, h: h - th - 4, xt: 't (s)', yl: 'Φ (Wb)' });
     clip(g, P, () => { curve(g, P, ph, 0, Ts, C.co, 1.2, [5, 4], 20); curve(g, P, ph, 0, tNow, C.co, 2.6, null, 40); dot(g, P.X(tNow), P.Y(ph(tNow)), 5, C.co); });
-    if (v >= 0) text(g, el, `slope = dΦ/dt = ${neg(sig(emf))} V`, P.L + 8, P.T + 28, C.co, { b: 1, s: 11 }); else text(g, el, `slope = dΦ/dt = ${neg(sig(emf))} V`, P.R - 4, P.T + 12, C.co, { a: 'right', b: 1, s: 11 });
+    text(g, el, `slope = dΦ/dt = ${neg(sig(emf))} V`, P.R, P.T - 8, C.co, { a: 'right', b: 1, s: 11 });
     res.innerHTML = Math.abs(v) < 1e-9 ? `The rod is not moving: Φ = BLx = ${sig(Phi)} Wb stays constant, so there is no emf, no current and no force.` :
       `Flux through the loop Φ = BLx = <b>${sig(Phi)} Wb</b> (x = ${x.toFixed(2)} m), ${v > 0 ? 'growing' : 'shrinking'} at dΦ/dt = BLv. So |ℰ| = BLv = <b>${sig(Math.abs(emf))} V</b> and I = ℰ/R = <b>${sig(Math.abs(I))} A</b>, ` +
       (v > 0 ? '<b>counterclockwise</b> (up through the rod): its own field inside the loop points out of the page, against the growing inward flux (Lenz).' : '<b>clockwise</b> (down through the rod): its own field inside the loop points into the page, making up for the inward flux that is being lost (Lenz).') +
@@ -938,16 +995,18 @@ R.thinfilm = (el, o) => {
     text(g, el, 'reflected colour (approx.)', 124, 17, C.ink, { s: 11, b: 1 });
     text(g, el, noBot ? 'no reflection from the bottom: no interference' : `${nsh} shift${nsh === 1 ? '' : 's'}: bright at 2nt = ${half ? '(m + ½)λ' : 'mλ'}`, 124, 31, C.mute, { s: 11 });
     const ym = Math.max(Rpk * 100 * 1.15, .5);
-    const P = frame(g, el, C, w, h, [380, 750], [0, ym], { y: 40, h: h - 40, xs: 50, xt: 'λ (nm)', yl: 'R (%)' });
+    /* the plot spans the whole visible range, 380 to 750 nm; R in % is on the tick labels, the constructive wavelengths in a row above */
+    const P = frame(g, el, C, w, h, [380, 750], [0, ym], { y: 40, h: h - 40, t: 20, xs: 50, xt: 'λ (nm)', yf: v => num(v) + '%' });
+    if (P.X(400) - P.L > 30) text(g, el, '380', P.L, P.B + 14, C.mute, { s: 11, a: 'center' });
     for (let px = Math.floor(P.L); px < P.R; px += 2){ const l = Math.round(clamp(P.ix(px + 1), 380, 750)), y = P.Y(Rf(l) * 100); g.fillStyle = SPEC[l]; g.globalAlpha = .8; g.fillRect(px, y, 2, P.B - y); }
     g.globalAlpha = 1;
     clip(g, P, () => { curve(g, P, l => Rf(l) * 100, 380, 750, C.ink, 2, null, 500);
       g.strokeStyle = C.ink; g.setLineDash([4, 3]); g.lineWidth = 1.2; g.globalAlpha = .7; con.forEach(([l]) => line(g, P.X(l), P.T, P.X(l), P.B)); g.setLineDash([]); g.globalAlpha = 1; });
-    if (con.length <= 5) con.forEach(([l, m]) => text(g, el, `${Math.round(l)}`, P.X(l), P.T + 2, C.ink, { a: 'center', s: 10, b: 1 }));
+    if (con.length <= 5){ let last = -1e9; con.slice().sort((a, b) => a[0] - b[0]).forEach(([l]) => { const x = P.X(l); if (x - last < 26) return; last = x; text(g, el, `${Math.round(l)}`, x, P.T - 5, C.ink, { a: 'center', s: 10, b: 1 }); }); }
     const fmt = a => a.length ? a.map(([l, m]) => `${Math.round(l)} nm (m = ${m})`).join(', ') : 'none';
     const sh = (a, b, on) => `${a.toFixed(2)} → ${b.toFixed(2)}: ${on ? 'half-cycle shift' : 'no shift'}`;
     res.innerHTML = `Indices from the top: air 1.00, film ${n2.toFixed(2)}, ${SUB[+bs.value].k} ${n3.toFixed(2)}. Top surface ${sh(n1, n2, sTop)}. Bottom surface ${noBot ? `${n2.toFixed(2)} → ${n3.toFixed(2)}: same index, so no reflection there and nothing to interfere with` : sh(n2, n3, sBot)}. ` +
-      (noBot ? '' : `${half ? 'One shift in total' : nsh ? 'Two shifts, which cancel' : 'No shifts'}, so reflection is strong when 2nt = ${half ? '(m + ½)λ' : 'mλ'} and weak when 2nt = ${half ? 'mλ' : '(m + ½)λ'}. Here 2nt = <b>${sig(p)} nm</b>. Constructive in the visible: <b>${fmt(con)}</b>. Destructive: ${fmt(des)}. `) +
+      (noBot ? '' : `${half ? 'One shift in total' : nsh ? 'Two shifts, which cancel' : 'No shifts'}, so reflection is strong when 2nt = ${half ? '(m + ½)λ' : 'mλ'} and weak when 2nt = ${half ? 'mλ' : '(m + ½)λ'}. Here 2nt = <b>${sig(p)} nm</b>. Constructive between 380 and 750 nm (the plotted range): <b>${fmt(con)}</b>. Destructive in that range: ${fmt(des)}. `) +
       (!noBot && half && p < 60 ? 'The film is much thinner than any wavelength, so with one shift the two reflections cancel everywhere: the film looks black. ' : '') +
       (con.length > 4 ? 'With this many maxima the colours overlap and wash out towards white, which is why thick films show no colour. ' : '') +
       `Reflectance ranges up to ${sig(Rpk * 100)}% with these indices; weighted by the eye's sensitivity the film reflects about ${sig(Yp)}% of white light.`;

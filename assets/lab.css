@@ -167,7 +167,7 @@ html[data-theme="dark"] .w .wbtn.on{color:#0b1018}
 /* The phone rule img,svg{max-width:100%} shrank KaTeX accent arrows (\vec) to zero width. */
 .katex svg{max-width:none}
 
-.timerPill{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9000;background:#1f2a40;color:#fff;font:700 13px/1 var(--ui);padding:9px 13px;border-radius:999px;box-shadow:0 6px 18px rgba(20,29,55,.25);pointer-events:none}
+.timerPill{position:fixed;right:10px;top:calc(70px + env(safe-area-inset-top));z-index:9000;background:#1f2a40;color:#fff;font:700 12px/1 var(--ui);padding:6px 10px;opacity:.92;border-radius:999px;box-shadow:0 6px 18px rgba(20,29,55,.25);pointer-events:none}
 html[data-theme="dark"] .timerPill{background:#cbd4e3;color:#141b27}
 html[data-theme="dark"] .partTab.on .n,html[data-theme="dark"] .partTab.on .tick{color:#4a5568}
 .mobileDrawerHead{flex-wrap:wrap!important;row-gap:6px!important}
