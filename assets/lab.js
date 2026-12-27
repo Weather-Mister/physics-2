@@ -8,7 +8,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 /* chapters that have content files; others show as coming soon */
 const READY = new Set([21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,90]);
 const UNITCOL = { mid: '#2f6b9a', fin: '#6f4cb5', ex: '#b8405a' };
-const VER = '1798350000';
+const VER = '1798360000';
 const chName = c => c.label || c.warm || ('Chapter ' + c.n);
 const secName = id => CH[SEC[id].ch].label ? SEC[id].title : id + ' ' + SEC[id].title;
 
@@ -246,7 +246,7 @@ function tabsHTML(parts){
   return `<nav class="partTabs" aria-label="Parts of section ${S.sec}">${parts.map((p, i) => `<button class="partTab${i === S.part ? ' on' : ''}${S.done[S.sec + '|' + i] ? ' done' : ''}" data-p="${i}" ${i === S.part ? 'aria-current="step"' : ''}>${S.done[S.sec + '|' + i] ? '<span class="tick">✓</span>' : ''}${p.short || SHORT[p.kind]}<span class="n">${p.kind === 'learn' ? '' : p.screens.filter(x => x.type !== 'teach').length}</span></button>`).join('')}</nav>`;
 }
 const isFirstSection = () => CH[S.ch].sections[0][0] === S.sec;
-const welcomeHTML = () => S.tipSeen ? '' : `<div class="welcomeTip" id="welcomeTip"><b>How to use this:</b> go through Learn one slide at a time. In Examples and Problems, try each question on the whiteboard first, then open the solution one step at a time. Problems go from Drill to Applied to Challenge. Check gives you a short quiz where every option is explained. The chapter list follows the weekly schedule, and the last item, Exam practice, has four timed mock papers. Your place and progress are saved on this device.<button class="welcomeOk" id="welcomeOk">Got it</button></div>`;
+const welcomeHTML = () => S.tipSeen ? '' : `<div class="welcomeTip" id="welcomeTip"><b>How to use this:</b> go through Learn one slide at a time. In Examples and Problems, try each question on the whiteboard first, then open the solution one step at a time. Problems go from Drill to Applied to Challenge. Check gives you a short quiz where every option is explained. The chapter list follows the weekly schedule, and the last item, Mock exams, has six timed mock papers. Your place and progress are saved on this device.<button class="welcomeOk" id="welcomeOk">Got it</button></div>`;
 
 function render(){
   const c = CH[S.ch];
@@ -396,7 +396,7 @@ window.openFormulas = function(mode){
   $('#formulaTitle').textContent = mode === 'mid' ? 'Midterm formula sheet' : 'Final formula sheet';
   body.innerHTML = '<p>Loading…</p>';
   Promise.all(list.map(n => loadChapter(n).catch(() => null))).then(() => {
-    body.innerHTML = list.map(n => { const h = one(n); return h ? `<h2 class="fsCh">${esc(CH[n].warm || CH[n].label ? CH[n].title : chName(CH[n]))}</h2>${h}` : ''; }).join('');
+    body.innerHTML = list.map(n => { const h = one(n); return h ? `<h2 class="fsCh">${esc(CH[n].warm || CH[n].label ? CH[n].title : chName(CH[n]) + " — " + CH[n].title)}</h2>${h}` : ''; }).join('');
     typeset(body);
   });
 };

@@ -4,7 +4,7 @@ A study site for NTU General Physics A part 2 (Phys1007, English section), follo
 
 - Before the midterm: Chapters 21 to 28 (charge and field, Gauss's law, potential, capacitance, current, DC circuits, magnetic forces, sources of magnetic field).
 - After the midterm: Chapters 29 to 37 (induction, inductance, AC, electromagnetic waves, light, geometric optics, interference, diffraction, relativity), plus a short intro to quantum computation.
-- Exam practice: four timed mock papers (two midterms, two finals) with step by step solutions.
+- Exam practice: six timed mock papers (three midterms, three finals) with step by step solutions, plus midterm and final formula sheets. Worked solutions to selected book exercises are on a private page linked from each Book practice slide.
 
 Every section has Learn slides, worked examples, practice problems from Drill to Challenge, and a quiz where every option is explained. The explanations, examples and problems are original, written in the style of the book's; nothing is copied from the textbook. Answers were checked numerically.
 
